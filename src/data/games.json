@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-05T06:35:00+08:00",
+  "checked_tz": "Asia/Shanghai (UTC+8)",
+  "source": "https://games.roblox.com/v1/games?universeIds=10775965400",
+  "game": {
+    "id": 10775965400,
+    "rootPlaceId": 122281262593872,
+    "name": "Wake Up An Animal",
+    "canonicalUrl": "https://www.roblox.com/games/122281262593872/Wake-Up-An-Animal",
+    "creator": { "id": 159493385, "name": "FixEyeGames", "type": "Group", "hasVerifiedBadge": true },
+    "description": "🎵 WAKE UP AN ANIMAL! 🐾\n\n🎷 Play instruments and WAKE UP amazing animals! \n💨 Train your BREATH to reach farther! \n🐾 Collect 41+ ANIMALS across 8 unique zones! \n🌈 Discover RARE, SECRET & RAINBOW animals! \n🎺 Unlock 20 INSTRUMENTS to boost your LUCK! \n💰 Earn CASH with your animals, even OFFLINE! \n✨ Find INSANE animals with 1 IN TRILLIONS odds! \n🏆 Grow your collection and become the BEST!\n\n🚀 How far can YOU go?",
+    "playing": 5137,
+    "visits": 10236497,
+    "favoritedCount": 18141,
+    "maxPlayers": 5,
+    "created": "2026-11-11T18:42:33.99Z",
+    "updated": "2026-12-03T15:50:55.909Z",
+    "genre": "All",
+    "genre_l1": "Simulation",
+    "genre_l2": "Incremental Simulator",
+    "universeAvatarType": "MorphToR15",
+    "createVipServersAllowed": false,
+    "copyingAllowed": false
+  },
+  "official_facts_used": [
+    "41+ animals across 8 unique zones (listing description)",
+    "20 instruments boost luck (listing description)",
+    "Rare, Secret and Rainbow rarity names (listing description)",
+    "Offline Cash earnings (listing description)",
+    "1-in-trillions rarest odds claim (listing description)",
+    "Breath training extends throw distance (listing description)",
+    "5-player servers, R15 avatar, created 2026-11-11T18:42:33.99Z, listing metadata updated 2026-12-03T15:50:55.909Z (games API)",
+    "playing/visits/favorites are live counts read 5 December 2026 06:35 CST, not a window statistic"
+  ],
+  "votes": null,
+  "votes_note": "The vote-count endpoint returned 404 for this universe on 5 December 2026; no up/down counts are published on this site."
+}

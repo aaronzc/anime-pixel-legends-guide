@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wake Up An Animal Guide">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#f2c94c"/>
+      <stop offset="1" stop-color="#120c26"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#120c26"/>
+  <path d="M32 5 A27 27 0 0 1 2 32 L2 32 Q 2 32 2 32" fill="none" stroke="#524884" stroke-width="1.2"/>
+  <circle cx="32" cy="32" r="24" fill="#120c26"/>
+  <ellipse cx="32" cy="32" rx="13" ry="18" fill="#f2c94c"/>
+  <ellipse cx="32" cy="44" rx="2" ry="6" fill="#f2c94c"/>
+  <line x1="32" y1="44" x2="32" y2="52" stroke="#f2c94c" stroke-width="2.5"/>
+  <line x1="28" y1="46" x2="36" y2="46" stroke="#f2c94c" stroke-width="2.5"/>
+</svg>

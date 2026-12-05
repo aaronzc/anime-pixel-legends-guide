@@ -1,0 +1,1064 @@
+@import "tailwindcss";
+
+/* Warm dusk over the sleeping field — Wake Up An Animal Guide */
+:root {
+  --base: #081c30;
+  --panel: #0e2a42;
+  --panel-lift: #143652;
+  --line: #1e4a66;
+  --foam: #dcf0f4;
+  --ink: #c4dce4;
+  --ink-muted: #789eb0;
+  --cyan: #38c4bc;
+  --cyan-hot: #187884;
+  --gold: #56d4cc;
+  --gold-soft: #2a98a0;
+  --dust: #9cb8c4;
+  --background: var(--base);
+  --foreground: var(--ink);
+  --font-display: "Oxanium", ui-sans-serif, system-ui, sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+@font-face {
+  font-family: "Oxanium";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("/fonts/oxanium-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-base: var(--base);
+  --color-panel: var(--panel);
+  --color-panel-lift: var(--panel-lift);
+  --color-line: var(--line);
+  --color-foam: var(--foam);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-cyan: var(--cyan);
+  --color-cyan-hot: var(--cyan-hot);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-dust: var(--dust);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #121016;
+  color: var(--ink);
+}
+
+body {
+  background-color: #121016;
+  background-image:
+    radial-gradient(820px 380px at 18% -8%, rgba(92, 214, 148, 0.1), transparent 55%),
+    radial-gradient(700px 420px at 88% 4%, rgba(232, 168, 72, 0.14), transparent 50%),
+    linear-gradient(180deg, #121016 0%, #0e0c12 48%, #1a1418 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100dvh;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  z-index: -1;
+}
+
+/* The header must paint ABOVE the page content.
+ *
+ * WHY (主公, 2026-11-11: "More菜单点击后完全被挡住了")
+ *
+ * This used to be `body > * { position: relative; z-index: 1 }`. That rule is
+ * UNLAYERED css. Tailwind v4 emits its utilities inside `@layer utilities`,
+ * and an unlayered declaration beats any layered one regardless of
+ * specificity - so it silently overrode BOTH the header's Tailwind `z-40` and
+ * its `sm:sticky`. Result: header and <main> both sat at z-index 1, and
+ * because two siblings at the same z-index paint in DOM order, <main> (later)
+ * painted over the open dropdown. Measured with
+ * scripts/cdp_stacking_probe.mjs: header zIndex "1", position "relative";
+ * main zIndex "1".
+ *
+ * The noise overlay now sits at z-index -1, so it stays behind the content
+ * without forcing a stacking context on every body child. The header gets its
+ * own unlayered z-index below, which beats Tailwind's layered utilities.
+ * The header also declares `position: relative` (further down) so it is a
+ * stable positioning context for the overflow menu.
+ */
+.site-header {
+  z-index: 60;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.section-pad {
+  padding-block: 2.25rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--foam);
+}
+
+.title-kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0 0.55rem;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+@media (max-width: 639px) {
+  a.nav-link,
+  footer a,
+  .task-card,
+  .after-next a,
+  button,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+    box-sizing: border-box;
+  }
+
+  main p a,
+  main li a,
+  main h1 a,
+  main h2 a,
+  main h3 a {
+    display: inline;
+    min-height: 0;
+    min-width: 0;
+  }
+}
+
+.nav-link:hover {
+  color: var(--foam);
+}
+
+.nav-link-active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.nav-more {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.nav-more__trigger {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  font: inherit;
+}
+
+/* The overflow menu.
+ *
+ * WHY IT LIVES HERE AND NOT INSIDE <nav> (主公, 2026-11-11: "More菜单点击后
+ * 完全被挡住了")
+ *
+ * The nav is a horizontal scroller (`overflow-x-auto`) so nine links fit on a
+ * phone. An overflow ancestor CLIPS its absolutely-positioned descendants, so
+ * a dropdown inside the nav was cut off at the nav's bottom edge and never
+ * painted. The first attempt flipped the nav's overflow to `visible` while
+ * the menu was open - that released the nav's flex row from the scroller, the
+ * row re-laid out, and at 768px the dropdown landed at x=859 inside a 753px
+ * viewport: off-screen entirely (scripts/cdp_nav_diag.mjs).
+ *
+ * So the menu is rendered as a SIBLING of <nav>, inside <header>, and is
+ * positioned against the header. It is therefore never clipped by the nav and
+ * never causes the nav to re-lay out. Its top/left come from the trigger's
+ * measured rectangle (SiteHeader.tsx), recomputed on resize and scroll.
+ */
+.site-header {
+  position: relative;
+}
+
+.nav-more__menu {
+  position: absolute;
+  z-index: 90;
+  min-width: 11.5rem;
+  margin: 0;
+  padding: 0.4rem 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: color-mix(in oklab, var(--panel) 96%, black 4%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.nav-more__item {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nav-more__item:hover {
+  color: var(--foam);
+  background: color-mix(in oklab, var(--panel-lift) 80%, transparent);
+}
+
+.nav-more__item-active {
+  color: var(--gold);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.data-table th,
+.data-table td {
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 80%, transparent);
+  padding: 0.7rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.data-table .num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+  width: 7.5rem;
+}
+
+.data-table .code-cell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.pass-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem minmax(4.5rem, 9rem);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 80%, transparent);
+}
+
+.pass-row__price {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--foam);
+}
+
+.meter {
+  width: 100%;
+  min-width: 4.5rem;
+  max-width: 9rem;
+}
+
+.meter__track {
+  height: 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--line) 90%, white 8%);
+  overflow: hidden;
+}
+
+.meter__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan-hot), var(--cyan));
+}
+
+.meter__fill--gold {
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+}
+
+.meter--empty .meter__track {
+  opacity: 0.35;
+}
+
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.35rem;
+  border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+  background: color-mix(in oklab, var(--gold) 12%, transparent);
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.media-figure {
+  margin: 0;
+}
+
+.media-frame {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--panel);
+  aspect-ratio: 16 / 9;
+  position: relative;
+}
+
+.media-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.media-frame__caption {
+  min-height: 2.75rem;
+  margin-top: 0.55rem;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--panel) 88%, transparent);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.task-card:hover {
+  border-color: color-mix(in oklab, var(--gold) 55%, var(--line));
+  transform: translateY(-2px);
+}
+
+.task-card__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--foam);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.task-card__promise {
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.legend {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.scoped-check {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.warning-strip {
+  border: 1px solid color-mix(in oklab, var(--gold) 40%, var(--line));
+  background: color-mix(in oklab, var(--gold) 8%, var(--panel));
+  border-radius: 0.75rem;
+  padding: 1rem 1.15rem;
+}
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.15rem;
+  color: var(--ink-muted);
+  background: color-mix(in oklab, var(--panel) 70%, transparent);
+}
+
+.fade-up {
+  animation: fade-up 420ms ease both;
+}
+
+@keyframes fade-up {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .task-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---- dashboard blocks (this site) ---- */
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.stat-strip > div {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--panel) 88%, transparent);
+  padding: 0.85rem 1rem;
+}
+
+.stat-strip dt {
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stat-strip dd {
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--foam);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.85rem;
+  list-style: none;
+  padding: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--panel) 88%, transparent);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.card:hover {
+  border-color: color-mix(in oklab, var(--gold) 55%, var(--line));
+  transform: translateY(-2px);
+}
+
+.card-kicker {
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--foam);
+}
+
+.card-body {
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.step-list {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.step-list > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.35rem;
+  line-height: 1.55;
+}
+
+.step-list > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--gold) 16%, transparent);
+  border: 1px solid color-mix(in oklab, var(--gold) 40%, transparent);
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--panel) 85%, transparent);
+  font-size: 0.85rem;
+}
+
+.chip-active {
+  border-color: color-mix(in oklab, var(--cyan-hot) 45%, var(--line));
+}
+
+.tier-badge--narrow {
+  border-color: color-mix(in oklab, var(--cyan-hot) 55%, transparent);
+  background: color-mix(in oklab, var(--cyan-hot) 18%, transparent);
+  color: var(--foam);
+}
+
+.chip-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.chip-reward {
+  color: var(--ink-muted);
+}
+
+.inline-link {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.inline-link:hover {
+  color: var(--foam);
+}
+
+/* ---- media figures / homepage hero / footer (media-footer delta) ---- */
+
+.guide-figure {
+  margin: 0;
+}
+
+.guide-figure__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--panel) 90%, transparent);
+}
+
+.guide-figure__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Compact identity figure for 150×150 pass promo art (tier-list). */
+.guide-figure--compact {
+  max-width: 150px;
+}
+
+.guide-figure--compact .guide-figure__frame {
+  width: 150px;
+  max-width: 150px;
+  aspect-ratio: 1 / 1;
+}
+
+.guide-figure--compact .guide-figure__img {
+  object-fit: contain;
+}
+
+.guide-figure__caption {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.guide-figure__credit {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.guide-figure__credit:hover {
+  color: var(--foam);
+}
+
+.home-hero {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 2rem;
+  }
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.home-hero__primary,
+.home-hero__secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-hero__primary {
+  background: color-mix(in oklab, var(--gold) 88%, white 12%);
+  color: #121016;
+}
+
+.home-hero__primary:hover {
+  background: var(--gold);
+}
+
+.home-hero__secondary {
+  border: 1px solid var(--line);
+  color: var(--foam);
+  background: color-mix(in oklab, var(--panel) 80%, transparent);
+}
+
+.home-hero__secondary:hover {
+  border-color: color-mix(in oklab, var(--gold) 45%, var(--line));
+  color: var(--gold);
+}
+
+.pass-name-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* The pass art is a ROBLOX thumbnail: a round icon on a transparent square
+   canvas. The old `background: #000` + `border-radius` painted a dark rounded
+   square behind it, which read as a black frame smaller than the badge.
+   The frame was ours, not the official artwork. Show the round icon only. */
+.pass-icon {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.pass-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pass-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--panel) 90%, transparent);
+}
+
+.pass-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pass-card__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--foam);
+}
+
+.pass-card__price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.feature-list > li {
+  line-height: 1.55;
+}
+
+.pass-name-link {
+  color: var(--foam);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pass-name-link:hover {
+  color: var(--gold);
+}
+
+.site-footer {
+  margin-top: 4rem;
+  border-top: 1px solid color-mix(in oklab, var(--line) 80%, transparent);
+  background: color-mix(in oklab, var(--panel) 55%, transparent);
+}
+
+.site-footer__inner {
+  margin-inline: auto;
+  max-width: 72rem;
+  padding: 2rem 1rem 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    padding-inline: 1.5rem;
+  }
+}
+
+.site-footer__identity {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.site-footer__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foam);
+}
+
+.site-footer__tagline {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.site-footer__groups {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .site-footer__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .site-footer__inner {
+    grid-template-columns: minmax(12rem, 1.2fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .site-footer__identity {
+    grid-column: 1;
+  }
+
+  .site-footer__groups {
+    grid-column: 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer__copy {
+    grid-column: 1 / -1;
+  }
+}
+
+.site-footer__heading {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.site-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+/* Beats `.site-footer__link { min-height: 2rem }` (class) which otherwise
+ * overrides the older `footer a { min-height: 44px }` mobile rule. */
+@media (max-width: 639px) {
+  .site-footer a.site-footer__link {
+    min-height: 44px;
+    min-width: 44px;
+    box-sizing: border-box;
+  }
+}
+
+.site-footer__link:hover {
+  color: var(--foam);
+}
+
+.site-footer__link--current {
+  color: var(--cyan);
+}
+
+.site-footer__copy {
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* A row-name link is a discrete shop destination, not an inline prose link. */
+@media (max-width: 639px) {
+  .data-table th[scope="row"] a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    box-sizing: border-box;
+  }
+}
+
+.pass-name-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-pill--active {
+  color: #0c1612;
+  background: color-mix(in oklab, var(--cyan) 75%, white 25%);
+}
+
+.status-pill--reported {
+  border-color: color-mix(in oklab, var(--gold) 50%, transparent);
+  color: var(--gold);
+  background: color-mix(in oklab, var(--gold) 12%, transparent);
+}
+
+.status-pill--disputed {
+  color: #1a1204;
+  background: color-mix(in oklab, var(--gold) 80%, #ff8a3d 20%);
+  border: 1px solid color-mix(in oklab, var(--gold-soft) 70%, #c45a10 30%);
+}
+
+.code-row--disputed {
+  background: color-mix(in oklab, var(--gold) 8%, transparent);
+}
+
+.code-row--disputed td,
+.code-row--disputed th {
+  border-bottom-color: color-mix(in oklab, var(--gold-soft) 55%, var(--line));
+}
+
+.publisher-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Language control: icon-only trigger with a localized accessible name, and a
+   menu that stays `hidden` (unfocusable) until it opens. The 44px minimum is a
+   real computed size after this cascade, not a remembered source rule. */
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang-switch__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--foam);
+  cursor: pointer;
+}
+
+.lang-switch__trigger:hover,
+.lang-switch__trigger[aria-expanded="true"] {
+  border-color: color-mix(in oklab, var(--cyan) 50%, transparent);
+  color: var(--cyan);
+}
+
+.lang-switch__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 70;
+  min-width: 10rem;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.lang-switch__menu[hidden] {
+  display: none;
+}
+
+.lang-switch__item {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lang-switch__item:hover {
+  background: color-mix(in oklab, var(--cyan) 12%, transparent);
+  color: var(--foam);
+}
+
+.lang-switch__item.is-active {
+  color: var(--cyan);
+}

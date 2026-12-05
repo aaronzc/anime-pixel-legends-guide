@@ -1,0 +1,17 @@
+{
+  "_comment": "Generated from reviewed significant-change records. Do not edit by hand. Source: scripts/gen-sitemap-lastmod.mjs",
+  "_headDate": null,
+  "routes": {
+    "/": "2026-12-05",
+    "/about": "2026-12-05",
+    "/animals": "2026-12-05",
+    "/badges": "2026-12-05",
+    "/codes": "2026-12-05",
+    "/contact": "2026-12-05",
+    "/game-passes": "2026-12-05",
+    "/how-to-play": "2026-12-05",
+    "/instruments": "2026-12-05",
+    "/privacy": "2026-12-05",
+    "/zones": "2026-12-05"
+  }
+}

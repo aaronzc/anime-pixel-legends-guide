@@ -1,0 +1,173 @@
+{
+  "routes": [
+    "/",
+    "/codes",
+    "/game-passes",
+    "/badges",
+    "/how-to-play",
+    "/animals",
+    "/zones",
+    "/instruments",
+    "/about",
+    "/privacy",
+    "/contact"
+  ],
+  "media_routes": [
+    "/",
+    "/how-to-play",
+    "/badges"
+  ],
+  "assets": [
+    {
+      "id": "listing-hero",
+      "kind": "listing_preview",
+      "path": "/media/listing-hero.png",
+      "route": "/",
+      "width": 768,
+      "height": 432,
+      "sha256": "47366844fdac0e74afe63a23addb9b0aa3201f44443ff63d91e517d331f4e5f6",
+      "alt": "Promotional art from the official Wake Up An Animal Roblox listing",
+      "rights_basis": "Public official Roblox listing artwork; limited editorial identification and commentary.",
+      "caption": "Promotional art from the official Roblox listing — listing art, not a gameplay screenshot."
+    },
+    {
+      "id": "game-icon",
+      "kind": "entity_chip",
+      "path": "/media/game-icon.png",
+      "route": "/how-to-play",
+      "width": 512,
+      "height": 512,
+      "sha256": "19e593f3499bbb0cb68b520db568afc268fa7b63a7d73f6b7a1b69b65f327365",
+      "alt": "Wake Up An Animal game icon from the official Roblox listing",
+      "rights_basis": "Public official Roblox listing icon; small entity identification chip.",
+      "caption": "The game icon from the official Roblox listing."
+    },
+    {
+      "id": "badge-2796848926703051",
+      "kind": "badge_icon",
+      "path": "/media/badge-2796848926703051.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "d4531ceee51ae3b33154036d96ede12bb6065c70ec88e3da10d210061149da9f",
+      "alt": "First Wake-Up",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+    },
+    {
+      "id": "badge-1780437086072117",
+      "kind": "badge_icon",
+      "path": "/media/badge-1780437086072117.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "c7e85dedbcc029bd7e65acc81820a488454e3fe4d7a57d9734d5022d200b3357",
+      "alt": "Legendary Find",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+    },
+    {
+      "id": "badge-3077309857073428",
+      "kind": "badge_icon",
+      "path": "/media/badge-3077309857073428.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "bcda695476483103c1565861a3737129fb010c46f80657e0f5c7c97edad3924b",
+      "alt": "Frozen Kingdom",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+    },
+    {
+      "id": "badge-4197351554663319",
+      "kind": "badge_icon",
+      "path": "/media/badge-4197351554663319.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "822aa96cd1e645fcc96f0fd77f46f94aa753fdc1a71d5f8f47caa3fd6ec87d1c",
+      "alt": "Giant Waker",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+    },
+    {
+      "id": "badge-118719707111572",
+      "kind": "badge_icon",
+      "path": "/media/badge-118719707111572.png",
+      "route": "/badges",
+      "width": 150,
+      "height": 150,
+      "sha256": "c5d53b0a847bf8a746542f2185d54814275ec7d2b0874b90ec541f4eb1ee23f0",
+      "alt": "Zone Collector",
+      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+    }
+  ],
+  "declared_none": {
+    "passIcons": "Pass rows render text-only in this release; pass icons are not fetched.",
+    "videos": "No YouTube embed is rendered in this release."
+  },
+  "footer": {
+    "identity": "Wake Up An Animal Guide",
+    "tagline": "Independent fan guide for the Roblox game by FixEyeGames.",
+    "guides": {
+      "aria": "Footer guides",
+      "links": [
+        {
+          "href": "/codes",
+          "label": "Codes"
+        },
+        {
+          "href": "/game-passes",
+          "label": "Game Passes"
+        },
+        {
+          "href": "/badges",
+          "label": "Badges"
+        },
+        {
+          "href": "/how-to-play",
+          "label": "How to Play"
+        },
+        {
+          "href": "/animals",
+          "label": "Animals"
+        },
+        {
+          "href": "/zones",
+          "label": "Zones"
+        },
+        {
+          "href": "/instruments",
+          "label": "Instruments"
+        }
+      ]
+    },
+    "official": {
+      "aria": "Footer official",
+      "links": [
+        {
+          "href": "https://www.roblox.com/games/122281262593872/Wake-Up-An-Animal",
+          "label": "Official game page"
+        },
+        {
+          "href": "https://www.roblox.com/groups/159493385",
+          "label": "FixEyeGames group"
+        }
+      ]
+    },
+    "site": {
+      "aria": "Footer",
+      "links": [
+        {
+          "href": "/about",
+          "label": "About"
+        },
+        {
+          "href": "/privacy",
+          "label": "Privacy"
+        },
+        {
+          "href": "/contact",
+          "label": "Contact"
+        }
+      ]
+    },
+    "copyright": "Wake Up An Animal Guide"
+  }
+}

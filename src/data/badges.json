@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-05T06:35:00+08:00",
+  "checked_tz": "Asia/Shanghai (UTC+8)",
+  "source": "https://badges.roblox.com/v1/universes/10775965400/badges?limit=100",
+  "n_badges": 5,
+  "winRate_note": "winRatePercentage is the Roblox badge API's lifetime award rate for the badge, not a per-roll or per-zone drop chance.",
+  "badges": [
+    {
+      "id": 2796848926703051,
+      "name": "First Wake-Up",
+      "displayDescription": "Wake up your first animal.",
+      "created": "2026-11-13T15:40:22.216+00:00",
+      "awardedCount": 3104034,
+      "pastDayAwardedCount": 131721,
+      "winRatePercentage": 0.919,
+      "iconFile": "media/badge-2796848926703051.png"
+    },
+    {
+      "id": 1780437086072117,
+      "name": "Legendary Find",
+      "displayDescription": "Wake up a Legendary animal or rarer.",
+      "created": "2026-11-13T15:40:30.308+00:00",
+      "awardedCount": 2682360,
+      "pastDayAwardedCount": 121216,
+      "winRatePercentage": 0.846,
+      "iconFile": "media/badge-1780437086072117.png"
+    },
+    {
+      "id": 3077309857073428,
+      "name": "Frozen Kingdom",
+      "displayDescription": "Reach the Frozen Kingdom, zone 5.",
+      "created": "2026-11-13T15:40:34.728+00:00",
+      "awardedCount": 2100660,
+      "pastDayAwardedCount": 87978,
+      "winRatePercentage": 0.614,
+      "iconFile": "media/badge-3077309857073428.png"
+    },
+    {
+      "id": 4197351554663319,
+      "name": "Giant Waker",
+      "displayDescription": "Wake a sleeping giant with your throw, or catch its little version.",
+      "created": "2026-11-13T15:40:32.495+00:00",
+      "awardedCount": 1197708,
+      "pastDayAwardedCount": 53353,
+      "winRatePercentage": 0.372,
+      "iconFile": "media/badge-4197351554663319.png"
+    },
+    {
+      "id": 118719707111572,
+      "name": "Zone Collector",
+      "displayDescription": "Find every animal of one zone in the Animal Index.",
+      "created": "2026-11-13T15:40:36.94+00:00",
+      "awardedCount": 386383,
+      "pastDayAwardedCount": 17373,
+      "winRatePercentage": 0.121,
+      "iconFile": "media/badge-118719707111572.png"
+    }
+  ]
+}

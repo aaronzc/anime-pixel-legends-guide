@@ -1,0 +1,74 @@
+{
+  "siteName": "Wake Up An Animal Guide",
+  "summary": [
+    "A player guide to Wake Up An Animal on Roblox: working codes, all eight game passes with live prices, every badge with official award counts, and the animals and zones to chase."
+  ],
+  "entries": [
+    {
+      "section": "Codes",
+      "path": "/codes",
+      "title": "Working codes",
+      "blurb": "Two active codes: WAKEUP and SNOWY"
+    },
+    {
+      "section": "Game Passes",
+      "path": "/game-passes",
+      "title": "Eight game passes",
+      "blurb": "All eight passes with live Robux prices and descriptions"
+    },
+    {
+      "section": "Badges",
+      "path": "/badges",
+      "title": "Five official badges",
+      "blurb": "Badge award counts and lifetime win rates"
+    },
+    {
+      "section": "Animals",
+      "path": "/animals",
+      "title": "41+ animals",
+      "blurb": "Named animals across 8 zones with rarities"
+    },
+    {
+      "section": "Zones",
+      "path": "/zones",
+      "title": "Eight zones",
+      "blurb": "All eight zones in progression order"
+    },
+    {
+      "section": "Instruments",
+      "path": "/instruments",
+      "title": "20 instruments",
+      "blurb": "Luck-boosting instruments for animal wakes"
+    },
+    {
+      "section": "Overview",
+      "path": "/how-to-play",
+      "title": "How to play",
+      "blurb": "The loop, controls, rarities and offline cash in order"
+    },
+    {
+      "section": "About",
+      "path": "/about",
+      "title": "About this guide",
+      "blurb": "What this guide covers and how its figures are dated"
+    },
+    {
+      "section": "About",
+      "path": "/privacy",
+      "title": "Privacy policy",
+      "blurb": "Data handling, installed scripts and effective date"
+    },
+    {
+      "section": "About",
+      "path": "/contact",
+      "title": "Contact",
+      "blurb": "Where guide feedback and game help go"
+    }
+  ],
+  "officialSources": [
+    {
+      "label": "Official game page",
+      "url": "https://www.roblox.com/games/122281262593872/Wake-Up-An-Animal"
+    }
+  ]
+}

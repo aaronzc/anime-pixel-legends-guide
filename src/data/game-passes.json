@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-05T06:35:00+08:00",
+  "checked_tz": "Asia/Shanghai (UTC+8)",
+  "source": "https://apis.roblox.com/game-passes/v1/universes/10775965400/game-passes (per-pass product-info by pass id)",
+  "n_passes": 8,
+  "passes": [
+    { "id": 2098626391, "productId": 3736472232, "name": "Winter Pass", "displayDescription": "x2 Snowflakes from SNOWY animals and a snow trail behind you. Where chance boosts are allowed: 25% SNOWY chance in snowstorms instead of 10%.", "price_robux": 199, "isForSale": true, "created": "2026-11-26T08:54:33.769Z", "updated": "2026-11-30T00:43:58.737Z" },
+    { "id": 2093120991, "productId": 3732938810, "name": "+5 Pen Slots", "displayDescription": "5 more animals in your pen, forever!", "price_robux": 99, "isForSale": true, "created": "2026-11-17T23:40:40.184Z", "updated": "2026-11-17T23:40:40.184Z" },
+    { "id": 2092341011, "productId": 3732938806, "name": "VIP", "displayDescription": "Gold VIP tag, +20% money and a free x1000 LUCK throw every day!", "price_robux": 299, "isForSale": true, "created": "2026-11-17T23:40:38.339Z", "updated": "2026-11-17T23:40:38.339Z" },
+    { "id": 2082224257, "productId": 3730481462, "name": "x8 LUCK", "displayDescription": "8 times the luck on every throw!", "price_robux": 388, "isForSale": true, "created": "2026-11-11T21:12:14.041Z", "updated": "2026-11-11T21:12:14.041Z" },
+    { "id": 2083106257, "productId": 3730481448, "name": "x4 LUCK", "displayDescription": "4 times the luck on every throw!", "price_robux": 194, "isForSale": true, "created": "2026-11-11T21:12:09.353Z", "updated": "2026-11-11T21:12:09.353Z" },
+    { "id": 2082374256, "productId": 3730481425, "name": "x2 LUCK", "displayDescription": "Twice the luck on every throw!", "price_robux": 97, "isForSale": true, "created": "2026-11-11T21:12:04.651Z", "updated": "2026-11-11T21:12:04.651Z" },
+    { "id": 2082224256, "productId": 3730481398, "name": "x2 BREATH", "displayDescription": "Double BREATH from every training cycle!", "price_robux": 116, "isForSale": true, "created": "2026-11-11T21:12:00.052Z", "updated": "2026-11-11T21:12:00.052Z" },
+    { "id": 2083286258, "productId": 3730481370, "name": "x2 Cash", "displayDescription": "Double money from every animal!", "price_robux": 78, "isForSale": true, "created": "2026-11-11T21:11:55.522Z", "updated": "2026-11-11T21:11:55.522Z" }
+  ]
+}

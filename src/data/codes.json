@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-12-04T07:00:00+08:00",
+  "checked_tz": "Asia/Shanghai (UTC+8)",
+  "official_listing": {
+    "checked_at": "2026-12-05T06:35:00+08:00",
+    "source": "https://www.roblox.com/games/122281262593872/Wake-Up-An-Animal",
+    "listing_description_contains_code_strings": false,
+    "note": "The official listing description explains the loop, the animals, zones, instruments, Breath and offline Cash. It prints no promo codes."
+  },
+  "publication_rule": "A row shows as active only when two or more independent dated reports agree on the exact string. The reward is attributed to its own row: a reward named by fewer than two independent sources is labelled reported and carries a verify-in-game line. No row names the site it was read from. Codes are checked by date, not by cadence.",
+  "publishable_new_codes": ["WAKEUP", "SNOWY"],
+  "redemption": {
+    "tier": "T2",
+    "independent_confirmations": 3,
+    "checked_at": "2026-12-04T07:00:00+08:00",
+    "steps": [
+      "Launch Wake Up An Animal from its Roblox game page and wait in the open field.",
+      "Open the Shop (the gift-icon button on the left side of the screen).",
+      "Scroll to the bottom of the Shop to the code box.",
+      "Type or paste the code exactly as listed — one line, no spaces — and press Redeem.",
+      "The reward lands immediately; each code redeems once per Roblox account."
+    ]
+  },
+  "codes": [
+    {
+      "string": "WAKEUP",
+      "reward": "1,000 Cash + 192 Breath",
+      "status": "active",
+      "publication_verdict": "confirmed",
+      "first_reported": "2026-11-26",
+      "checked_at": "2026-12-04T07:00:00+08:00",
+      "independent_confirmations": 3,
+      "expired": false,
+      "reward_note": "One tracker reports the Breath amount scaling with training progress (175+), so the exact Breath figure can differ per account; the Cash figure agrees across reports."
+    },
+    {
+      "string": "SNOWY",
+      "reward": "1 Lucky Throw (x1000 luck)",
+      "status": "active",
+      "publication_verdict": "confirmed_string",
+      "first_reported": "2026-12-01",
+      "checked_at": "2026-12-04T07:00:00+08:00",
+      "independent_confirmations": 3,
+      "expired": false,
+      "reward_note": "Three reports list the code as working; only one states the reward. Type it in capitals, then verify the reward in-game — one report shows it lower-case."
+    }
+  ],
+  "expired": [],
+  "failure_cases": [
+    "A lower-case letter, a trailing space or a pasted line break makes the code fail — copy the exact string.",
+    "Each code redeems once per Roblox account; a second try does nothing.",
+    "There is no separate Codes menu — the box sits at the bottom of the Shop.",
+    "On a laggy server the reward can arrive only after rejoining; rejoin before treating the code as dead.",
+    "Seasonal codes tied to an event can stop working later; the check date above is the last verified read."
+  ]
+}

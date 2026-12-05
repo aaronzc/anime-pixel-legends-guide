@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-05T06:40:00+08:00",
+  "basis": "Public community reports read 5 December 2026 (one dedicated fan wiki, one tracker site, one publisher list). Every row below is labelled community or single-source in the page data; none is presented as official. No row names the site it was read from.",
+  "zones": {
+    "count_official": 8,
+    "layout_official": "zones sit in a line outward from the starter field; distance comes from Breath training (listing description)",
+    "named": [
+      { "name": "Frozen Kingdom", "number": 5, "status": "official", "evidence": "Official badge: 'Reach the Frozen Kingdom, zone 5.'" },
+      { "name": "Cosmic Galaxy", "number": null, "status": "community", "evidence": "named in two community reports, checked 29 Nov 2026" },
+      { "name": "Eternal Frost", "number": null, "status": "community", "evidence": "winter zone named in two community reports; said to open beyond Cosmic Galaxy and to hold 12 animals added 28 Nov 2026" },
+      { "name": "Echo Rift", "number": null, "status": "community", "evidence": "named in one community report; placement unestablished" }
+    ],
+    "gaps": "No public source lists all eight zone names or any Breath threshold; those cells stay empty rather than estimated."
+  },
+  "animals": {
+    "count_official": "41+ (listing description)",
+    "named": [
+      { "name": "Rabbit", "zone": "starter field", "status": "community-single", "income_report": "about $4/sec, one player's playthrough" },
+      { "name": "Raccoon", "zone": null, "status": "community-single", "income_report": "about 15,000/sec, one player's playthrough" },
+      { "name": "Elephant", "zone": null, "status": "community-single", "income_report": null },
+      { "name": "Mammoth", "zone": null, "status": "community-single", "income_report": "about 44 billion/sec, one player's playthrough" },
+      { "name": "Dinosaur", "zone": null, "status": "community-single", "income_report": "about 12.5 trillion/sec, one player's playthrough" },
+      { "name": "Obsidian Golem", "zone": "late volcanic-looking area", "status": "community-single", "income_report": "about 150 trillion/sec, one player's playthrough" },
+      { "name": "Frost Sprout", "zone": "Eternal Frost", "status": "community-two", "added_report": "2026-11-28" },
+      { "name": "Eternal Frost Titan", "zone": "Eternal Frost", "rarity": "Secret", "status": "community-two", "added_report": "2026-11-28" }
+    ],
+    "gaps": "Rarities other than Eternal Frost Titan are unlabelled by any public source; the game page names Rare, Secret and Rainbow as rarity families and describes the rarest finds as 1-in-trillions odds."
+  },
+  "rarity_families_official": [
+    { "name": "RARE", "evidence": "listing description" },
+    { "name": "SECRET", "evidence": "listing description" },
+    { "name": "RAINBOW", "evidence": "listing description" },
+    { "name": "Legendary", "evidence": "official badge 'Wake up a Legendary animal or rarer.' — sits above Rare by that wording" }
+  ],
+  "instruments": {
+    "count_official": "20 (listing description: 'Unlock 20 INSTRUMENTS to boost your LUCK')",
+    "named": [],
+    "gaps": "No public source names all 20 instruments; reports describe the first ones as starter wind instruments bought in an in-game shop.",
+    "effects_split_community": "Instruments raise Luck, not range; Breath raises range (three community reports agree, checked 29 Nov 2026)."
+  },
+  "mechanics": [
+    { "fact": "Animals sleep in the field and wake when your wake blast reaches them; unknown animals show as a dark silhouette until woken.", "status": "community" },
+    { "fact": "Breath is trained at in-game fans by holding E.", "status": "community" },
+    { "fact": "Zone borders played a piano note as the wave passed, from an update the reports call ECHOBOUND.", "status": "community-single" },
+    { "fact": "The game page states animals earn Cash even while you are offline.", "status": "official" },
+    { "fact": "The Winter Pass doubles Snowflakes from SNOWY animals and raises snowstorm SNOWY chance from 10% to 25% per its own official description.", "status": "official" }
+  ],
+  "update_reports": [
+    { "report": "Community reports describe a 'Frozen World' drop of 12 winter animals and three new instruments plus three fans, dated 28 November 2026.", "status": "community", "note": "The official pass record shows the Winter Pass created 26 November 2026 08:54 UTC; a pass creation time is not itself a patch date." }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "wake-up-an-animal-guide",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/check-native-arch.cjs && npm run test:translation-review && node scripts/gen-sitemap-lastmod.mjs",
+    "build": "next build",
+    "postbuild": "npm run test:translation-review && node scripts/write-robots.mjs && node scripts/write-llms.mjs scripts/llms.config.json && npm run test:nav && npm run test:media && npm run test:copy && npm run test:identity && npm run test:official-facts && npm run test:locale-audit && npm run smoke",
+    "test:translation-review": "python3 scripts/check_translation_review.py --dict-dir src/lib/i18n/messages --review-dir docs/translation-review --locales \"$(node -p \"require('./docs/locales.contract.json').locales.join(',')\")\"",
+    "test:locale-audit": "node scripts/locale-audit.mjs",
+    "test:locale-audit:negative": "node scripts/locale-audit-negative.mjs",
+    "test:copy": "node --test scripts/copy-truth.test.mjs",
+    "test:identity": "node --test scripts/site-identity-audit.test.mjs",
+    "test:official-facts": "node scripts/official-facts-audit.test.mjs",
+    "test:lastmod": "node scripts/lastmod-gate.mjs",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "smoke": "node scripts/static-smoke.mjs",
+    "test:nav": "node --test scripts/nav-audit.test.mjs",
+    "test:nav:negative": "node scripts/nav-negative-tests.mjs",
+    "test:media": "node --test scripts/media-footer-audit.test.mjs",
+    "test:media:negative": "node scripts/media-footer-negative-tests.mjs && node scripts/media-footer-extra-negative-tests.mjs",
+    "build:frozen": "node scripts/check-native-arch.cjs && node scripts/gen-sitemap-lastmod.mjs && npm --ignore-scripts run build && npm run postbuild",
+    "qa:frozen": "npm run lint && npm run typecheck && npm run build:frozen && npm run test:lastmod && npm run test:depth && npm run test:nav:negative && npm run test:media:negative && npm run test:code:negative && npm run test:official-facts:negative && npm run test:copy:negative && npm run test:final:negative",
+    "gen:sitemap": "node scripts/gen-sitemap-lastmod.mjs",
+    "test:code:negative": "node scripts/code-publication-negative-tests.mjs",
+    "test:depth": "python3 scripts/verify_page_depth_local.py . --json",
+    "test:copy:negative": "node scripts/copy-truth-negative-tests.mjs",
+    "test:official-facts:negative": "node scripts/official-facts-negative-tests.mjs",
+    "test:final:negative": "node scripts/final-gate-negative-tests.mjs"
+  },
+  "dependencies": {
+    "next": "15.5.28",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "css-tree": "3.2.1",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.28",
+    "parse5": "8.1.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "allowScripts": {
+    "unrs-resolver@1.12.2": true
+  }
+}

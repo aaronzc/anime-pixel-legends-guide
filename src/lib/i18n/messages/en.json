@@ -1,0 +1,1368 @@
+{
+  "_status": "source",
+  "common": {
+    "siteName": "Wake Up An Animal Guide",
+    "siteShort": "Wake Up An Animal",
+    "defaultTitle": "Wake Up An Animal on Roblox — Codes, Passes, Badges & Animals",
+    "defaultDescription": "A player guide to Wake Up An Animal on Roblox: working codes, all eight game passes with live prices, every badge with official award counts, and the animals and zones to chase.",
+    "primaryNavLabel": "Primary",
+    "languageSwitcherAria": "Language",
+    "afterThis": "After this",
+    "faqHeading": "FAQ",
+    "footerBlurb": "Independent fan guide for the Roblox game by FixEyeGames.",
+    "footerCopyright": "© {year} {siteName}",
+    "footerSources": "Figures come from the official Roblox listing, badge and store records and public player reports, checked on the dates shown.",
+    "footer": {
+      "guidesAria": "Footer guides",
+      "guidesHeading": "Guides",
+      "officialAria": "Footer official",
+      "officialHeading": "Official",
+      "siteAria": "Footer",
+      "siteHeading": "Site",
+      "labels": {
+        "/codes": "Codes",
+        "/game-passes": "Game Passes",
+        "/badges": "Badges",
+        "/how-to-play": "How to Play",
+        "/animals": "Animals",
+        "/zones": "Zones",
+        "/instruments": "Instruments",
+        "/about": "About",
+        "/privacy": "Privacy",
+        "/contact": "Contact",
+        "official:play": "Official game page",
+        "official:group": "FixEyeGames group"
+      }
+    },
+    "notFound": {
+      "title": "Page not found — Wake Up An Animal Guide",
+      "h1": "Page not found",
+      "body": "This URL is not part of the guide. Use the header navigation or start from the home page.",
+      "home": "Wake Up An Animal Guide home"
+    }
+  },
+  "nav": {
+    "/": "Home",
+    "/codes": "Codes",
+    "/game-passes": "Game Passes",
+    "/badges": "Badges",
+    "/how-to-play": "How to Play",
+    "/animals": "Animals",
+    "/zones": "Zones",
+    "/instruments": "Instruments",
+    "/about": "About",
+    "/privacy": "Privacy",
+    "/contact": "Contact"
+  },
+  "data": {
+    "media": {
+      "homeHero": {
+        "alt": "Promotional art from the official Wake Up An Animal Roblox listing"
+      },
+      "gameIcon": {
+        "alt": "Wake Up An Animal game icon from the official Roblox listing"
+      }
+    },
+    "labels": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "active": "active",
+      "reported": "reported",
+      "forSale": "For sale",
+      "notForSale": "Not for sale",
+      "recordCreated": "Record created",
+      "noValue": "—",
+      "notPublished": "not published",
+      "noteLabel": "Note:",
+      "mediaCredit": "Official listing on Roblox",
+      "status": {
+        "official": "official",
+        "community": "community",
+        "single-report": "single report",
+        "community-single": "single report",
+        "community-two": "community",
+        "active": "active",
+        "reported": "reported"
+      }
+    }
+  },
+  "pages": {
+    "/": {
+      "meta": {
+        "title": "Wake Up An Animal on Roblox — Codes, Passes, Badges & Animals",
+        "description": "A player guide to Wake Up An Animal on Roblox: working codes, all eight game passes with live prices, every badge with official award counts, and the animals and zones to chase.",
+        "h1": "Wake Up An Animal Guide"
+      },
+      "blocks": [
+        {
+          "t": "hero",
+          "kicker": "Independent player guide to {gameName} on Roblox by {creator}",
+          "lead": "Wake Up An Animal is a Roblox incremental simulator about waking sleeping animals with a musical blast. Train Breath at the fans, throw so the wave reaches the field, collect the animals that join you, and spend the Cash they earn on the instruments and pen space that push you toward the next zone. This guide keeps the live tables the game does not put in one place: every working code, all eight passes with their store prices, and each official badge with its award count.",
+          "actions": [
+            {
+              "label": "Working codes",
+              "href": "/codes"
+            },
+            {
+              "label": "All eight game passes",
+              "href": "/game-passes"
+            }
+          ],
+          "media": "gameIcon",
+          "caption": "The official game icon from the Roblox listing for {gameName}."
+        },
+        {
+          "t": "section",
+          "id": "counters",
+          "title": "The game right now",
+          "parts": [
+            {
+              "t": "stats",
+              "items": [
+                {
+                  "label": "Playing",
+                  "value": "{playing}"
+                },
+                {
+                  "label": "Visits",
+                  "value": "{visits}"
+                },
+                {
+                  "label": "Favourites",
+                  "value": "{favourites}"
+                },
+                {
+                  "label": "Server size",
+                  "value": "{maxPlayers} players"
+                }
+              ]
+            },
+            {
+              "t": "checked",
+              "text": "Live counters read from the official Roblox record on {gamesDate}. They move minute by minute in the live game; this is the dated reading, not a feed.",
+              "links": [
+                {
+                  "label": "Official game page",
+                  "href": "{playUrl}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "quick-answers",
+          "title": "Quick answers",
+          "parts": [
+            {
+              "t": "features",
+              "items": [
+                "**Codes:** {activeCodeCount} strings are active on {codesDate}. `{activeCode}` pays {activeCodeReward}; `{snowyCode}` grants {snowyReward} and is the one row whose reward rests on a single report. The full table, the redemption path and the failure cases are on [codes](/codes).",
+                "**Passes:** the store lists {passCount} game passes, all for sale. The cheapest is {cheapestPass} at R${cheapestPassPrice}; the biggest luck bundle is x8 LUCK at R${x8LuckPrice}. Prices and exact effects are on [game passes](/game-passes).",
+                "**Badges:** the game carries {badgeCount} official badges. {badgeTopName} sits at a {badgeTopRate} lifetime award share and {badgeWallName} at {badgeWallRate}; the counts, the created stamps and the honest reading of both are on [badges](/badges).",
+                "**Animals and zones:** the listing promises {animalCount} animals across {zoneCount} zones, with Rare, Secret and Rainbow families. The named rows players report, and the mechanics behind the dark silhouettes, are on [animals](/animals) and [zones](/zones).",
+                "**Instruments:** the listing promises {instrumentCount} instruments that boost Luck. What Luck changes, what it does not change and the upgrade order players report are on [instruments](/instruments)."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "start-here",
+          "title": "Start here",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Every card opens one task page. If you are new, read the overview first; if you are mid-run, jump straight to the table you need."
+            },
+            {
+              "t": "cards",
+              "items": [
+                {
+                  "kicker": "How to play",
+                  "title": "The loop, controls and systems",
+                  "body": "What the game is, the wake-and-collect loop in order, the run limits, and every system the listing names.",
+                  "href": "/how-to-play"
+                },
+                {
+                  "kicker": "Codes",
+                  "title": "The codes that work today",
+                  "body": "Both active strings, the reward each one grants, the five-step Shop path and what to try when the box rejects a code.",
+                  "href": "/codes"
+                },
+                {
+                  "kicker": "Game passes",
+                  "title": "All eight passes and their prices",
+                  "body": "Live Robux prices, the developer's own effect text, bundle arithmetic and what free play already covers.",
+                  "href": "/game-passes"
+                },
+                {
+                  "kicker": "Badges",
+                  "title": "Every badge with its award count",
+                  "body": "Five official rows, each with its unlock line, lifetime award share, past-day count and created stamp.",
+                  "href": "/badges"
+                },
+                {
+                  "kicker": "Animals",
+                  "title": "Rarities and the collection",
+                  "body": "The 41+ promise, the rarity families, the named animals players report and how the dark silhouettes work.",
+                  "href": "/animals"
+                },
+                {
+                  "kicker": "Zones",
+                  "title": "All eight zones in order",
+                  "body": "What is official about the zone line, the named community rows, and the Breath progression advice.",
+                  "href": "/zones"
+                },
+                {
+                  "kicker": "Instruments",
+                  "title": "Luck and the music shop",
+                  "body": "The 20-instrument promise, what Luck changes, the honest gap in public naming and the upgrade order.",
+                  "href": "/instruments"
+                },
+                {
+                  "kicker": "About",
+                  "title": "What this guide is",
+                  "body": "Scope, the date model, ownership, and where game, account and purchase problems actually belong.",
+                  "href": "/about"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "loop",
+          "title": "The loop in one screen",
+          "parts": [
+            {
+              "t": "p",
+              "text": "A session starts in the open field. Hold E at a fan to train Breath, then throw: the wake blast travels only as far as your Breath allows, and every sleeping animal it reaches joins the pen and starts earning Cash. Cash buys the next instrument for Luck and the next pen slot for capacity; Breath buys distance, and distance is what opens the next zone. The listing says animals keep earning even while you are offline, so a long break is not wasted time.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "figure",
+              "media": "homeHero",
+              "caption": "Promotional art from the official Roblox listing — listing art, not a gameplay screenshot."
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The loop is deliberately short, and the long game is collection rather than a finish line: the listing sets {animalCount} animals across {zoneCount} zones as the promise, and the rarest finds are described there as 1-in-trillions odds. The [how to play](/how-to-play) page lays the same loop out step by step for a first session."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "what-this-is",
+          "title": "What this guide is",
+          "parts": [
+            {
+              "t": "p",
+              "text": "This is a fan-made reference for one game: place `{placeId}` by the {creator} group. Volatile blocks carry the date they were checked, official records are labelled official, community rows say community or single report, and every table renders the rows its headline count claims. Start with [how to play](/how-to-play) for orientation, then use the tables when you need a code, a price or a badge number."
+            }
+          ]
+        },
+        {
+          "t": "after",
+          "links": [
+            {
+              "label": "How to play",
+              "href": "/how-to-play"
+            },
+            {
+              "label": "Codes",
+              "href": "/codes"
+            },
+            {
+              "label": "Game passes",
+              "href": "/game-passes"
+            },
+            {
+              "label": "Badges",
+              "href": "/badges"
+            }
+          ]
+        }
+      ]
+    },
+    "/codes": {
+      "meta": {
+        "title": "Wake Up An Animal Codes (December 2026)",
+        "description": "The Wake Up An Animal codes working as of 4 December 2026, what each one grants, how to redeem them in the Shop, and what to try when the box rejects one.",
+        "h1": "Wake Up An Animal Codes"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "kicker": "Working codes checked 4 December 2026",
+          "lead": "Two strings are live on {codesDate}: {activeCode} and {snowyCode}. Each row below gives the reward the reports agree on, the date the string was first reported, and the caveats that belong to that specific reward. The official listing itself prints no codes, so the table is built from dated public reports and labelled accordingly."
+        },
+        {
+          "t": "section",
+          "id": "codes",
+          "title": "The codes and what they grant",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Copy a code with the button beside it, then paste it into the code box exactly as shown. A row counts as active here only when two or more independent dated reports agree on the same string; the reward note under each row says how solid that reward is on its own.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "data",
+              "kind": "codes",
+              "caption": "Wake Up An Animal codes with rewards and status",
+              "headers": [
+                "Code",
+                "Reward",
+                "Status",
+                "First reported"
+              ]
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The {activeCode} Cash figure is consistent across reports, while one tracker puts the Breath part higher on a trained account; treat 192 as the reported floor rather than a fixed payout. {snowyCode} is confirmed as a working string by {snowyConfirmations} reports, but only one states the reward, which is why its row carries a single-report note and the prompt to verify the throw in game."
+            },
+            {
+              "t": "checked",
+              "text": "Code strings and rewards checked {codesDate}."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "expired",
+          "title": "Expired codes",
+          "parts": [
+            {
+              "t": "p",
+              "text": "No code has been reported dead as of 4 December 2026. That is a dated statement about the reports read for this table, not a promise that every string will work forever: a seasonal code can stop working after its event closes, and this block will gain a row on the next check if a report confirms one has died.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The count is explicit: {activeCodeCount} active and {expiredCodeCount} expired rows at this check. If the box refuses {activeCode} or {snowyCode} today, work through the failure cases below before assuming the code is gone."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "redeem",
+          "title": "How to redeem a code",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The redemption path is short, but it is not in the open field: the box sits at the bottom of the Shop. The five steps below are the ordered route from the Roblox game page to the reward landing.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "data",
+              "kind": "redemptionSteps"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "Redeem one code at a time and wait for the confirmation before starting the next. If the reward does not appear, rejoin the server once before treating the code as broken — a lagging session can deliver late."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "failures",
+          "title": "Why a code fails",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Most rejections are input problems rather than dead codes. These are the five cases worth ruling out first, in the order that usually finds the answer.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "data",
+              "kind": "failureCases"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "purpose",
+          "title": "What the codes are actually for",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Cash and Breath feed two different bottlenecks. Cash buys instruments, which raise Luck, and pen space, which lets more animals earn at once; Breath is the range stat, and range is what lets a throw reach a farther field. A code that pays both therefore shortens the early grind on two fronts at once, but neither reward replaces playing the loop: the Cash is a nudge toward your first instrument, and the Breath is a head start on the training you would do at the fans anyway.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "If you have not bought anything yet, spend the code Cash before spending Robux. The [game passes](/game-passes) page shows which paid luck effects stack with the free throw, and the [instruments](/instruments) page explains why Luck changes rarity rather than reach."
+            }
+          ]
+        },
+        {
+          "t": "after",
+          "links": [
+            {
+              "label": "Game passes",
+              "href": "/game-passes"
+            },
+            {
+              "label": "Animals",
+              "href": "/animals"
+            },
+            {
+              "label": "Instruments",
+              "href": "/instruments"
+            }
+          ]
+        }
+      ]
+    },
+    "/game-passes": {
+      "meta": {
+        "title": "Wake Up An Animal Game Passes: Prices and What to Buy First",
+        "description": "All eight Wake Up An Animal game passes with live Robux prices, exactly what each one does, which to buy first, and what free play already covers.",
+        "h1": "Wake Up An Animal Game Passes"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "kicker": "Store records checked 5 December 2026",
+          "lead": "The game lists {passCount} game passes and every one is for sale on {passesDate}. The table below keeps the developer's own effect text verbatim beside the live Robux price, because the difference between a luck pass and a Breath pass decides whether it is worth buying at all. All prices are store records from this check; confirm them in the in-game store before paying.",
+          "spacing": "mt-2"
+        },
+        {
+          "t": "section",
+          "id": "passes",
+          "title": "All eight game passes",
+          "parts": [
+            {
+              "t": "data",
+              "kind": "passes",
+              "caption": "Wake Up An Animal game passes with live Robux prices",
+              "headers": [
+                "Pass",
+                "Price (R$)",
+                "What it does",
+                "Sale status"
+              ]
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The Winter Pass row carries its own record date, {winterCreated}, because that is when the store created the product. A pass record date is not a patch date, so treat it as the moment the item appeared in the store rather than as the date of a game update."
+            },
+            {
+              "t": "checked",
+              "text": "Prices, descriptions and sale states read from the official store record on {passesDate}."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "limits",
+          "title": "What each pass does not do",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Three boundaries matter more than the headline numbers, and all three come from the official text rather than from player guesswork.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "features",
+              "spacing": "mt-3",
+              "items": [
+                "**Luck passes raise rarity, not range.** x2, x4 and x8 LUCK multiply the luck on every throw; none of them extends the wake blast. Range is Breath, so a luck pass cannot reach an animal that sits outside your Breath radius.",
+                "**x2 Cash doubles money, not luck.** The text says double money from every animal. It raises the income of what you already own and does nothing to the rarity of the next wake-up.",
+                "**The Winter Pass only matters with SNOWY animals.** It doubles Snowflakes from SNOWY animals and raises the SNOWY chance in snowstorms from 10% to 25%. Outside a snowstorm, or without SNOWY animals in play, the value is the snow trail rather than the economy."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "bundles",
+          "title": "Bundle arithmetic",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The luck passes are sold as separate products, so the first decision is whether stacking the two cheaper tiers beats the top tier. The rows show x2 LUCK at R${x2LuckPrice} and x4 LUCK at R${x4LuckPrice}; buying both costs R${luckComboPrice} in total and gives the same 8x multiplier as the single x8 LUCK product at R${x8LuckPrice}. The combination saves R${luckComboSaving} at these prices, but it means two purchases instead of one.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "VIP is a different shape of value: R${vipPrice} bundles a free x1000 LUCK throw each day, +20% money and the gold tag. That once-a-day throw is far larger than the x8 multiplier on its own, but it is one throw per day rather than a permanent multiplier on every throw, so it suits a player who logs in regularly more than one who plays in long occasional sessions. The [instruments](/instruments) page shows how these paid luck effects stack with the free luck you earn in game."
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The cheapest first purchase on the store today is {cheapestPass} at R${cheapestPassPrice}. If your only goal is to speed up the early loop, that is the lowest entry point; if you have not redeemed {activeCode} yet, do that first because the code Cash costs nothing and moves you toward the same first instrument."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "free-play",
+          "title": "What happens if you buy nothing",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Free play reaches the whole collection. The listing sets {animalCount} animals across {zoneCount} zones and prints no paid-only zone or animal; passes scale how quickly you get there rather than unlocking a separate map. Breath still trains at the fans, Cash still accumulates from the pen, and instruments still come from the in-game music shop. A free account progresses on the same loop as a paying one, only more slowly at the luck and income multipliers.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "That makes the purchase question a speed question, not an access question. Buy a pass when the bottleneck you feel in play matches its effect: luck passes when the same common animals keep appearing, x2 Cash when income stalls, x2 BREATH when the next field sits just out of reach. Advice, not a rule printed by the game."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "confirm",
+          "title": "Confirm the price before buying",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Robux prices shown here are store records checked on {passesDate}. The in-game store is the authority at the moment of purchase: open it, read the price on the row you intend to buy, and compare it with this table before confirming. A sale, a bundle change or a regional price display can make the live store differ from a dated record, and the page will move its check date the next time the records are read.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "Nothing on this page is a purchase link and no price here can charge an account. Purchases happen only inside Roblox after you confirm them there."
+            }
+          ]
+        },
+        {
+          "t": "after",
+          "links": [
+            {
+              "label": "Codes first — free rewards",
+              "href": "/codes"
+            },
+            {
+              "label": "Badges — Zone Collector as the long goal",
+              "href": "/badges"
+            },
+            {
+              "label": "Instruments and luck",
+              "href": "/instruments"
+            }
+          ]
+        }
+      ]
+    },
+    "/badges": {
+      "meta": {
+        "title": "Wake Up An Animal Badges: Award Counts and Win Rates",
+        "description": "The five official Wake Up An Animal badges with each award count, lifetime win rate and unlock condition, read from the Roblox badge records on 5 December 2026.",
+        "h1": "Wake Up An Animal Badges"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "kicker": "Official badge records read 5 December 2026",
+          "lead": "The game carries {badgeCount} official badges, and each row below is a direct read of the Roblox badge record: the unlock line, the lifetime award count, the award share, the past-day count and the created stamp. Rows are sorted from the most-awarded badge down, so the top of the table is the step almost every player reaches and the bottom is the wall.",
+          "spacing": "mt-2"
+        },
+        {
+          "t": "section",
+          "id": "records",
+          "title": "The five official badges",
+          "parts": [
+            {
+              "t": "p",
+              "text": "An award count is the number of players who have ever earned that badge, not the number who are playing now. The share column is the badge API's own award rate measured from 0 to 1 — 0.919 means about 91.9% of players ever earned the badge — and the created stamp is when the badge record itself appeared. Read a row left to right: who it is for, how many reached it, how rare that is across the lifetime of the game, how many earned it in the past day, and when the record began.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "data",
+              "kind": "badges",
+              "caption": "Wake Up An Animal official badges with award counts and lifetime award shares",
+              "headers": [
+                "Icon",
+                "Badge",
+                "Unlock condition",
+                "Times awarded",
+                "Lifetime award share",
+                "Past day",
+                "Created"
+              ]
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The lifetime award share is the badge API's own percentage for how many players ever reached the badge. It is not your odds per throw, not a per-zone drop chance, and not a measure of how likely the next wake-up is to be rare; those are separate game mechanics. A badge with a high share simply means a large slice of all players have earned it at some point."
+            },
+            {
+              "t": "checked",
+              "text": "Badge records and award counts read from the official Roblox badge API on {badgesDate}."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "reading",
+          "title": "Reading the numbers",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The funnel is steep and the two ends tell the story. {badgeTopName} sits at a {badgeTopRate} lifetime award share, which is about as close to universal as a badge gets: waking the first animal is the step the game is built around. {badgeWallName} sits at {badgeWallRate}, roughly one player in eight, and it is the real long game: finding every animal of a single zone in the Animal Index asks for a complete set rather than one lucky wake-up.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The Frozen Kingdom badge proves a zone name that the rest of the public record leaves unnamed: its unlock line says 'Reach the Frozen Kingdom, zone 5.' That makes zone 5 the one numbered zone with an official name attached, and it is why the [zones page](/zones) can label one row official while the others stay community rows."
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "Between those ends, Legendary Find and Giant Waker mark the rarity chase, while Frozen Kingdom marks distance. If you are deciding what to chase next, the answer depends on which row is still missing: distance for the zone badge, breadth for the collector badge. The [animals page](/animals) explains the Index side of that collection."
+            }
+          ]
+        },
+        {
+          "t": "after",
+          "links": [
+            {
+              "label": "Zones",
+              "href": "/zones"
+            },
+            {
+              "label": "Animals",
+              "href": "/animals"
+            }
+          ]
+        }
+      ]
+    },
+    "/how-to-play": {
+      "meta": {
+        "title": "How to Play Wake Up An Animal: Loop, Controls and Systems",
+        "description": "What Wake Up An Animal is, how the wake-and-collect loop runs, and which controls, rarities and offline earnings a first-session player needs to know.",
+        "h1": "How to Play Wake Up An Animal"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "kicker": "First-session overview · checked {checkedDate}",
+          "lead": "A first session needs four things: the fan that trains Breath, the throw that wakes animals, the pen that turns them into Cash, and the music shop that turns Cash into Luck. This page puts those in order, then lists every system the official listing names so a new player knows what the HUD and the shop are actually for.",
+          "spacing": "mt-2"
+        },
+        {
+          "t": "section",
+          "id": "what-it-is",
+          "title": "What the game is",
+          "parts": [
+            {
+              "t": "p",
+              "text": "**{gameName}** is a Roblox incremental simulator published by the [{creator}]({groupUrl}) group, place ID `{placeId}` and universe `{universeId}`. The official record files it under {genreSlash}, opens servers of {maxPlayers} players, and uses R15 avatars. It is free to play. The listing describes the fantasy plainly: play instruments, wake amazing animals, train Breath to reach farther, and grow a collection.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "chip",
+              "media": "gameIcon",
+              "caption": "The game icon from the official Roblox listing."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "core-loop",
+          "title": "The core loop, in order",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The loop is one chain, repeated with bigger numbers each pass. Run it in this order and the early game stops feeling like guesswork.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "steps",
+              "spacing": "mt-3",
+              "items": [
+                "**Train Breath at the fans.** Hold E at a fan in the field to build the Breath stat. Breath sets how far your wake blast reaches.",
+                "**Throw so the blast reaches a sleeping animal.** The wave wakes animals inside its range; an animal outside the range stays asleep no matter how many throws you make.",
+                "**Let the woken animals join and earn Cash.** The listing says animals earn Cash even while you are offline, so the pen keeps working between sessions.",
+                "**Spend Cash on instruments and pen space.** Instruments raise Luck, which changes the rarity of what you wake, and pen space decides how many animals earn at once.",
+                "**Push Breath farther to open the next zone.** New zones are distance, not a menu unlock: the next field is beyond the reach of your current Breath."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "rules",
+          "title": "Run rules and limits",
+          "parts": [
+            {
+              "t": "features",
+              "spacing": "mt-2",
+              "items": [
+                "**Server size is {maxPlayers} players.** The official record caps a server at five, so the field is shared with a small group rather than a crowd.",
+                "**There is no published ending.** The listing sets collection as the goal: grow the collection and become the best. Treat the endgame as completing the Index, not reaching a final screen.",
+                "**The promise is {animalCount} animals across {zoneCount} zones.** Those are the developer's own numbers, and they are the scale to plan around.",
+                "**Progress is persistent and offline.** Cash keeps accruing from the pen while you are away, so returning after a break does not reset the loop.",
+                "**The rarest finds are described as 1-in-trillions odds.** That is a listing claim about the top of the rarity table, not a published per-throw chance."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "systems",
+          "title": "Every system the listing names",
+          "parts": [
+            {
+              "t": "features",
+              "spacing": "mt-2",
+              "items": [
+                "**Animals:** the collectibles. They sleep in the field, wake when the blast reaches them, and earn Cash in the pen.",
+                "**Zones:** {zoneCount} fields in a line outward from the starter field, each reached by more Breath rather than by a paid unlock.",
+                "**Instruments:** {instrumentCount} instruments that boost Luck. The listing frames them as the music side of the game and the main Luck upgrade.",
+                "**Breath:** the range stat, trained at fans. It decides whether a throw can reach a distant animal at all.",
+                "**Luck:** the rarity stat, raised by instruments and by paid luck passes. It changes what you wake, not how far the wave travels.",
+                "**Cash and offline earnings:** the currency animals produce, including while you are offline. It buys instruments and pen capacity.",
+                "**Rarity families:** Rare, Secret and Rainbow on the listing, with Legendary appearing in the badge wording 'Wake up a Legendary animal or rarer.'",
+                "**Badges:** {badgeCount} official records tracking first wake-up, rarity finds, distance, giants and a complete zone collection."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "next",
+          "title": "Where to go next",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Each task page takes one part of the loop deeper. The six links below cover every task page on the site.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "links",
+              "spacing": "mt-3",
+              "items": [
+                {
+                  "label": "Codes",
+                  "href": "/codes",
+                  "body": "the two live strings, their rewards and the exact redemption path."
+                },
+                {
+                  "label": "Game passes",
+                  "href": "/game-passes",
+                  "body": "all eight passes with live prices and what each one actually changes."
+                },
+                {
+                  "label": "Badges",
+                  "href": "/badges",
+                  "body": "the five official records with award counts and the honest reading."
+                },
+                {
+                  "label": "Animals",
+                  "href": "/animals",
+                  "body": "the 41+ promise, the rarity families and the named collection rows."
+                },
+                {
+                  "label": "Zones",
+                  "href": "/zones",
+                  "body": "the eight-zone line, the named community rows and Breath progression."
+                },
+                {
+                  "label": "Instruments",
+                  "href": "/instruments",
+                  "body": "what the 20 instruments do, what Luck changes and the upgrade order."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "after",
+          "links": [
+            {
+              "label": "Codes",
+              "href": "/codes"
+            },
+            {
+              "label": "Game passes",
+              "href": "/game-passes"
+            },
+            {
+              "label": "Animals",
+              "href": "/animals"
+            }
+          ]
+        }
+      ]
+    },
+    "/animals": {
+      "meta": {
+        "title": "Wake Up An Animal Animals: Rarities and the Collection",
+        "description": "How animals, rarities and the Animal Index work in Wake Up An Animal: the 41+ animals the game promises, the named ones players report, and the Secret and Rainbow families.",
+        "h1": "Wake Up An Animal Animals"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "kicker": "Collection notes checked {factsDate}",
+          "lead": "The official frame is simple: {animalCount} animals across {zoneCount} zones, with Rare, Secret and Rainbow named on the listing and the rarest finds described as 1-in-trillions odds. What the listing does not print is the animal list itself. This page keeps the official frame, the named rows public reports agree on, and the gaps between them clearly apart.",
+          "spacing": "mt-2"
+        },
+        {
+          "t": "section",
+          "id": "official-frame",
+          "title": "The official frame",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The listing promises {animalCount} animals across {zoneCount} unique zones and names three rarity families: Rare, Secret and Rainbow. A fourth word appears in the official badge record: Legendary Find unlocks with the line “Wake up a Legendary animal or rarer.” The wording places Legendary above Rare, but the listing does not publish the full rarity ladder or the odds for each family, so this guide does not invent one.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "What the game does say is that the top of the table is extreme: 1-in-trillions odds for the rarest finds. Treat that as the developer's description of the rarest tier rather than a number you can plan a session around."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "named",
+          "title": "Named animals public reports agree on",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The table lists only animals that a public report names. A dash means the report does not place the animal in a zone or does not state a rarity; those cells stay empty rather than estimated. Every row is community or single report, never official, because the listing does not publish an animal list.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "data",
+              "kind": "namedAnimals",
+              "caption": "Named Wake Up An Animal animals with zone, rarity and report status",
+              "headers": [
+                "Animal",
+                "Zone",
+                "Rarity",
+                "Status"
+              ]
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "Verify each community or single-report row in game before treating it as a fixed fact; the Status column records how many dated public reports named the animal."
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "Income figures are deliberately absent from the table. Players report incomes that span from a few dollars a second to trillions a second, but each figure comes from one player's single playthrough and depends on their instruments, pen and playtime. Treat any per-second number you see elsewhere as one run's result, not a stat of the animal, and verify it in your own pen."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "silhouette",
+          "title": "The silhouette mechanic",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Community reports describe an unknown animal as a dark silhouette in the field until you wake one, which is why a new zone looks emptier than it is. The first wake-up reveals the animal and adds it to the Animal Index. Completing every animal of one zone in the Index is the condition for the Zone Collector badge, the rarest of the five official records at a {badgeWallRate} lifetime award share.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The practical consequence is that a silhouette is information rather than decoration: it tells you a slot exists and has not been filled. When a field shows several silhouettes, raising Luck is the lever that changes which one you are likely to reveal, while raising Breath is what lets the throw reach the field at all. The [badges page](/badges) has the full award table, and the [zones page](/zones) covers the distance side."
+            }
+          ]
+        },
+        {
+          "t": "after",
+          "links": [
+            {
+              "label": "Zones",
+              "href": "/zones"
+            },
+            {
+              "label": "Badges",
+              "href": "/badges"
+            }
+          ]
+        }
+      ]
+    },
+    "/zones": {
+      "meta": {
+        "title": "Wake Up An Animal Zones: All Eight in Order",
+        "description": "Wake Up An Animal hides its animals across eight zones opened by Breath training. What is official about each one, and what players report, checked 5 December 2026.",
+        "h1": "Wake Up An Animal Zones"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "kicker": "Zone notes checked {factsDate}",
+          "lead": "The official count is {zoneCount} zones, arranged in a line outward from the starter field, with reach set by Breath training. The listing names no zone except through the badge record, so this page keeps the one official name, the community rows, and the empty Breath thresholds visibly apart.",
+          "spacing": "mt-2"
+        },
+        {
+          "t": "section",
+          "id": "official",
+          "title": "What is official",
+          "parts": [
+            {
+              "t": "features",
+              "spacing": "mt-2",
+              "items": [
+                "**The count is {zoneCount}.** The listing promises animals across 8 unique zones; this page renders eight as the declared total rather than a discovered subset.",
+                "**Zones sit in a line outward from the starter field.** Distance comes from Breath training, not from a level gate or a pass purchase.",
+                "**Zone 5 is Frozen Kingdom.** The official Frozen Kingdom badge unlocks with 'Reach the Frozen Kingdom, zone 5.', which names one numbered zone outright."
+              ]
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "No public source lists all eight zone names or any Breath threshold for entering one. The table therefore leaves every threshold as not published and marks each row with the strength of the report behind its name."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "named",
+          "title": "Named zone rows",
+          "parts": [
+            {
+              "t": "data",
+              "kind": "namedZones",
+              "caption": "Named Wake Up An Animal zones with report status",
+              "headers": [
+                "Zone",
+                "Number",
+                "Breath threshold",
+                "Status",
+                "What is reported"
+              ]
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "Verify each community or single-report row in game; the Status column records how many dated public reports named the zone, and the empty Number and threshold cells stay empty because no public source fills them."
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "Eternal Frost is the winter zone reports place beyond Cosmic Galaxy, said to hold 12 animals added on {winterDropDate}. That date comes from community reports, not from a patch note: the official pass record shows the Winter Pass created on {winterCreated}, and a pass creation time is not a patch date. Echo Rift is named in one report only, with its placement unestablished, so it stays a single-report row."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "progression",
+          "title": "Progression advice",
+          "parts": [
+            {
+              "t": "p",
+              "muted": true,
+              "text": "This block is advice from the way the systems interact, not a rule printed by the game.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "features",
+              "spacing": "mt-3",
+              "items": [
+                "**Keep training Breath when the same field keeps waking.** If every throw reaches the same animals and nothing new appears, range is the bottleneck; more Luck cannot reach an animal outside the blast.",
+                "**Upgrade the instrument when new rows are all commons.** If the blast already reaches a fresh field but the woken animals stay in the same low rarity band, the bottleneck is rarity, and that is what Luck changes.",
+                "**Alternate the two instead of over-investing in one.** Breath opens the next zone and Luck improves what the current zone gives you; a run that only buys one of them stalls on the other."
+              ]
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The paid version of the same advice is on [game passes](/game-passes): x2 BREATH is the direct distance purchase at R${x2BreathPrice}, while the LUCK passes change rarity. The [animals page](/animals) covers what a new zone reveals once the blast reaches it."
+            }
+          ]
+        },
+        {
+          "t": "after",
+          "links": [
+            {
+              "label": "Animals",
+              "href": "/animals"
+            },
+            {
+              "label": "x2 BREATH game pass",
+              "href": "/game-passes"
+            }
+          ]
+        }
+      ]
+    },
+    "/instruments": {
+      "meta": {
+        "title": "Wake Up An Animal Instruments: Luck and the Music Shop",
+        "description": "The 20 instruments of Wake Up An Animal, what luck actually changes, why instruments do not extend range, and the upgrade order players report.",
+        "h1": "Wake Up An Animal Instruments"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "kicker": "Instrument notes checked {factsDate}",
+          "lead": "The official promise is {instrumentCount} instruments that boost Luck. That is the whole of the official list: the game does not publish the names, prices or the size of each Luck step. This page separates the official sentence, the honest gap, and the upgrade order that public reports describe.",
+          "spacing": "mt-2"
+        },
+        {
+          "t": "section",
+          "id": "official",
+          "title": "What the instruments do",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The listing says unlock 20 instruments to boost your Luck, and it lists instruments and Breath as separate systems: instruments raise Luck, breathing raises range. In practice, Luck changes the rarity of the animals a wake-up produces, while the wake blast's distance remains a function of Breath. An instrument cannot reach a farther field for you. Community reports describe the same split; verify both effects in game.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "That separation is the reason both stats exist. If instruments extended range, Breath would be redundant after the first shop visit; because they do different jobs, a player can be rich in Luck and still unable to reach the next zone, or have long range and keep waking commons."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "gap",
+          "title": "The honest gap",
+          "parts": [
+            {
+              "t": "p",
+              "text": "No public source names all {instrumentCount} instruments, and the game itself publishes no instrument list. What reports do describe is the shape of the early shop: the first purchases are wind instruments, bought in an in-game music shop with Cash. A winter drop reportedly added three more instruments alongside three fans and the winter animals. That winter detail is a single community report, labelled as such, and it is not confirmed by an official patch note.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The gap matters because it rules out a price table. Any list that claims to rank all 20 instruments by name is working from something this guide could not verify. What can be verified is the effect direction and the order in which players say they buy."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "order",
+          "title": "Upgrade order",
+          "parts": [
+            {
+              "t": "p",
+              "muted": true,
+              "text": "Advice from community practice, not a schedule printed by the game.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "steps",
+              "spacing": "mt-3",
+              "items": [
+                "**Bank the free Cash first.** Redeem {activeCode} before spending anything; the code Cash is the fastest route to a first instrument and costs no Robux.",
+                "**Buy the first instrument as soon as the shop allows.** The first Luck step matters more than saving for a later one, because it changes every wake-up after it.",
+                "**Alternate Breath and instrument upgrades.** When the blast stops reaching new silhouettes, train Breath; when it reaches them and they are still common, buy Luck.",
+                "**Take the best affordable instrument before a long break.** Offline Cash keeps the pen earning, and a stronger Luck tier applies to the sessions after you return."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "passes",
+          "title": "How paid luck stacks",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The store's luck passes multiply the same stat the instruments raise, and their effect text is quoted here from the official records. VIP adds a separate one-throw boost each day on top of a permanent +20% money effect.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "data",
+              "kind": "passes",
+              "include": [
+                "x2 LUCK",
+                "x4 LUCK",
+                "x8 LUCK",
+                "VIP"
+              ],
+              "caption": "Luck-related game passes with their official effect text",
+              "headers": [
+                "Pass",
+                "Price (R$)",
+                "What it does",
+                "Sale status"
+              ]
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The x2, x4 and x8 LUCK products stack on the Luck you already have from instruments, so a paid multiplier and a shop instrument are not alternatives; they multiply the same rarity roll. The VIP throw is a single x1000 throw each day, far larger than any permanent multiplier for that one throw. The [game passes](/game-passes) page runs the full bundle arithmetic."
+            }
+          ]
+        },
+        {
+          "t": "after",
+          "links": [
+            {
+              "label": "Game passes",
+              "href": "/game-passes"
+            },
+            {
+              "label": "Codes",
+              "href": "/codes"
+            }
+          ]
+        }
+      ]
+    },
+    "/about": {
+      "meta": {
+        "title": "About This Guide — Wake Up An Animal",
+        "description": "What this independent Wake Up An Animal guide covers, how its figures are dated, and where game or account problems actually belong.",
+        "h1": "About This Guide"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "lead": "Wake Up An Animal Guide is an independent fan guide to one Roblox game by {creator}. It is written for players, not by the developer, and it holds no account system, no comments and no author persona.",
+          "spacing": "mt-2"
+        },
+        {
+          "t": "section",
+          "id": "covers",
+          "title": "What the guide covers",
+          "parts": [
+            {
+              "t": "p",
+              "text": "This guide covers the [codes](/codes) with their rewards and status, all eight [game passes](/game-passes) with live store prices, the five official [badges](/badges) with their award counts, the [how to play](/how-to-play) loop, the [animals](/animals) and rarity families, the [zones](/zones) and the [instruments](/instruments) that raise Luck. It stops there: there is no script page, no tier list and no update log beyond the dated notes folded into those pages.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The scope is deliberately narrow. One game, place {placeId}, and only the systems a player actually asks about: how to start, what a code gives, what a pass changes, how far the zones go and what the badges measure. If a number is not in a frozen official record or a dated player report, it does not appear."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "dates",
+          "title": "How figures are dated",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Every volatile block shows the date it was checked. Badge counts, pass prices and live counters come from the official listing and other official Roblox records; animal and zone names that the listing does not publish come from public player reports and are labelled community or single report on the row. A date is a reading, not a promise of a schedule: the page changes when the records are read again, and the stamp moves with it.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "Counts are worked out from the payloads at build time, so a headline number always matches the rows under it: {badgeCount} badge rows, {passCount} pass rows, {codeCount} code rows and {zoneCount} official zones. Where two reports disagree, the page keeps both readings or marks the row single report instead of choosing one quietly."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "ownership",
+          "title": "Ownership and corrections",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The game, its art, its badge icons and its store records belong to {creator} and Roblox. This guide is a player reference and claims no ownership of them. If a row looks wrong, the check date on its block is the first thing to read; corrections are made when that block is next compared with the official records. A row that cannot be settled keeps its community or single-report label rather than being promoted to fact.",
+              "spacing": "mt-2"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "problems",
+          "title": "Where game problems belong",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Game bugs and feature suggestions belong with the developer: use the [{creator} group]({groupUrl}) or the [official game page]({playUrl}). Account, billing and purchase problems belong with [Roblox support](https://en.help.roblox.com/hc/en-us). This guide cannot reset a password, restore a purchase or read an account, and it has no inbox for those requests.",
+              "spacing": "mt-2"
+            }
+          ]
+        }
+      ]
+    },
+    "/privacy": {
+      "meta": {
+        "title": "Privacy Policy — Wake Up An Animal Guide",
+        "description": "How this Wake Up An Animal fan guide handles visitor data, scripts installed and links to Roblox, effective 5 December 2026.",
+        "h1": "Privacy Policy"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "lead": "Effective date 5 December 2026. This is a static guide: pages are pre-rendered HTML with no login, no sign-up and no contact form, and the site does not ask you to type anything.",
+          "spacing": "mt-2"
+        },
+        {
+          "t": "section",
+          "id": "stored",
+          "title": "What is stored",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The guide stores nothing about you. There is no account system, no newsletter and no input that submits, so visiting a page does not create a profile or link your browser to a Roblox account. The site sets no cookies of its own and keeps no server-side record of which pages a reader opened.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "Your browser keeps its normal cache of the pages, styles, images and fonts it loaded; clearing that cache in the browser settings removes it. That cache lives on your device, not on this site."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "scripts",
+          "title": "Scripts on the page",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The site carries the Google AdSense ownership loader and its ownership meta tag. It is an ownership declaration only: no ad units are placed on any page and Auto ads are off, so no ad slot is served by this deployment. If advertising is enabled, Google and its partners may use cookies to deliver and measure ads, and this notice will change with a new effective date.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "The build runs no analytics: no first-party analytics script is enabled on this deployment at launch. If a page-view counter is added later, this section will name it and the effective date will move. The guide loads no social embeds, no comment widget and no video player."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "hosting",
+          "title": "Hosting",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The site is served as a static Next.js export from Cloudflare Pages. Each visit requests HTML, styles, images and fonts from that host, and Cloudflare processes those requests — IP address, browser user agent and standard request logs — under its own terms as part of delivering the page. This guide does not receive a visitor-level log from that delivery.",
+              "spacing": "mt-2"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "outbound",
+          "title": "Links to Roblox",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Outbound links go to roblox.com (the official game page, the FixEyeGames group and Roblox support). Each link opens in a new tab and leaves this site; Roblox applies its own privacy practices to what happens there. This guide does not embed Roblox content or receive data back from those pages.",
+              "spacing": "mt-2"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "changes",
+          "title": "Changes to this notice",
+          "parts": [
+            {
+              "t": "p",
+              "text": "This notice changes only when the site changes, and each change moves the effective date at the top of the page. The previous text is replaced rather than archived. For anything about data held by Roblox itself, use Roblox's own privacy controls; this guide holds no account data to correct or delete. The [contact page](/contact) lists the official destinations.",
+              "spacing": "mt-2"
+            }
+          ]
+        }
+      ]
+    },
+    "/contact": {
+      "meta": {
+        "title": "Contact and In-Game Help — Wake Up An Animal Guide",
+        "description": "Where to send feedback about this guide and where Roblox or Wake Up An Animal account and purchase problems must go instead.",
+        "h1": "Contact and In-Game Help"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "lead": "This guide has no contact form and no mailbox. Game, account and purchase problems belong with the developer or with Roblox support, and this page says exactly where each kind of request goes.",
+          "spacing": "mt-2"
+        },
+        {
+          "t": "section",
+          "id": "feedback",
+          "title": "Feedback about the guide",
+          "parts": [
+            {
+              "t": "p",
+              "text": "There is no mailbox yet and no correction form, so the guide cannot receive a message from this page. Corrections happen when a block is next compared with the official records, and the check date printed on that block is the record of when it last moved. Public discussion of the game happens in the Roblox community around the [{creator} group]({groupUrl}), not on this site.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "If a page ever opens a mailbox or a listing channel, this section will say so with a date. Until then, the pages and their dates are the whole service, and there is no address to write to."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "game-help",
+          "title": "Game bugs and suggestions",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Bugs, balance feedback and feature ideas belong to the developer. Use the [{creator} group]({groupUrl}) or the [official game page]({playUrl}); those are the channels the developer runs. Include what you were doing, which zone or animal was involved, and the place ID `{placeId}` if a form asks which game you mean.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "This guide is not a support desk and cannot forward a report to the developer. It can only describe what the dated records show."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "account",
+          "title": "Account and billing problems",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Password resets, compromised accounts, Robux balances and purchase disputes go to [Roblox support](https://en.help.roblox.com/hc/en-us). This guide cannot read an account, reverse a charge or open a ticket, and it holds no billing information.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "For a purchase made inside Wake Up An Animal, the receipt lives with Roblox, not with this site. Check the transaction in your Roblox account first, then contact Roblox support with the receipt details."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "wrong-info",
+          "title": "Wrong information on a page",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Check the date printed on the block first: it tells you when that row was last compared with the official records. The game updates often, so a live reading can be newer than the page. A row labelled community or single report is already flagged as unsettled; treat it as an open question until a dated report settles it.",
+              "spacing": "mt-2"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "safety",
+          "title": "Safety",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Never send a Roblox password, an account code or a payment detail to anyone who claims to speak for this guide. The guide cannot ask for them and has no way to reach you. Report impersonation of the guide or the developer through Roblox's in-app report tool.",
+              "spacing": "mt-2"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
