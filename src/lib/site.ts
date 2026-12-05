@@ -4,7 +4,7 @@ export const SITE_NAME = "Wake Up An Animal Guide";
 /** Mark-derived cache version (sha256[:8] of public/mark.png). Bump only with the mark. */
 export const ICON_VERSION = "v-b3eb80f5";
 /** Pages origin until a purchased domain is attached. */
-export const SITE_FALLBACK_ORIGIN = "https://wake-up-an-animal-guide.pages.dev";
+export const SITE_FALLBACK_ORIGIN = "https://wake-up-an-animal-guide-161.pages.dev";
 
 /**
  * AdSense ownership account. The ads.txt record and the ownership meta/loader

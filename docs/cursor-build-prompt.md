@@ -25,7 +25,7 @@ RULES (violations fail the release):
 - Do not git commit, do not push, do not create GitHub/Cloudflare resources.
 
 FINISH CRITERIA (run and make all green, fix until they are):
-export NEXT_PUBLIC_SITE_URL="https://wake-up-an-animal-guide.pages.dev"
+export NEXT_PUBLIC_SITE_URL="https://wake-up-an-animal-guide-161.pages.dev"
 npm run lint && npm run typecheck && npm run prebuild && npx next build && npm run postbuild && npm run test:depth && git diff --quiet -- src/data
 Also grep -ri "find-the-anomaly\|Find The Anomaly\|anomalies\|suzy\|throwaseed" src/ out/ scripts/ — zero hits outside this spec's reference notes.
 Stop and report if any spec line contradicts another or a required fact is missing from the payloads.

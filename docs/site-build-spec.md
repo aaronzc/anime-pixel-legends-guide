@@ -9,7 +9,7 @@ Version: 1.0 (2026-12-05). Author: 鲁班 (parent). Builder: host Cursor — imp
 - Trend verdict: `do`, ledger `checked_at 2026-12-04T10:29:23Z` — game-lifetime window 0.205x Google Trends ("GPTs"), 16.0x own launch baseline.
 - Suggest evidence (probe run 2026-12-05, reached=True): bare seed → `wake up an animal codes`, `wake up an animal roblox codes`, `wake up an animal script no key` (EXCLUDED intent — no script page), `wake up an animal roblox`; codes seed → `codes roblox`, `codes wiki`, `codes 2026`. `animals` seed is a real zero; `how to` returned off-topic rows only.
 - SERP verdict (2026-12-03, cached `serp-wake-20261203.json`): contested, 4 independent hosts. Three dedicated fan domains registered 2026-11-26..29 rank on the bare query; `codes` held by 7+ dated publisher lists. Competitor sitemap audit (read 2026-12-05): fan-wiki A has 108 URLs over guide/codes/animals/instruments/training/zones/cash (no badges, no passes); fan-wiki B covers 19 routes x 6 locales but only 1 of 5 badges and 2 of 8 passes; fan-wiki C has 23 routes incl. updates/tier-list/script. Executable wedge: **complete live official tables nobody ships** — all 5 badges with official award counts/win rates on per-badge rows, all 8 passes with live R$ prices and verbatim effects, and a dated status-labelled codes table. Plus the naming race is only days old.
-- Domain: NOT purchased (owner buys). Launch origin = `https://wake-up-an-animal-guide.pages.dev`. `SITE_FALLBACK_ORIGIN` already set in `src/lib/site.ts`; the origin literal lives ONLY in `src/lib/site.ts` — `next.config.ts` and `scripts/static-smoke.mjs` must import/read it from there, never hold their own literal.
+- Domain: NOT purchased (owner buys). Launch origin = `https://wake-up-an-animal-guide-161.pages.dev`. `SITE_FALLBACK_ORIGIN` already set in `src/lib/site.ts`; the origin literal lives ONLY in `src/lib/site.ts` — `next.config.ts` and `scripts/static-smoke.mjs` must import/read it from there, never hold their own literal.
 - Capture vs durable: capture-first micro-hub, 11 routes, real facts only.
 
 ## 1. Non-negotiable content rules (portfolio standing contract)
@@ -111,14 +111,14 @@ A case whose mutation cannot be applied is a FAILED case. Negative suites must a
 ## 6. Acceptance (all must pass before commit; run from repo root)
 
 ```
-export NEXT_PUBLIC_SITE_URL="https://wake-up-an-animal-guide.pages.dev"
+export NEXT_PUBLIC_SITE_URL="https://wake-up-an-animal-guide-161.pages.dev"
 npm run lint && npm run typecheck && npm run prebuild && npx next build && npm run postbuild
 python3 /home/agent/.hermes/profiles/luban/skills/site-build-spec/scripts/verify_page_depth.py . --json   # via the vendored local copy: scripts/verify_page_depth_local.py
 python3 /home/agent/.hermes/profiles/luban/scripts/check_no_competitor_refs.py --origin "$NEXT_PUBLIC_SITE_URL"   # run on the LIVE origin after deploy; also against out/ HTML
 node scripts/static-smoke.mjs   # includes: one H1 per page, /how-to-play links all six task pages, 5 badge rows bind their icons, 8 pass rows bind prices, code count == rendered rows
 ```
 Depth floors (shared contract, measured on built export `<main>` visible words): task 450, support 350, purchase 650, home 450, policy 300+modules. Table pages additionally render complete rows (5/5 badges, 8/8 passes, 2/2 codes).
-Also: git diff --quiet -- src/data after build (no collector drift); `out/` fresh (mtime check); exactly one served locale; zero hreflang; canonical host == wake-up-an-animal-guide.pages.dev on every rendered page; no sibling string anywhere in `out/`.
+Also: git diff --quiet -- src/data after build (no collector drift); `out/` fresh (mtime check); exactly one served locale; zero hreflang; canonical host == wake-up-an-animal-guide-161.pages.dev on every rendered page; no sibling string anywhere in `out/`.
 
 ## 7. Out of scope (do not build)
 
