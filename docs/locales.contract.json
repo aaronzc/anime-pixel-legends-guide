@@ -1,35 +1,49 @@
 {
-  "slug": "wake-up-an-animal-guide",
-  "default_locale": "en",
-  "locales": ["en"],
-  "planned_locales": ["id", "th", "ru", "ms"],
-  "base_paths": [
-    "/",
-    "/codes",
-    "/game-passes",
-    "/badges",
-    "/how-to-play",
-    "/animals",
-    "/zones",
-    "/instruments",
-    "/about",
-    "/privacy",
-    "/contact"
-  ],
-  "primary_order": [
-    "/",
-    "/codes",
-    "/game-passes",
-    "/badges",
-    "/how-to-play",
-    "/animals",
-    "/zones",
-    "/instruments"
-  ],
-  "footer_order": ["/about", "/privacy", "/contact"],
-  "policy_paths": ["/about", "/privacy", "/contact"],
-  "expected_public_urls": 11,
-  "expected_sitemap_alternates": 0,
-  "llms_expect": "default",
-  "phase1_scope": "English-only launch on the day-one i18n framework: every visible string lives in src/lib/i18n/messages/en.json keyed by page path and block; URLs carry no locale prefix; the switcher and hreflang render nothing until a second locale with a complete reviewed dictionary joins LOCALES. Planned locales follow the game's measured hot geos (PH/ID/TH share) and arrive one reviewed commit each."
+ "slug": "anime-pixel-legends-guide",
+ "default_locale": "en",
+ "locales": [
+  "en"
+ ],
+ "planned_locales": [
+  "th",
+  "en",
+  "ms"
+ ],
+ "base_paths": [
+  "/",
+  "/codes",
+  "/wiki",
+  "/game-passes",
+  "/heroes",
+  "/modes",
+  "/pets",
+  "/guilds",
+  "/about",
+  "/privacy",
+  "/contact"
+ ],
+ "primary_order": [
+  "/",
+  "/codes",
+  "/wiki",
+  "/game-passes",
+  "/heroes",
+  "/modes",
+  "/pets",
+  "/guilds"
+ ],
+ "footer_order": [
+  "/about",
+  "/privacy",
+  "/contact"
+ ],
+ "policy_paths": [
+  "/about",
+  "/privacy",
+  "/contact"
+ ],
+ "expected_public_urls": 11,
+ "expected_sitemap_alternates": 0,
+ "llms_expect": "default",
+ "phase1_scope": "English-only launch on the day-one i18n framework: every visible string lives in src/lib/i18n/messages/en.json keyed by page path and block; URLs carry no locale prefix; the switcher and hreflang render nothing until a second locale with a complete reviewed dictionary joins LOCALES. Planned locales follow the game's measured hot geos (Thailand 100, Philippines 66, Malaysia/Indonesia rising in the Trends geo share) and arrive one reviewed commit each."
 }

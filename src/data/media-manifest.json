@@ -1,34 +1,123 @@
 {
-  "checked_at": "2026-12-05T06:38:00+08:00",
-  "media": {
-    "gameIcon": {
-      "file": "media/game-icon.png",
-      "type": "image/png",
-      "width": 512,
-      "height": 512,
-      "source_url": "https://thumbnails.roblox.com/v1/games/icons?universeIds=10775965400&size=512x512&format=Png",
-      "basis": "Official Roblox listing icon for universe 10775965400, stored locally for the fan guide under the same lawful-use basis as the rest of this portfolio's game guides.",
-      "sha256_12": "19e593f3499b"
-    },
-    "listingHero": {
-      "file": "media/listing-hero.png",
-      "type": "image/png",
-      "width": 768,
-      "height": 432,
-      "source_url": "https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=10775965400&size=768x432&format=Png",
-      "basis": "Official listing media frame for universe 10775965400, stored locally. It is promotional art from the Roblox listing, not a gameplay screenshot, and captions say so.",
-      "sha256_12": "47366844fdac"
-    },
-    "badgeIcons": [
-      { "badge_id": 2796848926703051, "file": "media/badge-2796848926703051.png", "width": 150, "height": 150, "sha256_12": "d4531ceee51a", "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates." },
-      { "badge_id": 1780437086072117, "file": "media/badge-1780437086072117.png", "width": 150, "height": 150, "sha256_12": "c7e85dedbcc0", "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates." },
-      { "badge_id": 3077309857073428, "file": "media/badge-3077309857073428.png", "width": 150, "height": 150, "sha256_12": "bcda69547648", "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates." },
-      { "badge_id": 4197351554663319, "file": "media/badge-4197351554663319.png", "width": 150, "height": 150, "sha256_12": "822aa96cd1e6", "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates." },
-      { "badge_id": 118719707111572, "file": "media/badge-118719707111572.png", "width": 150, "height": 150, "sha256_12": "c5d53b0a847b", "basis": "Official badge icon via the Roblox thumbnails API, bound to the badge row it illustrates." }
-    ]
+ "checked_at": "2026-12-07T18:24:00+08:00",
+ "media": {
+  "game-icon": {
+   "file": "media/game-icon.png",
+   "width": 512,
+   "height": 512,
+   "sha256_12": "26bc4e90f8a7",
+   "source_url": "https://thumbnails.roblox.com/v1/games/icons?universeIds=10774764208&size=512x512&format=Png",
+   "basis": "Official Roblox listing icon for universe 10774764208, stored locally for the fan guide under the same lawful-use basis as the rest of this portfolio's game guides."
   },
-  "declared_none": {
-    "passIcons": "Pass rows render text-only in this release; pass icons are not fetched.",
-    "videos": "No YouTube embed is rendered in this release."
+  "listing-hero": {
+   "file": "media/listing-hero.png",
+   "width": 767,
+   "height": 432,
+   "sha256_12": "de9e44c62d85",
+   "source_url": "https://games.roblox.com/v1/games/10774764208/media",
+   "basis": "Official listing media frame (promotional art, not a gameplay screenshot), read 2026-12-07 via games.roblox.com/v1/games/10774764208/media; captions must say it is promotional art."
+  },
+  "promo-awaken": {
+   "file": "media/promo-awaken.png",
+   "width": 767,
+   "height": 432,
+   "sha256_12": "669a72c15a5b",
+   "source_url": "https://games.roblox.com/v1/games/10774764208/media",
+   "basis": "Official listing media frame: AWAKEN YOUR HEROES promotional art, not gameplay."
+  },
+  "promo-summon": {
+   "file": "media/promo-summon.png",
+   "width": 767,
+   "height": 432,
+   "sha256_12": "9eed28c46df1",
+   "source_url": "https://games.roblox.com/v1/games/10774764208/media",
+   "basis": "Official listing media frame: SUMMON LEGENDS promotional art, not gameplay."
+  },
+  "promo-secrets": {
+   "file": "media/promo-secrets.png",
+   "width": 767,
+   "height": 432,
+   "sha256_12": "8ae950033440",
+   "source_url": "https://games.roblox.com/v1/games/10774764208/media",
+   "basis": "Official listing media frame: UNLOCK SECRETS promotional art, not gameplay."
+  },
+  "promo-guild": {
+   "file": "media/promo-guild.png",
+   "width": 767,
+   "height": 432,
+   "sha256_12": "96f31977db03",
+   "source_url": "https://games.roblox.com/v1/games/10774764208/media",
+   "basis": "Official listing media frame: BUILD YOUR GUILD promotional art, not gameplay."
+  },
+  "pass-2100116130": {
+   "file": "media/pass-2100116130.png",
+   "width": 150,
+   "height": 150,
+   "sha256_12": "a77290914f49",
+   "source_url": "https://thumbnails.roblox.com/v1/assets (pass displayIconImageAssetId, live 2026-12-07)",
+   "basis": "Official store icon for this pass, bound to the pass row it illustrates."
+  },
+  "pass-2094393419": {
+   "file": "media/pass-2094393419.png",
+   "width": 150,
+   "height": 150,
+   "sha256_12": "0784778e509e",
+   "source_url": "https://thumbnails.roblox.com/v1/assets (pass displayIconImageAssetId, live 2026-12-07)",
+   "basis": "Official store icon for this pass, bound to the pass row it illustrates."
+  },
+  "pass-2074504677": {
+   "file": "media/pass-2074504677.png",
+   "width": 150,
+   "height": 150,
+   "sha256_12": "4040bebba140",
+   "source_url": "https://thumbnails.roblox.com/v1/assets (pass displayIconImageAssetId, live 2026-12-07)",
+   "basis": "Official store icon for this pass, bound to the pass row it illustrates."
+  },
+  "pass-2075542770": {
+   "file": "media/pass-2075542770.png",
+   "width": 150,
+   "height": 150,
+   "sha256_12": "55d9eda3f03f",
+   "source_url": "https://thumbnails.roblox.com/v1/assets (pass displayIconImageAssetId, live 2026-12-07)",
+   "basis": "Official store icon for this pass, bound to the pass row it illustrates."
+  },
+  "pass-2075980738": {
+   "file": "media/pass-2075980738.png",
+   "width": 150,
+   "height": 150,
+   "sha256_12": "91c4f680ee11",
+   "source_url": "https://thumbnails.roblox.com/v1/assets (pass displayIconImageAssetId, live 2026-12-07)",
+   "basis": "Official store icon for this pass, bound to the pass row it illustrates."
+  },
+  "pass-2075380687": {
+   "file": "media/pass-2075380687.png",
+   "width": 150,
+   "height": 150,
+   "sha256_12": "be3111d6048a",
+   "source_url": "https://thumbnails.roblox.com/v1/assets (pass displayIconImageAssetId, live 2026-12-07)",
+   "basis": "Official store icon for this pass, bound to the pass row it illustrates."
+  },
+  "pass-2075926651": {
+   "file": "media/pass-2075926651.png",
+   "width": 150,
+   "height": 150,
+   "sha256_12": "1b5a54a375fc",
+   "source_url": "https://thumbnails.roblox.com/v1/assets (pass displayIconImageAssetId, live 2026-12-07)",
+   "basis": "Official store icon for this pass, bound to the pass row it illustrates."
+  },
+  "pass-2079236311": {
+   "file": "media/pass-2079236311.png",
+   "width": 150,
+   "height": 150,
+   "sha256_12": "caff837e3e3a",
+   "source_url": "https://thumbnails.roblox.com/v1/assets (pass displayIconImageAssetId, live 2026-12-07)",
+   "basis": "Official store icon for this pass, bound to the pass row it illustrates."
   }
+ },
+ "declared_none": {
+  "badgeIcons": "The game has no official badges (badge endpoint empty on 2026-12-07), so no badge icons exist to ship.",
+  "gameplayScreenshots": "The listing media set is five promotional art frames and one preview video cover; no in-game footage is published on the listing, so pages caption the art as promotional.",
+  "previewVideo": "The listing GamePreviewVideo cover came back as a 5KB placeholder through the thumbnails API on 2026-12-07; embedding the video is deferred until a real frame or embed is verified.",
+  "promo-summon.png": "The SUMMON LEGENDS listing frame duplicates the awakening art already placed on /heroes; it ships in public/media/ but renders on no page."
+ }
 }

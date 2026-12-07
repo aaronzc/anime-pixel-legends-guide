@@ -1,10 +1,10 @@
 /** Site-wide constants. Source: docs/site-build-spec.md */
 
-export const SITE_NAME = "Wake Up An Animal Guide";
+export const SITE_NAME = "Anime Pixel Legends Guide";
 /** Mark-derived cache version (sha256[:8] of public/mark.png). Bump only with the mark. */
 export const ICON_VERSION = "v-b3eb80f5";
 /** Pages origin until a purchased domain is attached. */
-export const SITE_FALLBACK_ORIGIN = "https://wake-up-an-animal-guide-161.pages.dev";
+export const SITE_FALLBACK_ORIGIN = "https://anime-pixel-legends-guide-8du.pages.dev";
 
 /**
  * AdSense ownership account. The ads.txt record and the ownership meta/loader
@@ -32,15 +32,15 @@ export function absoluteUrl(path = "/"): string {
 }
 
 export const PRIMARY_GAME = {
-  name: "Wake Up An Animal",
-  placeId: "122281262593872",
-  universeId: "10775965400",
-  groupId: "159493385",
-  creator: "FixEyeGames",
-  created: "2026-11-11",
+  name: "Anime Pixel Legends",
+  placeId: "127888232241302",
+  universeId: "10774764208",
+  groupId: "52278791",
+  creator: "FairsGames",
+  created: "2026-11-05",
   officialPlayUrl:
-    "https://www.roblox.com/games/122281262593872/Wake-Up-An-Animal",
-  officialGroupUrl: "https://www.roblox.com/groups/159493385",
+    "https://www.roblox.com/games/127888232241302/Anime-Pixel-Legends",
+  officialGroupUrl: "https://www.roblox.com/groups/52278791",
 } as const;
 
 export {
@@ -61,15 +61,15 @@ export {
  * Keep in sync with `lastmod` on the matching rows in routes.ts.
  */
 export const SITEMAP_LAST_MODIFIED: Partial<Record<string, string>> = {
-  "/": "2026-12-05",
-  "/codes": "2026-12-05",
-  "/game-passes": "2026-12-05",
-  "/badges": "2026-12-05",
-  "/how-to-play": "2026-12-05",
-  "/animals": "2026-12-05",
-  "/zones": "2026-12-05",
-  "/instruments": "2026-12-05",
-  "/about": "2026-12-05",
-  "/privacy": "2026-12-05",
-  "/contact": "2026-12-05",
+  "/": "2026-12-07",
+  "/codes": "2026-12-07",
+  "/wiki": "2026-12-07",
+  "/game-passes": "2026-12-07",
+  "/heroes": "2026-12-07",
+  "/modes": "2026-12-07",
+  "/pets": "2026-12-07",
+  "/guilds": "2026-12-07",
+  "/about": "2026-12-07",
+  "/privacy": "2026-12-07",
+  "/contact": "2026-12-07",
 };

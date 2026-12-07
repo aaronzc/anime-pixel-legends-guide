@@ -1,51 +1,914 @@
 {
-  "checked_at": "2026-12-05T06:40:00+08:00",
-  "basis": "Public community reports read 5 December 2026 (one dedicated fan wiki, one tracker site, one publisher list). Every row below is labelled community or single-source in the page data; none is presented as official. No row names the site it was read from.",
-  "zones": {
-    "count_official": 8,
-    "layout_official": "zones sit in a line outward from the starter field; distance comes from Breath training (listing description)",
-    "named": [
-      { "name": "Frozen Kingdom", "number": 5, "status": "official", "evidence": "Official badge: 'Reach the Frozen Kingdom, zone 5.'" },
-      { "name": "Cosmic Galaxy", "number": null, "status": "community", "evidence": "named in two community reports, checked 29 Nov 2026" },
-      { "name": "Eternal Frost", "number": null, "status": "community", "evidence": "winter zone named in two community reports; said to open beyond Cosmic Galaxy and to hold 12 animals added 28 Nov 2026" },
-      { "name": "Echo Rift", "number": null, "status": "community", "evidence": "named in one community report; placement unestablished" }
-    ],
-    "gaps": "No public source lists all eight zone names or any Breath threshold; those cells stay empty rather than estimated."
+ "checked_at": "2026-12-07T18:28:00+08:00",
+ "basis": "Hero rows come from one dated public roster that itself cites a single tier-list source; every row is single-report. Numeric HP/ATK columns in the source looked derived and are NOT republished here. The rarity ladder, 90+ heroes, awakening, raids to ABYSS, World Boss, rushes, secret boss, Infinite Mode, guild features, Beast Eggs/shinies, trading/Auction House, duels and offline rewards are official listing text (read 2026-12-07).",
+ "rarity_ladder_official": "Rare ... Secret, Divine (listing); Mythic named in the store's own pass text; the observed ladder in reports runs Rare, Epic, Legendary, Mythic, Secret, Divine",
+ "hero_count_claim": "official listing says 90+ heroes; the dated roster documents 90",
+ "roster_status_label": "single report — verify in-game",
+ "distributions": {
+  "rarity": {
+   "Divine": 1,
+   "Secret": 4,
+   "Mythic": 15,
+   "Legendary": 26,
+   "Epic": 26,
+   "Rare": 18
   },
-  "animals": {
-    "count_official": "41+ (listing description)",
-    "named": [
-      { "name": "Rabbit", "zone": "starter field", "status": "community-single", "income_report": "about $4/sec, one player's playthrough" },
-      { "name": "Raccoon", "zone": null, "status": "community-single", "income_report": "about 15,000/sec, one player's playthrough" },
-      { "name": "Elephant", "zone": null, "status": "community-single", "income_report": null },
-      { "name": "Mammoth", "zone": null, "status": "community-single", "income_report": "about 44 billion/sec, one player's playthrough" },
-      { "name": "Dinosaur", "zone": null, "status": "community-single", "income_report": "about 12.5 trillion/sec, one player's playthrough" },
-      { "name": "Obsidian Golem", "zone": "late volcanic-looking area", "status": "community-single", "income_report": "about 150 trillion/sec, one player's playthrough" },
-      { "name": "Frost Sprout", "zone": "Eternal Frost", "status": "community-two", "added_report": "2026-11-28" },
-      { "name": "Eternal Frost Titan", "zone": "Eternal Frost", "rarity": "Secret", "status": "community-two", "added_report": "2026-11-28" }
-    ],
-    "gaps": "Rarities other than Eternal Frost Titan are unlabelled by any public source; the game page names Rare, Secret and Rainbow as rarity families and describes the rarest finds as 1-in-trillions odds."
+  "tier": {
+   "S": 15,
+   "A": 27,
+   "B": 30,
+   "C": 18
   },
-  "rarity_families_official": [
-    { "name": "RARE", "evidence": "listing description" },
-    { "name": "SECRET", "evidence": "listing description" },
-    { "name": "RAINBOW", "evidence": "listing description" },
-    { "name": "Legendary", "evidence": "official badge 'Wake up a Legendary animal or rarer.' — sits above Rare by that wording" }
-  ],
-  "instruments": {
-    "count_official": "20 (listing description: 'Unlock 20 INSTRUMENTS to boost your LUCK')",
-    "named": [],
-    "gaps": "No public source names all 20 instruments; reports describe the first ones as starter wind instruments bought in an in-game shop.",
-    "effects_split_community": "Instruments raise Luck, not range; Breath raises range (three community reports agree, checked 29 Nov 2026)."
+  "element": {
+   "Light": 25,
+   "Fire": 16,
+   "Dark": 20,
+   "Water": 9,
+   "Nature": 20
   },
-  "mechanics": [
-    { "fact": "Animals sleep in the field and wake when your wake blast reaches them; unknown animals show as a dark silhouette until woken.", "status": "community" },
-    { "fact": "Breath is trained at in-game fans by holding E.", "status": "community" },
-    { "fact": "Zone borders played a piano note as the wave passed, from an update the reports call ECHOBOUND.", "status": "community-single" },
-    { "fact": "The game page states animals earn Cash even while you are offline.", "status": "official" },
-    { "fact": "The Winter Pass doubles Snowflakes from SNOWY animals and raises snowstorm SNOWY chance from 10% to 25% per its own official description.", "status": "official" }
-  ],
-  "update_reports": [
-    { "report": "Community reports describe a 'Frozen World' drop of 12 winter animals and three new instruments plus three fans, dated 28 November 2026.", "status": "community", "note": "The official pass record shows the Winter Pass created 26 November 2026 08:54 UTC; a pass creation time is not itself a patch date." }
-  ]
+  "role": {
+   "Ranged": 28,
+   "Fighter": 32,
+   "Support": 4,
+   "Tank": 8,
+   "Healer": 18
+  }
+ },
+ "heroes": [
+  {
+   "name": "Soul King",
+   "tier": "S",
+   "rarity": "Divine",
+   "role": "Ranged",
+   "element": "Light",
+   "skill": "Heavenly Purification",
+   "note": "30% crit"
+  },
+  {
+   "name": "Crimson Lioness",
+   "tier": "S",
+   "rarity": "Secret",
+   "role": "Fighter",
+   "element": "Fire",
+   "skill": "Hellfire Barrage",
+   "note": "25% crit"
+  },
+  {
+   "name": "Number One Hero",
+   "tier": "S",
+   "rarity": "Secret",
+   "role": "Fighter",
+   "element": "Light",
+   "skill": "—",
+   "note": "25% crit · 20% dodge"
+  },
+  {
+   "name": "Final Moon Fang",
+   "tier": "S",
+   "rarity": "Secret",
+   "role": "Fighter",
+   "element": "Dark",
+   "skill": "Moonless Sky",
+   "note": "25% crit"
+  },
+  {
+   "name": "Absolute Despair",
+   "tier": "S",
+   "rarity": "Secret",
+   "role": "Ranged",
+   "element": "Light",
+   "skill": "Despair",
+   "note": "30% dodge"
+  },
+  {
+   "name": "Ashen Knight Commander",
+   "tier": "S",
+   "rarity": "Mythic",
+   "role": "Fighter",
+   "element": "Light",
+   "skill": "—",
+   "note": "20% crit · 20% dodge"
+  },
+  {
+   "name": "Devil's Footprints",
+   "tier": "S",
+   "rarity": "Mythic",
+   "role": "Fighter",
+   "element": "Fire",
+   "skill": "—",
+   "note": "15% crit"
+  },
+  {
+   "name": "Tempest Slime",
+   "tier": "S",
+   "rarity": "Mythic",
+   "role": "Fighter",
+   "element": "Water",
+   "skill": "—",
+   "note": "15% crit · 6% lifesteal"
+  },
+  {
+   "name": "Wind Spirit Mage",
+   "tier": "S",
+   "rarity": "Mythic",
+   "role": "Ranged",
+   "element": "Nature",
+   "skill": "—",
+   "note": "15% dodge"
+  },
+  {
+   "name": "White Hawk",
+   "tier": "S",
+   "rarity": "Mythic",
+   "role": "Support",
+   "element": "Dark",
+   "skill": "—",
+   "note": "20% crit · 20% dodge"
+  },
+  {
+   "name": "Phantom Knight",
+   "tier": "S",
+   "rarity": "Mythic",
+   "role": "Tank",
+   "element": "Light",
+   "skill": "—",
+   "note": "30% defense"
+  },
+  {
+   "name": "Pure-White Devil",
+   "tier": "S",
+   "rarity": "Mythic",
+   "role": "Tank",
+   "element": "Dark",
+   "skill": "—",
+   "note": "30% defense"
+  },
+  {
+   "name": "Stone World Scientist",
+   "tier": "S",
+   "rarity": "Legendary",
+   "role": "Support",
+   "element": "Nature",
+   "skill": "Black Powder",
+   "note": "+15% energy gain"
+  },
+  {
+   "name": "Golden Gangstar",
+   "tier": "S",
+   "rarity": "Legendary",
+   "role": "Healer",
+   "element": "Nature",
+   "skill": "—",
+   "note": "Life Giver revives the first ally who falls each wave at 30% HP. It can save the run when your tank goes down just before the rest of the team is ready to finish."
+  },
+  {
+   "name": "Silver Princess",
+   "tier": "S",
+   "rarity": "Legendary",
+   "role": "Healer",
+   "element": "Light",
+   "skill": "Goddess Healing",
+   "note": "Her heals clear debuffs, and Ark gives her a way to do that through normal attacks. Your party can get back to swinging without always waiting for a special."
+  },
+  {
+   "name": "Lion of Pride",
+   "tier": "A",
+   "rarity": "Mythic",
+   "role": "Ranged",
+   "element": "Fire",
+   "skill": "Merciless Sun",
+   "note": "15% crit"
+  },
+  {
+   "name": "Masked Flame Swordswoman",
+   "tier": "A",
+   "rarity": "Mythic",
+   "role": "Fighter",
+   "element": "Fire",
+   "skill": "—",
+   "note": "15% crit · 10% dodge"
+  },
+  {
+   "name": "Sorcerer King",
+   "tier": "A",
+   "rarity": "Mythic",
+   "role": "Ranged",
+   "element": "Dark",
+   "skill": "—",
+   "note": "+15% energy gain · 125% special damage"
+  },
+  {
+   "name": "Anti-Magic Swordsman",
+   "tier": "A",
+   "rarity": "Mythic",
+   "role": "Fighter",
+   "element": "Dark",
+   "skill": "—",
+   "note": "Black Divider cuts through the whole wave and Seals the front target. It can take a dangerous special out of the rotation while the rest of your squad deals with the adds."
+  },
+  {
+   "name": "Black Swordsman",
+   "tier": "A",
+   "rarity": "Mythic",
+   "role": "Fighter",
+   "element": "Dark",
+   "skill": "—",
+   "note": "Normal attacks hit a second target for 50%. Hundred Foe Slayer follows with Bleed on the whole wave."
+  },
+  {
+   "name": "Hero Hunter",
+   "tier": "A",
+   "rarity": "Mythic",
+   "role": "Fighter",
+   "element": "Light",
+   "skill": "—",
+   "note": "15% crit · 20% dodge"
+  },
+  {
+   "name": "Thorn Mage",
+   "tier": "A",
+   "rarity": "Mythic",
+   "role": "Fighter",
+   "element": "Nature",
+   "skill": "—",
+   "note": "Wall of Thorns Bleeds the enemy line before a stronger strike hits the front target. It sets up his own +20% damage bonus against Bleeding enemies."
+  },
+  {
+   "name": "Snap Flame",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Ranged",
+   "element": "Fire",
+   "skill": "—",
+   "note": "—"
+  },
+  {
+   "name": "Dragon Saint",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Tank",
+   "element": "Water",
+   "skill": "—",
+   "note": "25% defense · 4% lifesteal"
+  },
+  {
+   "name": "Arch-Devil",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Ranged",
+   "element": "Fire",
+   "skill": "—",
+   "note": "Hellfire Wall applies Burn across the wave. It's a good setup for a Fire carry that already gets bonus damage against Burning targets."
+  },
+  {
+   "name": "Crimson Witch",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Ranged",
+   "element": "Fire",
+   "skill": "—",
+   "note": "125% special damage"
+  },
+  {
+   "name": "Cursed King",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Ranged",
+   "element": "Dark",
+   "skill": "Sever",
+   "note": "Every fifth hit deals 3% of the target's max HP, capped at five times his ATK. The proc earns its keep on enemies that survive several attack cycles."
+  },
+  {
+   "name": "Gilded Vampire",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Ranged",
+   "element": "Dark",
+   "skill": "—",
+   "note": "15% crit · 6% lifesteal"
+  },
+  {
+   "name": "Light Admiral",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Ranged",
+   "element": "Light",
+   "skill": "—",
+   "note": "10% dodge"
+  },
+  {
+   "name": "Red Gunslinger",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Ranged",
+   "element": "Light",
+   "skill": "On-hit Weaken",
+   "note": "15% dodge"
+  },
+  {
+   "name": "White Wolf",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Ranged",
+   "element": "Dark",
+   "skill": "—",
+   "note": "Every fifth hit deals 60% ATK to all enemies. That gives him area damage even while Hollow Blast Barrage is charging."
+  },
+  {
+   "name": "Red-Haired Captain",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Fighter",
+   "element": "Light",
+   "skill": "Conqueror's Will",
+   "note": "Every enemy starts the wave dealing 20% less damage for five seconds. That buys your frontline time before anyone has built up to a special."
+  },
+  {
+   "name": "Spiky Martial Artist",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Fighter",
+   "element": "Light",
+   "skill": "Turtle Wave",
+   "note": "Saiyan Comeback saves him from the first lethal hit each wave, heals him for 30% and gives him 30% Might for eight seconds. A near knockout can turn into a real swing in damage."
+  },
+  {
+   "name": "Sleigh Beggy",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Support",
+   "element": "Nature",
+   "skill": "Night's Lover",
+   "note": "Every wave opens with a 10% max-HP shield for the whole party. That buys time for her healing and the rest of the team's first casts."
+  },
+  {
+   "name": "Water Goddess",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Support",
+   "element": "Water",
+   "skill": "—",
+   "note": "Guard starts protecting the whole team at wave start. Her normal attack keeps contributing with an 8% Guard application for the party and a chance to Slow the target."
+  },
+  {
+   "name": "Braided Captain",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Healer",
+   "element": "Water",
+   "skill": "Moon Ray",
+   "note": "Minazuki makes all her heals 25% stronger. Her normal attacks top up the entire team, keeping chip damage from piling up between casts."
+  },
+  {
+   "name": "Hairpin Healer",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Healer",
+   "element": "Light",
+   "skill": "Koten Zanshun",
+   "note": "A 12% max-HP shield on every ally at wave start is her big advantage. It can protect your carry before the first special cycle."
+  },
+  {
+   "name": "Shield Hero",
+   "tier": "A",
+   "rarity": "Legendary",
+   "role": "Tank",
+   "element": "Dark",
+   "skill": "—",
+   "note": "30% defense"
+  },
+  {
+   "name": "Cleaver Doctor",
+   "tier": "A",
+   "rarity": "Epic",
+   "role": "Healer",
+   "element": "Nature",
+   "skill": "—",
+   "note": "Each ally who drops below 25% HP gets a 30% heal once per wave. That gives several teammates a chance to recover without waiting for the next special."
+  },
+  {
+   "name": "Seal Mage",
+   "tier": "A",
+   "rarity": "Epic",
+   "role": "Healer",
+   "element": "Light",
+   "skill": "—",
+   "note": "The special heals allies and Seals enemies in the same cast. Blocking energy gain and special use gives the team time to make the heal count."
+  },
+  {
+   "name": "Sky Dragon Slayer",
+   "tier": "A",
+   "rarity": "Epic",
+   "role": "Healer",
+   "element": "Nature",
+   "skill": "—",
+   "note": "Sky Wyrm's Howl heals everyone and gives them 25% Haste for five seconds. That's a useful follow-up when your carries are still working through the wave."
+  },
+  {
+   "name": "Surgeon Pirate",
+   "tier": "A",
+   "rarity": "Epic",
+   "role": "Healer",
+   "element": "Dark",
+   "skill": "—",
+   "note": "Operating Field: Scramble clears every debuff from the team and heals it at the same time. That's enough to earn a place against status-heavy waves."
+  },
+  {
+   "name": "Shadow Hunter",
+   "tier": "B",
+   "rarity": "Mythic",
+   "role": "Fighter",
+   "element": "Dark",
+   "skill": "—",
+   "note": "The first enemy your team defeats each wave fights for you for five seconds. The earlier that kill comes, the more time the shadow gets to help finish the wave."
+  },
+  {
+   "name": "Lightning Avenger",
+   "tier": "B",
+   "rarity": "Legendary",
+   "role": "Fighter",
+   "element": "Fire",
+   "skill": "—",
+   "note": "15% crit · 15% dodge"
+  },
+  {
+   "name": "Blindfold Sorcerer",
+   "tier": "B",
+   "rarity": "Legendary",
+   "role": "Ranged",
+   "element": "Light",
+   "skill": "—",
+   "note": "20% dodge"
+  },
+  {
+   "name": "Bald Hero",
+   "tier": "B",
+   "rarity": "Legendary",
+   "role": "Fighter",
+   "element": "Light",
+   "skill": "—",
+   "note": "One Punch executes non-boss enemies under 20% HP. It saves those last few swings against bulky enemies that otherwise hold up the entire wave."
+  },
+  {
+   "name": "Orange Ninja",
+   "tier": "B",
+   "rarity": "Legendary",
+   "role": "Fighter",
+   "element": "Nature",
+   "skill": "—",
+   "note": "Shadow Clone Jutsu echoes every hit for another 35%. It's steady damage against a target that lasts longer than the first flurry of attacks."
+  },
+  {
+   "name": "Rubber Pirate",
+   "tier": "B",
+   "rarity": "Legendary",
+   "role": "Fighter",
+   "element": "Light",
+   "skill": "Rubber Body",
+   "note": "20% defense"
+  },
+  {
+   "name": "True Vampire",
+   "tier": "B",
+   "rarity": "Legendary",
+   "role": "Fighter",
+   "element": "Dark",
+   "skill": "Bloodlust",
+   "note": "6% lifesteal"
+  },
+  {
+   "name": "Ghost Warlord",
+   "tier": "B",
+   "rarity": "Legendary",
+   "role": "Tank",
+   "element": "Dark",
+   "skill": "—",
+   "note": "20% defense"
+  },
+  {
+   "name": "Orange Reaper",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Fighter",
+   "element": "Dark",
+   "skill": "—",
+   "note": "—"
+  },
+  {
+   "name": "Azure Archer",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Ranged",
+   "element": "Light",
+   "skill": "Reishi Absorption",
+   "note": "+20% energy gain"
+  },
+  {
+   "name": "Clay Bomber",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Ranged",
+   "element": "Nature",
+   "skill": "Giant Clay Bomb",
+   "note": "Clay birds splash a second target for 20%, so his normal attacks start chipping at the next enemy before he casts."
+  },
+  {
+   "name": "Crow Ninja",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Ranged",
+   "element": "Dark",
+   "skill": "Giant Fireball",
+   "note": "Tsukuyomi can Stun for 1.5 seconds on hit. Against an awkward front target, that buys a little time while your tank and healer get established."
+  },
+  {
+   "name": "Flame Pirate",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Ranged",
+   "element": "Fire",
+   "skill": "—",
+   "note": "15% dodge"
+  },
+  {
+   "name": "Frost Maiden",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Ranged",
+   "element": "Water",
+   "skill": "Puck's Chill",
+   "note": "Spirit Icicle Storm Freezes the enemy line. That can be more useful than another round of raw damage if the whole wave is attacking at once."
+  },
+  {
+   "name": "Proud Prince",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Ranged",
+   "element": "Dark",
+   "skill": "—",
+   "note": "Saiyan Pride gives him 20% more damage against bosses and elites. That's a concrete reason to keep him around after he stops being your best wave clearer."
+  },
+  {
+   "name": "Spirit Finger",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Ranged",
+   "element": "Dark",
+   "skill": "—",
+   "note": "Every fifth hit adds 120% ATK damage. The payoff is easiest to see on targets that give him several full attack cycles."
+  },
+  {
+   "name": "Teal Sniper",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Ranged",
+   "element": "Light",
+   "skill": "Bullet Line Pierce",
+   "note": "20% crit"
+  },
+  {
+   "name": "Masked Ninja",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Fighter",
+   "element": "Light",
+   "skill": "—",
+   "note": "Copy Ninja gives him 25 energy when an enemy uses a special. Fights with frequent enemy casts give him more chances to fire Thunder Edge back."
+  },
+  {
+   "name": "Scout Captain",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Fighter",
+   "element": "Nature",
+   "skill": "—",
+   "note": "25% crit"
+  },
+  {
+   "name": "Silver Assassin",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Fighter",
+   "element": "Light",
+   "skill": "—",
+   "note": "Lightning Palm can Stun for 0.8 seconds on hit. That's handy against a dangerous front target, especially while Thunder Palm is charging."
+  },
+  {
+   "name": "Three-Sword Swordsman",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Fighter",
+   "element": "Dark",
+   "skill": "—",
+   "note": "Every third hit adds 50% ATK and inflicts Bleed. That's a dependable cadence if he gets to keep swinging at a tough target."
+  },
+  {
+   "name": "Cherry Blossom Medic",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Healer",
+   "element": "Nature",
+   "skill": "Blossom Smash",
+   "note": "Medical Ninjutsu increases healing by 20%. Small team heals on her normal attacks give the party some breathing room while the special charges."
+  },
+  {
+   "name": "Diamond Pompadour",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Healer",
+   "element": "Light",
+   "skill": "—",
+   "note": "Shining Diamond: Mend heals the whole team and hits the enemy wave. His +20% healing passive gives the cast real weight at Epic."
+  },
+  {
+   "name": "Gem Hunter Master",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Healer",
+   "element": "Nature",
+   "skill": "—",
+   "note": "Miracle Spa adds Regen after the team heal. The extra recovery over the next four seconds is useful when allies keep taking damage between casts."
+  },
+  {
+   "name": "Reindeer Doctor",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Healer",
+   "element": "Nature",
+   "skill": "—",
+   "note": "Scope Point has a 30% chance on hit to apply 20% Armor Break for five seconds. That's valuable against a front enemy the whole party is trying to burn down."
+  },
+  {
+   "name": "Crusader Knight",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Tank",
+   "element": "Light",
+   "skill": "Decoy",
+   "note": "20% defense"
+  },
+  {
+   "name": "Scout Rebel",
+   "tier": "B",
+   "rarity": "Epic",
+   "role": "Tank",
+   "element": "Nature",
+   "skill": "Giant Shift",
+   "note": "Titan Regeneration heals him for 1.5% max HP per second below half health. It helps most against sustained chip, where he has time to recover."
+  },
+  {
+   "name": "Tide Witch",
+   "tier": "B",
+   "rarity": "Rare",
+   "role": "Ranged",
+   "element": "Water",
+   "skill": "Tidal Wave",
+   "note": "15% dodge"
+  },
+  {
+   "name": "Butterfly Swordswoman",
+   "tier": "B",
+   "rarity": "Rare",
+   "role": "Healer",
+   "element": "Nature",
+   "skill": "Butterfly Waltz",
+   "note": "A 40% chance to Poison on hit gives the healer slot an extra job against enemies with enough HP to survive the opening."
+  },
+  {
+   "name": "Flower Mage",
+   "tier": "B",
+   "rarity": "Rare",
+   "role": "Healer",
+   "element": "Nature",
+   "skill": "—",
+   "note": "Healing Flower Cradle gives the team a small ATK-based heal every second. It helps hold the line before she has enough energy for a bigger cast."
+  },
+  {
+   "name": "Rocket Punk",
+   "tier": "C",
+   "rarity": "Epic",
+   "role": "Ranged",
+   "element": "Water",
+   "skill": "—",
+   "note": "Chomper Party hits the entire wave, giving her a chance to start snowballing if several enemies are already low."
+  },
+  {
+   "name": "Flame Pillar",
+   "tier": "C",
+   "rarity": "Epic",
+   "role": "Fighter",
+   "element": "Fire",
+   "skill": "Blaze Tiger",
+   "note": "Set Your Heart Ablaze adds 30% ATK below half health. A healer can buy him time to use that extra damage in a long fight."
+  },
+  {
+   "name": "Goblin Hunter",
+   "tier": "C",
+   "rarity": "Epic",
+   "role": "Fighter",
+   "element": "Water",
+   "skill": "—",
+   "note": "10% defense"
+  },
+  {
+   "name": "Golden Marksman",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Ranged",
+   "element": "Fire",
+   "skill": "Steady Aim",
+   "note": "35% crit"
+  },
+  {
+   "name": "Checker Gunner",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Ranged",
+   "element": "Fire",
+   "skill": "Six Pistols",
+   "note": "—"
+  },
+  {
+   "name": "Goggle Slinger",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Ranged",
+   "element": "Nature",
+   "skill": "—",
+   "note": "Tabasco Star can Blind on hit, which gives an early team occasional relief when the front enemy is landing too many swings."
+  },
+  {
+   "name": "Scarlet Sharpshooter",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Ranged",
+   "element": "Fire",
+   "skill": "—",
+   "note": "Spiral Buster tears through the whole wave. It's the main reason to bring her when your early Fighters only hit one enemy."
+  },
+  {
+   "name": "Black Leg Cook",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Fighter",
+   "element": "Fire",
+   "skill": "—",
+   "note": "Diable Jambe can Burn on hit and gives him some extra damage while he works through a tougher enemy."
+  },
+  {
+   "name": "Boar Swordsman",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Fighter",
+   "element": "Nature",
+   "skill": "—",
+   "note": "His basic attacks splash another enemy for 30%. That's handy when two enemies are left and you want damage on both while the special charges."
+  },
+  {
+   "name": "Checkered Swordsman",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Fighter",
+   "element": "Fire",
+   "skill": "Endless Current",
+   "note": "Scent of the Gap adds 20% damage to enemies below half health. Pair him with a unit that can soften the wave so more targets are ready for the bonus."
+  },
+  {
+   "name": "Jungle Boy",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Fighter",
+   "element": "Nature",
+   "skill": "—",
+   "note": "Jajanken adds 100% ATK to every fourth hit. That's good early pressure if the front enemy gives him time to get a few swings in."
+  },
+  {
+   "name": "Pink Brawler",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Fighter",
+   "element": "Dark",
+   "skill": "—",
+   "note": "Divergent Fist echoes each hit for 20% extra damage. The follow-up gives him consistent single-target chip even on waves that end before a big passive could ramp."
+  },
+  {
+   "name": "Thunder Swordsman",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Fighter",
+   "element": "Light",
+   "skill": "—",
+   "note": "The first attack every wave deals 150% extra damage. It's a nice opener when a low-HP enemy is standing in front of the pack."
+  },
+  {
+   "name": "Bamboo Demon Girl",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Healer",
+   "element": "Fire",
+   "skill": "Bursting Blood",
+   "note": "Demon Regeneration restores 1% of her max HP per second, helping her stay up while her attacks gradually heal the party."
+  },
+  {
+   "name": "Namekian Healer",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Healer",
+   "element": "Water",
+   "skill": "—",
+   "note": "Green Sage Healing gives the entire party a 20% heal, with a +15% healing passive to help it go further. It's a useful early reset when several allies are low."
+  },
+  {
+   "name": "Reverse Cursed Doctor",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Healer",
+   "element": "Light",
+   "skill": "—",
+   "note": "Reverse Energy Healing patches up the party while dealing AoE damage. A +15% healing passive gives the cast a little more reach."
+  },
+  {
+   "name": "Twilight Nun",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Healer",
+   "element": "Light",
+   "skill": "—",
+   "note": "A 25% healing bonus makes her team heals respectable for a Rare. She can keep a sturdy early frontline topped up as it works through the wave."
+  },
+  {
+   "name": "Sand Ninja",
+   "tier": "C",
+   "rarity": "Rare",
+   "role": "Tank",
+   "element": "Nature",
+   "skill": "—",
+   "note": "A 20% max-HP shield at wave start gives him extra room to take the first few hits. It's useful while the rest of the early team gathers energy."
+  }
+ ],
+ "mechanics": [
+  {
+   "topic": "Summon cutscenes",
+   "official": true,
+   "fact": "The listing's own summon-animation pass text notes a Mythic still plays its cutscene, and the store sells a SKIP SUMMON ANIMATION pass — the summon screen is the heart of the loop."
+  },
+  {
+   "topic": "Awakening materials",
+   "official": false,
+   "status": "single report",
+   "fact": "Reports say awakening turns a hero into a stronger form using materials that drop from specific raids (one example names a Twin Devils raid medal). Verify which hero needs which drop in-game before farming."
+  },
+  {
+   "topic": "Crest rolls",
+   "official": true,
+   "fact": "The listing says you roll crests; the store sells INSTANT CREST ROLL (rolls hundreds at once, keeps the best). Codes also pay Crest Rolls as a reward currency."
+  },
+  {
+   "topic": "Bag limits",
+   "official": true,
+   "fact": "Store pass text gives the caps: BIGGER BAG adds 250 gear slots (500 in all, so 250 base) and MORE PET STORAGE adds 100 pet slots (200 max, so 100 base)."
+  },
+  {
+   "topic": "Battle speed",
+   "official": true,
+   "fact": "2x SPEED pass text: unlocks 2x and 3x battle speed everywhere except raids, which keep their own speed."
+  },
+  {
+   "topic": "VIP",
+   "official": true,
+   "fact": "Store text: +25% gems from playing, a daily gift of 500 gems, and a gold VIP tag in chat and in raids."
+  },
+  {
+   "topic": "World Boss",
+   "official": true,
+   "fact": "Listing: a global World Boss that every server fights together."
+  },
+  {
+   "topic": "Duels",
+   "official": true,
+   "fact": "Listing: challenge other players to live duels."
+  },
+  {
+   "topic": "Offline rewards",
+   "official": true,
+   "fact": "Listing: earn rewards even while you are offline."
+  }
+ ],
+ "update_reports": [
+  {
+   "date": "2026-11-05",
+   "fact": "Place page created (official record, UTC 05:55).",
+   "tier": "official"
+  },
+  {
+   "date": "2026-12-06",
+   "fact": "UPD3 milestone codes (30KCCU/40KCCU/THANKYOUCCU!) reported live in dated public lists.",
+   "tier": "community"
+  },
+  {
+   "date": "2026-12-07",
+   "fact": "Listing title carries [UPD3]; the store record shows the page updated 2026-12-07T01:19 UTC. The full update log lives in the developer Discord per the listing.",
+   "tier": "official"
+  }
+ ]
 }

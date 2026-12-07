@@ -1,16 +1,88 @@
 {
-  "checked_at": "2026-12-05T06:35:00+08:00",
-  "checked_tz": "Asia/Shanghai (UTC+8)",
-  "source": "https://apis.roblox.com/game-passes/v1/universes/10775965400/game-passes (per-pass product-info by pass id)",
-  "n_passes": 8,
-  "passes": [
-    { "id": 2098626391, "productId": 3736472232, "name": "Winter Pass", "displayDescription": "x2 Snowflakes from SNOWY animals and a snow trail behind you. Where chance boosts are allowed: 25% SNOWY chance in snowstorms instead of 10%.", "price_robux": 199, "isForSale": true, "created": "2026-11-26T08:54:33.769Z", "updated": "2026-11-30T00:43:58.737Z" },
-    { "id": 2093120991, "productId": 3732938810, "name": "+5 Pen Slots", "displayDescription": "5 more animals in your pen, forever!", "price_robux": 99, "isForSale": true, "created": "2026-11-17T23:40:40.184Z", "updated": "2026-11-17T23:40:40.184Z" },
-    { "id": 2092341011, "productId": 3732938806, "name": "VIP", "displayDescription": "Gold VIP tag, +20% money and a free x1000 LUCK throw every day!", "price_robux": 299, "isForSale": true, "created": "2026-11-17T23:40:38.339Z", "updated": "2026-11-17T23:40:38.339Z" },
-    { "id": 2082224257, "productId": 3730481462, "name": "x8 LUCK", "displayDescription": "8 times the luck on every throw!", "price_robux": 388, "isForSale": true, "created": "2026-11-11T21:12:14.041Z", "updated": "2026-11-11T21:12:14.041Z" },
-    { "id": 2083106257, "productId": 3730481448, "name": "x4 LUCK", "displayDescription": "4 times the luck on every throw!", "price_robux": 194, "isForSale": true, "created": "2026-11-11T21:12:09.353Z", "updated": "2026-11-11T21:12:09.353Z" },
-    { "id": 2082374256, "productId": 3730481425, "name": "x2 LUCK", "displayDescription": "Twice the luck on every throw!", "price_robux": 97, "isForSale": true, "created": "2026-11-11T21:12:04.651Z", "updated": "2026-11-11T21:12:04.651Z" },
-    { "id": 2082224256, "productId": 3730481398, "name": "x2 BREATH", "displayDescription": "Double BREATH from every training cycle!", "price_robux": 116, "isForSale": true, "created": "2026-11-11T21:12:00.052Z", "updated": "2026-11-11T21:12:00.052Z" },
-    { "id": 2083286258, "productId": 3730481370, "name": "x2 Cash", "displayDescription": "Double money from every animal!", "price_robux": 78, "isForSale": true, "created": "2026-11-11T21:11:55.522Z", "updated": "2026-11-11T21:11:55.522Z" }
-  ]
+ "checked_at": "2026-12-07T18:22:00+08:00",
+ "checked_tz": "Asia/Shanghai (UTC+8)",
+ "source": "apis.roblox.com game-passes list + per-pass product-info (live read 2026-12-07); prices are store records, re-confirm in-game before buying",
+ "n_passes": 8,
+ "passes": [
+  {
+   "pass_id": 2100116130,
+   "name": "INSTANT CREST ROLL",
+   "price_robux": 99,
+   "is_for_sale": true,
+   "dev_description": "ROLL CRESTS HUNDREDS AT A TIME, INSTANTLY: THE BEST ONE IS KEPT",
+   "created": "2026-11-29T01:35:37.051Z",
+   "updated": "2026-12-01T18:16:43.882Z",
+   "icon_file": "media/pass-2100116130.png"
+  },
+  {
+   "pass_id": 2074504677,
+   "name": "SKIP SUMMON ANIMATION",
+   "price_robux": 99,
+   "is_for_sale": true,
+   "dev_description": "Skip the summon animations. A Mythic still plays its cutscene. Toggle it in the summon menu.",
+   "created": "2026-11-10T02:33:24.53Z",
+   "updated": "2026-12-01T21:12:28.504Z",
+   "icon_file": "media/pass-2074504677.png"
+  },
+  {
+   "pass_id": 2075542770,
+   "name": "MORE PET STORAGE",
+   "price_robux": 149,
+   "is_for_sale": true,
+   "dev_description": "+100 pet bag slots: hold up to 200 pets instead of 100.",
+   "created": "2026-11-09T21:46:45.942Z",
+   "updated": "2026-11-11T07:51:06.946Z",
+   "icon_file": "media/pass-2075542770.png"
+  },
+  {
+   "pass_id": 2075980738,
+   "name": "BIGGER BAG",
+   "price_robux": 149,
+   "is_for_sale": true,
+   "dev_description": "+250 gear bag slots (500 in all), so you can keep more equipment.",
+   "created": "2026-11-09T17:47:05.3Z",
+   "updated": "2026-11-11T07:50:53.463Z",
+   "icon_file": "media/pass-2075980738.png"
+  },
+  {
+   "pass_id": 2075380687,
+   "name": "2x SPEED",
+   "price_robux": 149,
+   "is_for_sale": true,
+   "dev_description": "Unlocks 2x and 3x battle speed. Fights play faster everywhere except raids (they keep their own speed).",
+   "created": "2026-11-09T17:45:23.194Z",
+   "updated": "2026-11-22T00:21:51.669Z",
+   "icon_file": "media/pass-2075380687.png"
+  },
+  {
+   "pass_id": 2075926651,
+   "name": "VIP",
+   "price_robux": 199,
+   "is_for_sale": true,
+   "dev_description": "+25% gems from playing, a daily gift of 500 gems, and a gold VIP tag next to your name in chat and in raids.",
+   "created": "2026-11-09T17:43:49.876Z",
+   "updated": "2026-11-11T07:50:10.694Z",
+   "icon_file": "media/pass-2075926651.png"
+  },
+  {
+   "pass_id": 2094393419,
+   "name": "2x DROPS",
+   "price_robux": 399,
+   "is_for_sale": true,
+   "dev_description": "Double the chance of every equipment drop: story, raids and the secret boss.",
+   "created": "2026-11-18T22:49:27.383Z",
+   "updated": "2026-11-21T19:38:09.133Z",
+   "icon_file": "media/pass-2094393419.png"
+  },
+  {
+   "pass_id": 2079236311,
+   "name": "HATCH ALL",
+   "price_robux": null,
+   "is_for_sale": false,
+   "dev_description": "Hatch every egg that is ready with one tap.",
+   "created": "2026-11-11T05:08:13.379Z",
+   "updated": "2026-11-11T07:29:54.211Z",
+   "icon_file": "media/pass-2079236311.png"
+  }
+ ]
 }
