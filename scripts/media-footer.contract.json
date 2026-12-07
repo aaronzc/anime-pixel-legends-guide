@@ -2,109 +2,190 @@
   "routes": [
     "/",
     "/codes",
+    "/wiki",
     "/game-passes",
-    "/badges",
-    "/how-to-play",
-    "/animals",
-    "/zones",
-    "/instruments",
+    "/heroes",
+    "/modes",
+    "/pets",
+    "/guilds",
     "/about",
     "/privacy",
     "/contact"
   ],
   "media_routes": [
     "/",
-    "/how-to-play",
-    "/badges"
+    "/wiki",
+    "/game-passes",
+    "/heroes",
+    "/modes",
+    "/guilds"
   ],
   "assets": [
-    {
-      "id": "listing-hero",
-      "kind": "listing_preview",
-      "path": "/media/listing-hero.png",
-      "route": "/",
-      "width": 768,
-      "height": 432,
-      "sha256": "47366844fdac0e74afe63a23addb9b0aa3201f44443ff63d91e517d331f4e5f6",
-      "alt": "Promotional art from the official Wake Up An Animal Roblox listing",
-      "rights_basis": "Public official Roblox listing artwork; limited editorial identification and commentary.",
-      "caption": "Promotional art from the official Roblox listing — listing art, not a gameplay screenshot."
-    },
     {
       "id": "game-icon",
       "kind": "entity_chip",
       "path": "/media/game-icon.png",
-      "route": "/how-to-play",
+      "route": "/",
       "width": 512,
       "height": 512,
-      "sha256": "19e593f3499bbb0cb68b520db568afc268fa7b63a7d73f6b7a1b69b65f327365",
-      "alt": "Wake Up An Animal game icon from the official Roblox listing",
+      "sha256": "26bc4e90f8a76c5b981dea308f080b87c8ed1c73d8aa4a2cefef21881a4b1b46",
+      "alt": "Anime Pixel Legends game icon from the official Roblox listing",
       "rights_basis": "Public official Roblox listing icon; small entity identification chip.",
       "caption": "The game icon from the official Roblox listing."
     },
     {
-      "id": "badge-2796848926703051",
-      "kind": "badge_icon",
-      "path": "/media/badge-2796848926703051.png",
-      "route": "/badges",
-      "width": 150,
-      "height": 150,
-      "sha256": "d4531ceee51ae3b33154036d96ede12bb6065c70ec88e3da10d210061149da9f",
-      "alt": "First Wake-Up",
-      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+      "id": "listing-hero",
+      "kind": "listing_preview",
+      "path": "/media/listing-hero.png",
+      "route": "/wiki",
+      "width": 767,
+      "height": 432,
+      "sha256": "de9e44c62d854741b016797db692179c44f99d3d9579c70408f4e5f5e207fdb7",
+      "alt": "Promotional art from the official Anime Pixel Legends Roblox listing showing the UPD3 hero lineup",
+      "rights_basis": "Public official Roblox listing artwork; limited editorial identification and commentary.",
+      "caption": "Promotional art from the official Roblox listing, read 7 December 2026."
     },
     {
-      "id": "badge-1780437086072117",
-      "kind": "badge_icon",
-      "path": "/media/badge-1780437086072117.png",
-      "route": "/badges",
-      "width": 150,
-      "height": 150,
-      "sha256": "c7e85dedbcc029bd7e65acc81820a488454e3fe4d7a57d9734d5022d200b3357",
-      "alt": "Legendary Find",
-      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+      "id": "promo-awaken",
+      "kind": "listing_preview",
+      "path": "/media/promo-awaken.png",
+      "route": "/heroes",
+      "width": 767,
+      "height": 432,
+      "sha256": "669a72c15a5bb9214475fcb38b494a5b5a15a6f1016476474082fa5324db08da",
+      "alt": "Promotional art showing hero awakening from the official Anime Pixel Legends listing",
+      "rights_basis": "Public official Roblox listing artwork; limited editorial identification and commentary.",
+      "caption": "AWAKEN YOUR HEROES — promotional art from the official listing."
     },
     {
-      "id": "badge-3077309857073428",
-      "kind": "badge_icon",
-      "path": "/media/badge-3077309857073428.png",
-      "route": "/badges",
-      "width": 150,
-      "height": 150,
-      "sha256": "bcda695476483103c1565861a3737129fb010c46f80657e0f5c7c97edad3924b",
-      "alt": "Frozen Kingdom",
-      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+      "id": "promo-secrets",
+      "kind": "listing_preview",
+      "path": "/media/promo-secrets.png",
+      "route": "/modes",
+      "width": 767,
+      "height": 432,
+      "sha256": "8ae950033440e153e0f13d93f7091d19df835b20c254b98f238ccfbb7e9046c6",
+      "alt": "Promotional art showing secrets and modes from the official Anime Pixel Legends listing",
+      "rights_basis": "Public official Roblox listing artwork; limited editorial identification and commentary.",
+      "caption": "UNLOCK SECRETS — promotional art from the official listing."
     },
     {
-      "id": "badge-4197351554663319",
-      "kind": "badge_icon",
-      "path": "/media/badge-4197351554663319.png",
-      "route": "/badges",
-      "width": 150,
-      "height": 150,
-      "sha256": "822aa96cd1e645fcc96f0fd77f46f94aa753fdc1a71d5f8f47caa3fd6ec87d1c",
-      "alt": "Giant Waker",
-      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+      "id": "promo-guild",
+      "kind": "listing_preview",
+      "path": "/media/promo-guild.png",
+      "route": "/guilds",
+      "width": 767,
+      "height": 432,
+      "sha256": "96f31977db039affacc360808fc63836c98e9d9f8cabf682b6314ff74a9a0d08",
+      "alt": "Promotional art showing guilds from the official Anime Pixel Legends listing",
+      "rights_basis": "Public official Roblox listing artwork; limited editorial identification and commentary.",
+      "caption": "BUILD YOUR GUILD — promotional art from the official listing."
     },
     {
-      "id": "badge-118719707111572",
-      "kind": "badge_icon",
-      "path": "/media/badge-118719707111572.png",
-      "route": "/badges",
+      "id": "2100116130",
+      "kind": "pass_icon",
+      "pass_name": "INSTANT CREST ROLL",
+      "path": "/media/pass-2100116130.png",
+      "route": "/game-passes",
       "width": 150,
       "height": 150,
-      "sha256": "c5d53b0a847bf8a746542f2185d54814275ec7d2b0874b90ec541f4eb1ee23f0",
-      "alt": "Zone Collector",
-      "rights_basis": "Official badge icon from the Roblox badge record for universe 10775965400, rendered in its own table row."
+      "sha256": "a77290914f4958c91121f28ff21cbb99e9a8eef5e7ed4613aae4017146934fe2",
+      "alt": "INSTANT CREST ROLL game pass icon",
+      "rights_basis": "Official game pass icon from the Roblox store record for universe 10774764208, rendered in its own table row."
+    },
+    {
+      "id": "2094393419",
+      "kind": "pass_icon",
+      "pass_name": "2x DROPS",
+      "path": "/media/pass-2094393419.png",
+      "route": "/game-passes",
+      "width": 150,
+      "height": 150,
+      "sha256": "0784778e509e088c1d7f5e4e94bed58f3a15211606733189e3c8030f81513d59",
+      "alt": "2x DROPS game pass icon",
+      "rights_basis": "Official game pass icon from the Roblox store record for universe 10774764208, rendered in its own table row."
+    },
+    {
+      "id": "2074504677",
+      "kind": "pass_icon",
+      "pass_name": "SKIP SUMMON ANIMATION",
+      "path": "/media/pass-2074504677.png",
+      "route": "/game-passes",
+      "width": 150,
+      "height": 150,
+      "sha256": "4040bebba14019ae4ac958d94ee21f2ab01d27bc53f463bdd4d0d2aaaa4f58e2",
+      "alt": "SKIP SUMMON ANIMATION game pass icon",
+      "rights_basis": "Official game pass icon from the Roblox store record for universe 10774764208, rendered in its own table row."
+    },
+    {
+      "id": "2075542770",
+      "kind": "pass_icon",
+      "pass_name": "MORE PET STORAGE",
+      "path": "/media/pass-2075542770.png",
+      "route": "/game-passes",
+      "width": 150,
+      "height": 150,
+      "sha256": "55d9eda3f03f6db56455e9b14e2baf6582cd125597b9e269f872e3c6f3d7a81f",
+      "alt": "MORE PET STORAGE game pass icon",
+      "rights_basis": "Official game pass icon from the Roblox store record for universe 10774764208, rendered in its own table row."
+    },
+    {
+      "id": "2075980738",
+      "kind": "pass_icon",
+      "pass_name": "BIGGER BAG",
+      "path": "/media/pass-2075980738.png",
+      "route": "/game-passes",
+      "width": 150,
+      "height": 150,
+      "sha256": "91c4f680ee118583de2f1c2dd847ad262ab3afe8b4b3c2389b5b9dc07582a1bd",
+      "alt": "BIGGER BAG game pass icon",
+      "rights_basis": "Official game pass icon from the Roblox store record for universe 10774764208, rendered in its own table row."
+    },
+    {
+      "id": "2075380687",
+      "kind": "pass_icon",
+      "pass_name": "2x SPEED",
+      "path": "/media/pass-2075380687.png",
+      "route": "/game-passes",
+      "width": 150,
+      "height": 150,
+      "sha256": "be3111d6048aecd9f05ea24c170e4d15c6fd36808f74f72f3da1da53f96f3871",
+      "alt": "2x SPEED game pass icon",
+      "rights_basis": "Official game pass icon from the Roblox store record for universe 10774764208, rendered in its own table row."
+    },
+    {
+      "id": "2075926651",
+      "kind": "pass_icon",
+      "pass_name": "VIP",
+      "path": "/media/pass-2075926651.png",
+      "route": "/game-passes",
+      "width": 150,
+      "height": 150,
+      "sha256": "1b5a54a375fc8b34947a250b4342a090240786e8eb3032040269b6aec6f58fba",
+      "alt": "VIP game pass icon",
+      "rights_basis": "Official game pass icon from the Roblox store record for universe 10774764208, rendered in its own table row."
+    },
+    {
+      "id": "2079236311",
+      "kind": "pass_icon",
+      "pass_name": "HATCH ALL",
+      "path": "/media/pass-2079236311.png",
+      "route": "/game-passes",
+      "width": 150,
+      "height": 150,
+      "sha256": "caff837e3e3a200d4a07ca19d6ba91bf2fe0d0ff071f09306bd7db087317149c",
+      "alt": "HATCH ALL game pass icon",
+      "rights_basis": "Official game pass icon from the Roblox store record for universe 10774764208, rendered in its own table row."
     }
   ],
   "declared_none": {
-    "passIcons": "Pass rows render text-only in this release; pass icons are not fetched.",
+    "promo_summon": "promo-summon.png is kept in public/media/ but declared unused (manifest reason: listing frame available but not bound to a module in this release). It must NOT render on any page.",
+    "badge_icons": "The game has no badges (badges endpoint empty 2026-12-07); no badge icons exist and no page mentions badges.",
     "videos": "No YouTube embed is rendered in this release."
   },
   "footer": {
-    "identity": "Wake Up An Animal Guide",
-    "tagline": "Independent fan guide for the Roblox game by FixEyeGames.",
+    "identity": "Anime Pixel Legends Guide",
+    "tagline": "Independent fan guide for the Roblox game by FairsGames.",
     "guides": {
       "aria": "Footer guides",
       "links": [
@@ -113,28 +194,28 @@
           "label": "Codes"
         },
         {
+          "href": "/wiki",
+          "label": "Wiki"
+        },
+        {
           "href": "/game-passes",
           "label": "Game Passes"
         },
         {
-          "href": "/badges",
-          "label": "Badges"
+          "href": "/heroes",
+          "label": "Heroes"
         },
         {
-          "href": "/how-to-play",
-          "label": "How to Play"
+          "href": "/modes",
+          "label": "Modes"
         },
         {
-          "href": "/animals",
-          "label": "Animals"
+          "href": "/pets",
+          "label": "Pets"
         },
         {
-          "href": "/zones",
-          "label": "Zones"
-        },
-        {
-          "href": "/instruments",
-          "label": "Instruments"
+          "href": "/guilds",
+          "label": "Guilds"
         }
       ]
     },
@@ -142,12 +223,12 @@
       "aria": "Footer official",
       "links": [
         {
-          "href": "https://www.roblox.com/games/122281262593872/Wake-Up-An-Animal",
+          "href": "https://www.roblox.com/games/127888232241302/Anime-Pixel-Legends",
           "label": "Official game page"
         },
         {
-          "href": "https://www.roblox.com/groups/159493385",
-          "label": "FixEyeGames group"
+          "href": "https://www.roblox.com/groups/52278791",
+          "label": "FairsGames group"
         }
       ]
     },
@@ -168,6 +249,6 @@
         }
       ]
     },
-    "copyright": "Wake Up An Animal Guide"
+    "copyright": "Anime Pixel Legends Guide"
   }
 }

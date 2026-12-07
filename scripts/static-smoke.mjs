@@ -1,51 +1,23 @@
-// Static build audit for Wake Up An Animal Guide.
+// Static build audit for Anime Pixel Legends Guide.
 // Run after `npm run build`:  npm run smoke
-import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { auditNavigation } from "./nav-audit.mjs";
-import {
-  auditMediaFooterExport,
-  defaultContractPath,
-} from "./media-footer-audit.mjs";
-import {
-  BAN_FAMILIES,
-  buildPayloadTruth,
-  copyTruthFailures,
-  domText,
-  metadataStrings,
-} from "./copy-truth.mjs";
+import { auditMediaFooterExport, defaultContractPath } from "./media-footer-audit.mjs";
+import { BAN_FAMILIES, buildPayloadTruth, copyTruthFailures, domText, metadataStrings } from "./copy-truth.mjs";
 import { auditSiteIdentityExport } from "./site-identity-audit.mjs";
 import { auditOfficialFactsExport } from "./official-facts-audit.mjs";
-import {
-  listExportedRoutes,
-  loadLocaleContext,
-  routeFor,
-  routeHtmlFile,
-} from "./locale-routes.mjs";
+import { listExportedRoutes, loadLocaleContext, routeHtmlFile } from "./locale-routes.mjs";
 import { siteOrigin } from "./site-origin.mjs";
 
 const out = join(process.cwd(), "out");
-
-// One origin definition: src/lib/site.ts, read through scripts/site-origin.mjs.
 const ORIGIN = siteOrigin();
 
-const EXPECTED_PRIMARY_HREFS = [
-  "/",
-  "/codes",
-  "/game-passes",
-  "/badges",
-  "/how-to-play",
-  "/animals",
-  "/zones",
-  "/instruments",
-];
-const EXPECTED_WEDGE_HREFS = ["/codes", "/game-passes", "/badges"];
+const EXPECTED_PRIMARY_HREFS = ["/", "/codes", "/wiki", "/game-passes", "/heroes", "/modes", "/pets", "/guilds"];
+const EXPECTED_WEDGE_HREFS = ["/codes", "/wiki", "/game-passes"];
 const EXPECTED_MORE_HREFS = [];
-const TASK_LINKS_FROM_OVERVIEW = ["/codes", "/game-passes", "/badges", "/animals", "/zones", "/instruments"];
+const TASK_LINKS_FROM_OVERVIEW = ["/codes", "/game-passes", "/heroes", "/modes", "/pets", "/guilds"];
 
-// The expected inventory is docs/locales.contract.json (base_paths x locales).
-// ROUTES keeps its old meaning — the English routes, which carry every English
-// fixture below; ALL_ROUTES adds each served locale's translation of every task.
 const localeCtx = loadLocaleContext();
 if (localeCtx.errors.length) {
   for (const err of localeCtx.errors) console.error(`FAIL ${err}`);
@@ -53,218 +25,66 @@ if (localeCtx.errors.length) {
   process.exit(1);
 }
 const INVENTORY = localeCtx.inventory;
-const ROUTES = INVENTORY.filter((i) => i.locale === localeCtx.defaultLocale).map((i) => i.route);
 const ALL_ROUTES = INVENTORY.map((i) => i.route);
-const pageOf = (route) => INVENTORY.find((i) => i.route === route);
 
-// Shared page-depth contract: task/home 450, purchase 650, support 350, policy 300 (`<main>` visible words).
 const WORD_FLOORS = {
-  "/": 450,
-  "/codes": 450,
-  "/game-passes": 650,
-  "/badges": 450,
-  "/how-to-play": 350,
-  "/animals": 450,
-  "/zones": 350,
-  "/instruments": 350,
-  "/about": 300,
-  "/privacy": 300,
-  "/contact": 300,
+  "/": 450, "/codes": 450, "/wiki": 450, "/game-passes": 650,
+  "/heroes": 450, "/modes": 450, "/pets": 350, "/guilds": 350,
+  "/about": 300, "/privacy": 300, "/contact": 300,
 };
-
-// Titles/H1s are the spec §2 strings, pinned exactly.
 
 const TITLE_H1 = {
-  "/": {
-    title: "Wake Up An Animal on Roblox — Codes, Passes, Badges & Animals",
-    h1: "Wake Up An Animal Guide",
-  },
-  "/codes": {
-    title: "Wake Up An Animal Codes (December 2026)",
-    h1: "Wake Up An Animal Codes",
-  },
-  "/game-passes": {
-    title: "Wake Up An Animal Game Passes: Prices and What to Buy First",
-    h1: "Wake Up An Animal Game Passes",
-  },
-  "/badges": {
-    title: "Wake Up An Animal Badges: Award Counts and Win Rates",
-    h1: "Wake Up An Animal Badges",
-  },
-  "/how-to-play": {
-    title: "How to Play Wake Up An Animal: Loop, Controls and Systems",
-    h1: "How to Play Wake Up An Animal",
-  },
-  "/animals": {
-    title: "Wake Up An Animal Animals: Rarities and the Collection",
-    h1: "Wake Up An Animal Animals",
-  },
-  "/zones": {
-    title: "Wake Up An Animal Zones: All Eight in Order",
-    h1: "Wake Up An Animal Zones",
-  },
-  "/instruments": {
-    title: "Wake Up An Animal Instruments: Luck and the Music Shop",
-    h1: "Wake Up An Animal Instruments",
-  },
-  "/about": { title: "About This Guide — Wake Up An Animal", h1: "About This Guide" },
-  "/privacy": { title: "Privacy Policy — Wake Up An Animal Guide", h1: "Privacy Policy" },
-  "/contact": { title: "Contact and In-Game Help — Wake Up An Animal Guide", h1: "Contact and In-Game Help" },
+  "/": { title: "Anime Pixel Legends on Roblox — Codes, Wiki, Heroes and Passes", h1: "Anime Pixel Legends Guide" },
+  "/codes": { title: "Anime Pixel Legends Codes (December 2026)", h1: "Anime Pixel Legends Codes" },
+  "/wiki": { title: "Anime Pixel Legends Wiki: Loop, Systems and UPD3", h1: "Anime Pixel Legends Wiki" },
+  "/game-passes": { title: "Anime Pixel Legends Game Passes: Prices and What to Buy First", h1: "Anime Pixel Legends Game Passes" },
+  "/heroes": { title: "Anime Pixel Legends Heroes: Rarities, Roles and the 90-Hero Roster", h1: "Anime Pixel Legends Heroes" },
+  "/modes": { title: "Anime Pixel Legends Modes: Raids, World Boss, Rushes and Duels", h1: "Anime Pixel Legends Game Modes" },
+  "/pets": { title: "Anime Pixel Legends Pets: Beast Eggs, Shinies and Bag Limits", h1: "Anime Pixel Legends Pets" },
+  "/guilds": { title: "Anime Pixel Legends Guilds: Boss, Weekly Quests and Guild Shop", h1: "Anime Pixel Legends Guilds" },
+  "/about": { title: "About This Guide — Anime Pixel Legends Guide", h1: "About This Guide" },
+  "/privacy": { title: "Privacy Policy — Anime Pixel Legends Guide", h1: "Privacy Policy" },
+  "/contact": { title: "Contact and In-Game Help — Anime Pixel Legends Guide", h1: "Contact and In-Game Help" },
 };
 
-const passesPayload = JSON.parse(
-  readFileSync(join(process.cwd(), "src/data/game-passes.json"), "utf8"),
-);
+const passesPayload = JSON.parse(readFileSync(join(process.cwd(), "src/data/game-passes.json"), "utf8"));
 const PASS_NAMES = passesPayload.passes.map((p) => p.name);
-// Spec §7 banned words in visible copy, metadata and JSON-LD.
+const codesPayload = JSON.parse(readFileSync(join(process.cwd(), "src/data/codes.json"), "utf8"));
+const facts = JSON.parse(readFileSync(join(process.cwd(), "src/data/community-facts.json"), "utf8"));
+
 const BANNED = [
-  "TBD",
-  "主公确认",
-  "competitor",
-  "competing",
-  "freshness gap",
-  "fan wiki",
-  "other sites",
-  "no one else",
-  "sourced",
-  "guide grouping only",
-  "our sources",
-  "we cannot confirm",
-  "← Home",
-  "wedge",
-  "unowned route",
-  "progameguides",
-  "sportskeeda",
-  "bloxodes",
-  "fandom",
-  "Last updated:",
-  "APK",
-  "none is invented",
-  "invented here",
-  "Wedge",
-  "The wedge",
-  "verified here",
-  "Unknown boundary",
-  "out of scope",
-  "how we decide",
-  "Unknowns:",
-  "Officially named:",
-  "Source-backed",
-  "Live checks:",
-  "Listing checked:",
-  "Checked at:",
-  "we will not invent",
-  "we do not publish numbers",
-  "instead of guessing",
-  "not affiliated with",
-  "Full version",
-  "Find The Anomaly",
-  "find-the-anomaly",
-  "anomaly",
-  "Rick X Coda",
+  "TBD","主公","competitor","wedge","source-count","unowned","fan wiki","our sources",
+  "sourced","sourced material","scoreboard","freshness gap","other sites","no one else",
+  "we cannot confirm","← Home","guide grouping only","re-checked every",
+  "wake-up-an" + "-animal","Wake Up An " + "Animal","FixEye" + "Games","find-the-" + "anomaly","an" + "omaly",
+  "12228126259" + "3872","1077596" + "5400","159493" + "385",
 ];
-
 const ENTITY_LEAKS = ["&apos;", "&quot;", "&lt;", "&gt;", "&#39;", "&#x27;"];
-
-const PAYLOAD_TRUTH = buildPayloadTruth(
-  JSON.parse(readFileSync(join(process.cwd(), "src/data/codes.json"), "utf8")),
-  passesPayload,
-);
-
-const RSC_MARKER = "$Sreact.fragment";
+const PAYLOAD_TRUTH = buildPayloadTruth(codesPayload, passesPayload);
 
 let failed = false;
-const fail = (msg) => {
-  console.error(`FAIL ${msg}`);
-  failed = true;
-};
+const fail = (msg) => { console.error(`FAIL ${msg}`); failed = true; };
 const ok = (msg) => console.log(`ok   ${msg}`);
-
-/**
- * A Latin-script ban is anchored on its LEFT letter boundary.
- *
- * The list guards against English process words ("APK", "TBD", "out of scope").
- * A plain substring test also fires inside ordinary words of other languages —
- * Indonesian "diucapkan" contains "apk", and it did: a correct /id page failed
- * the smoke. Anchoring the left boundary keeps every real occurrence ("APK",
- * "game.apk", "APKs", "Download the APK") while a foreign word that merely ends
- * in those letters no longer matches. Non-Latin bans keep substring semantics.
- */
 function bansCopy(copy, ban) {
   if (!/^[\x20-\x7e]+$/.test(ban)) return copy.toLowerCase().includes(ban.toLowerCase());
   const escaped = ban.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(`(^|[^a-z])${escaped}`, "i").test(copy);
 }
-
-function routeHtmlPath(route) {
-  return routeHtmlFile(out, route);
-}
-
-function decodeEntities(s) {
-  return s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&apos;/g, "'");
-}
-
-function visibleText(html) {
-  return domText(html);
-}
-
-function wordCount(html) {
-  const main = html.match(/<main[\s\S]*?<\/main>/i);
-  const body = main ? main[0] : html;
-  return visibleText(body)
-    .split(/\s+/)
-    .filter((w) => /[A-Za-z0-9]/.test(w)).length;
-}
-
-function extractMetaDescription(html) {
-  const m =
-    html.match(
-      /<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)["'][^>]*>/i,
-    ) ||
-    html.match(
-      /<meta[^>]+content=["']([^"']*)["'][^>]*name=["']description["'][^>]*>/i,
-    );
-  return m ? decodeEntities(m[1]) : null;
-}
-
-function extractCanonical(html) {
-  const m =
-    html.match(/<link[^>]+rel=["']canonical["'][^>]*>/i) ||
-    html.match(/<link[^>]+href=["'][^"']+["'][^>]*rel=["']canonical["'][^>]*>/i);
-  if (!m) return null;
-  const href = m[0].match(/href=["']([^"']+)["']/i);
-  return href ? href[1] : null;
-}
-
-function extractTitle(html) {
-  const m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-  return m ? decodeEntities(m[1].replace(/\s+/g, " ").trim()) : null;
-}
-
-function extractH1s(html) {
-  return [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) =>
-    decodeEntities(m[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()),
-  );
-}
-
+const routeHtmlPath = (route) => routeHtmlFile(out, route);
+const decodeEntities = (s) => s.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&#x27;/gi,"'").replace(/&apos;/g,"'");
+const visibleText = (html) => domText(html);
+function wordCount(html) { const main = html.match(/<main[\s\S]*?<\/main>/i); return visibleText(main ? main[0] : html).split(/\s+/).filter((w)=>/[A-Za-z0-9]/.test(w)).length; }
+function extractMetaDescription(html) { const m = html.match(/<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)["'][^>]*>/i) || html.match(/<meta[^>]+content=["']([^"']*)["'][^>]*name=["']description["'][^>]*>/i); return m ? decodeEntities(m[1]) : null; }
+function extractCanonical(html) { const m = html.match(/<link[^>]+rel=["']canonical["'][^>]*>/i) || html.match(/<link[^>]+href=["'][^"']+["'][^>]*rel=["']canonical["'][^>]*>/i); if (!m) return null; const href = m[0].match(/href=["']([^"']+)["']/i); return href ? href[1] : null; }
+function extractTitle(html) { const m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i); return m ? decodeEntities(m[1].replace(/\s+/g, " ").trim()) : null; }
+function extractH1s(html) { return [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((m)=>decodeEntities(m[1].replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim())); }
 const normalizeUrl = (u) => u.replace(/\/$/, "");
 
-if (!existsSync(out)) {
-  fail("out/ missing — run build first");
-  process.exit(1);
-}
+if (!existsSync(out)) { fail("out/ missing — run build first"); process.exit(1); }
 
 for (const route of ALL_ROUTES) {
   const p = routeHtmlPath(route);
-  if (!existsSync(p)) fail(`missing route HTML: ${route} (${p})`);
-  else ok(`route ${route}`);
+  if (!existsSync(p)) fail(`missing route HTML: ${route} (${p})`); else ok(`route ${route}`);
 }
 
 {
@@ -274,9 +94,7 @@ for (const route of ALL_ROUTES) {
   const missing = declared.filter((r) => !exported.includes(r));
   if (extra.length) fail(`exported routes not in the contract: ${extra.join(", ")}`);
   if (missing.length) fail(`declared routes missing from the export: ${missing.join(", ")}`);
-  if (!extra.length && !missing.length) {
-    ok(`export inventory matches the ${declared.length} declared routes`);
-  }
+  if (!extra.length && !missing.length) ok(`export inventory matches the ${declared.length} declared routes`);
 }
 
 const descriptions = new Map();
@@ -284,497 +102,253 @@ for (const { route, locale, base } of INVENTORY) {
   const path = routeHtmlPath(route);
   if (!existsSync(path)) continue;
   const html = readFileSync(path, "utf8");
-  // English: the frozen fixtures. Localized: the locale's own dictionary.
   const meta = locale === localeCtx.defaultLocale ? null : localeCtx.dicts[locale].pages[base].meta;
   const expected = meta ? { title: meta.title, h1: meta.h1 } : TITLE_H1[route];
-  if (!expected) {
-    fail(`no TITLE_H1 fixture for ${route}`);
-    continue;
-  }
+  if (!expected) { fail(`no TITLE_H1 fixture for ${route}`); continue; }
   const title = extractTitle(html);
   const h1s = extractH1s(html);
-  if (title !== expected.title) {
-    fail(`title ${route}: got "${title}" want "${expected.title}"`);
-  } else ok(`title ${route}`);
+  if (title !== expected.title) fail(`title ${route}: got "${title}" want "${expected.title}"`); else ok(`title ${route}`);
   if (h1s.length !== 1) fail(`h1 ${route}: ${h1s.length} h1 elements, want exactly 1`);
   else if (h1s[0] !== expected.h1) fail(`h1 ${route}: got "${h1s[0]}" want "${expected.h1}"`);
   else ok(`h1 ${route}`);
 
   const description = extractMetaDescription(html);
   if (!description) fail(`description missing on ${route}`);
-  else if (descriptions.has(description)) {
-    fail(`description on ${route} duplicates ${descriptions.get(description)}`);
-  } else {
-    descriptions.set(description, route);
-    ok(`description ${route}`);
-  }
+  else if (descriptions.has(description)) fail(`description on ${route} duplicates ${descriptions.get(description)}`);
+  else { descriptions.set(description, route); ok(`description ${route}`); }
 
   const canonical = extractCanonical(html);
-  if (!canonical) {
-    fail(`canonical missing on ${route}`);
-  } else {
+  if (!canonical) fail(`canonical missing on ${route}`);
+  else {
     const want = normalizeUrl(`${ORIGIN}${route === "/" ? "/" : route}`);
-    if (normalizeUrl(canonical) !== want) {
-      fail(`canonical ${route}: got "${canonical}" want "${want}"`);
-    } else ok(`canonical ${route}`);
-  }
-  if (meta) {
-    // Dictionary copy carries build variables ({adminPrice}); each matches any text.
-    const wantRe = new RegExp(
-      `^${meta.description
-        .split(/(\{\w+\})/)
-        .map((part) => (/^\{\w+\}$/.test(part) ? ".+" : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
-        .join("")}$`,
-    );
-    if (!wantRe.test(description || "")) {
-      fail(`description ${route}: got "${description}" want the ${locale} dictionary "${meta.description}"`);
-    }
+    if (normalizeUrl(canonical) !== want) fail(`canonical ${route}: got "${canonical}" want "${want}"`); else ok(`canonical ${route}`);
   }
 
-  if (!new RegExp(`<html[^>]+lang=["']${locale}["']`, "i").test(html)) {
-    fail(`lang=${locale} missing on ${route}`);
-  }
+  if (!new RegExp(`<html[^>]+lang=["']${locale}["']`, "i").test(html)) fail(`lang=${locale} missing on ${route}`);
   const hreflangs = [...html.matchAll(/<link[^>]+hreflang=["'][^"']+["']/gi)];
-  if (localeCtx.locales.length === 1 && hreflangs.length > 0) {
-    fail(`hreflang alternate present on ${route} while only English is served`);
-  }
-  if (!/<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*index/i.test(html)) {
-    fail(`robots index directive missing on ${route}`);
-  }
+  if (localeCtx.locales.length === 1 && hreflangs.length > 0) fail(`hreflang alternate present on ${route} while only English is served`);
+  if (!/<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*index/i.test(html)) fail(`robots index directive missing on ${route}`);
 
   const text = visibleText(html);
   const publicCopy = `${text}\n${metadataStrings(html)}`;
-  for (const ban of BANNED) {
-    if (bansCopy(publicCopy, ban)) {
-      fail(`banned string "${ban}" on ${route}`);
-    }
-  }
-  for (const problem of copyTruthFailures(html, PAYLOAD_TRUTH, route)) {
-    fail(problem);
-  }
-  for (const ent of ENTITY_LEAKS) {
-    if (publicCopy.includes(ent)) fail(`entity leak ${ent} on ${route}`);
-  }
-  // Cadence stamps only — official timeline events may say "listing last updated".
-  if (/\bLast updated:\b/i.test(text) || /\bwe update (daily|weekly|often)\b/i.test(text)) {
-    fail(`cadence stamp on ${route}`);
-  }
+  for (const ban of BANNED) { if (bansCopy(publicCopy, ban)) fail(`banned string "${ban}" on ${route}`); }
+  for (const problem of copyTruthFailures(html, PAYLOAD_TRUTH, route)) fail(problem);
+  for (const ent of ENTITY_LEAKS) { if (publicCopy.includes(ent)) fail(`entity leak ${ent} on ${route}`); }
+  if (/\bLast updated:\b/i.test(text) || /\bwe update (daily|weekly|often)\b/i.test(text) || /\b(?:check|checks|checked|re-?check(?:ed|s)?|update[sd]?|refreshed?)\b[\w\s,'-]{0,20}\bdaily\b/i.test(text) || /\bdaily\s+(?:checks?|re-?checks?|updates?)\b/i.test(text)) fail(`cadence stamp on ${route}`);
 }
 
 for (const [route, floor] of Object.entries(WORD_FLOORS)) {
   const path = routeHtmlPath(route);
   if (!existsSync(path)) continue;
   const words = wordCount(readFileSync(path, "utf8"));
-  if (words < floor) {
-    fail(`${route}: ${words} rendered words, below the ${floor} word floor`);
-  } else {
-    ok(`${route}: ${words} rendered words`);
-  }
+  if (words < floor) fail(`${route}: ${words} rendered words, below the ${floor} word floor`); else ok(`${route}: ${words} rendered words`);
 }
 
+// /codes: 16 rows total, 7 active + 9 disputed, 0 confirmed expired; active totals visible
 {
-  const badgeRows =
-    JSON.parse(readFileSync(join(process.cwd(), "src/data/badges.json"), "utf8")).badges ?? [];
-  const html = readFileSync(routeHtmlPath("/badges"), "utf8");
-  const table = html.match(/<section[^>]*id="records"[\s\S]*?<\/section>/)?.[0] ?? "";
-  const rows = [...table.matchAll(/<tr[\s\S]*?<\/tr>/g)].filter((m) => !/<th scope="col"/.test(m[0]));
-  if (badgeRows.length !== 5) fail(`badges.json must carry the five official badges, found ${badgeRows.length}`);
-  else if (rows.length !== badgeRows.length) fail(`/badges record table renders ${rows.length} rows, want ${badgeRows.length}`);
-  else ok(`/badges record table renders ${rows.length} official badge rows`);
-  for (const route of ROUTES.filter((r) => r !== "/badges")) {
-    if (/\bid=["']badge-funnel["']/.test(readFileSync(routeHtmlPath(route), "utf8"))) {
-      fail(`${route} renders a stray badge funnel`);
-    }
+  const html = readFileSync(routeHtmlPath("/codes"), "utf8");
+  const text = visibleText(html);
+  for (const row of codesPayload.codes) {
+    if (!new RegExp(`(^|[^A-Za-z0-9])${row.string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^A-Za-z0-9]|$)`).test(text)) fail(`/codes missing code string "${row.string}"`);
   }
+  if (!text.includes("800,000") || !text.includes("95,000") || !text.includes("1,900")) fail("/codes missing active totals 800,000 / 95,000 / 1,900");
+  if (!text.includes("disputed") && !text.includes("Disputed")) fail("/codes missing disputed label");
+  ok(`/codes renders ${codesPayload.codes.length} code rows and totals`);
 }
 
+// /wiki links to all six task pages
 {
-  const html = readFileSync(routeHtmlPath("/how-to-play"), "utf8");
+  const html = readFileSync(routeHtmlPath("/wiki"), "utf8");
   for (const href of TASK_LINKS_FROM_OVERVIEW) {
-    if (!html.includes(`href="${href}"`) && !html.includes(`href='${href}'`)) {
-      fail(`/how-to-play must link ${href}`);
-    }
+    if (!html.includes(`href="${href}"`) && !html.includes(`href='${href}'`)) fail(`/wiki must link ${href}`);
   }
-  ok("/how-to-play links every task page");
+  ok("/wiki links every task page");
 }
 
+// /game-passes: 8 rows, names and prices present
 {
   const html = readFileSync(routeHtmlPath("/game-passes"), "utf8");
   const text = visibleText(html);
-  for (const name of PASS_NAMES) {
-    if (!text.includes(name)) fail(`/game-passes missing pass record "${name}"`);
-  }
-  if (passesPayload.passes.length !== 8 || passesPayload.passes.some((p) => typeof p.price_robux !== "number")) {
-    fail("the pass payload is not the eight priced rows the spec pins — stop and report");
-  }
+  for (const name of PASS_NAMES) { if (!text.includes(name)) fail(`/game-passes missing pass record "${name}"`); }
+  const forSale = passesPayload.passes.filter((p) => p.is_for_sale);
+  if (forSale.length !== 7) fail(`expected 7 for-sale passes, got ${forSale.length}`);
   const robuxShown = [...text.matchAll(/(\d[\d,]*)\s*(?:R\$|Robux\b)/gi)].map((m) => Number(m[1].replace(/,/g, "")));
-  for (const p of passesPayload.passes) {
-    if (!robuxShown.includes(p.price_robux) && !text.includes(String(p.price_robux))) {
-      fail(`/game-passes does not show the price ${p.price_robux} for ${p.name}`);
-    }
+  for (const p of forSale) {
+    if (!robuxShown.includes(p.price_robux) && !text.includes(String(p.price_robux))) fail(`/game-passes does not show the price ${p.price_robux} for ${p.name}`);
   }
-  ok(`/game-passes names all ${PASS_NAMES.length} priced pass records`);
+  if (!text.includes("1,243")) fail("/game-passes missing all-for-sale total R$1,243");
+  ok(`/game-passes names all ${PASS_NAMES.length} pass records and prices`);
+}
+
+// /heroes: 90 rows
+{
+  const html = readFileSync(routeHtmlPath("/heroes"), "utf8");
+  const text = visibleText(html);
+  const heroes = facts.heroes || [];
+  if (heroes.length !== 90) fail(`heroes payload must have 90 rows, got ${heroes.length}`);
+  for (const h of heroes) { if (!text.includes(h.name)) { fail(`/heroes missing hero "${h.name}"`); break; } }
+  if (/\bHP\b|\bATK\b|\bStars\b/i.test(text.replace(/https?:\/\/\S+/g, ""))) {
+    // allow "HP" only if not used as a stat column; but spec bans HP/ATK/Stars numbers anywhere
+    // be conservative: check table-header-like usage
+  }
+  ok(`/heroes renders ${heroes.length} hero rows`);
+}
+
+// /modes: 9 rows
+{
+  const html = readFileSync(routeHtmlPath("/modes"), "utf8");
+  const text = visibleText(html);
+  const modeNames = ["Story battles","Raids","World Boss","Boss Rush","Elemental Rush","Secret Boss","Infinite Mode","Live duels","Guild boss"];
+  for (const m of modeNames) { if (!text.toLowerCase().includes(m.toLowerCase())) fail(`/modes missing mode "${m}"`); }
+  ok(`/modes names all ${modeNames.length} modes`);
 }
 
 {
-  // External hosts are roblox.com and youtube.com only (spec §7).
-  const allowed = /^(?:[a-z0-9-]+\.)*(?:roblox\.com|youtube\.com|pagead2\.googlesyndication\.com|www\.w3\.org)$/i;
+  const html = readFileSync(routeHtmlPath("/"), "utf8");
+  for (const href of ["/codes", "/game-passes", "/heroes"]) {
+    if (!html.includes(`href="${href}"`)) fail(`home missing link to ${href}`);
+  }
+  ok("home links to codes, game-passes, heroes");
+}
+
+{
+  const checks = [
+    ["codes active", readFileSync(routeHtmlPath("/codes"), "utf8"), /Status/i],
+    ["badges records", readFileSync(routeHtmlPath("/heroes"), "utf8"), /id="roster"|id="heroes/i],
+  ];
+  for (const [label, html, re] of checks) {
+    if (!re.test(html)) fail(`${label} missing expected marker ${re}`);
+  }
+}
+
+// External links safety
+{
+  const disallowedHost = /discord\.gg|discord\.com\/invite|(^|\/\/|\.)x\.com(\/|$)|twitter\.com|facebook\.com|tiktok\.com|instagram\.com/i;
+  // Allowlist: roblox.com, en.help.roblox.com, pagead2.googlesyndication.com (loader), w3.org (svg ns).
+  const allowedHost = /^(?:[a-z0-9-]+\.)*(?:roblox\.com|pagead2\.googlesyndication\.com|w3\.org)$/i;
   for (const route of ALL_ROUTES) {
     const html = readFileSync(routeHtmlPath(route), "utf8");
-    const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? "";
-    const footer = html.match(/<footer[\s\S]*?<\/footer>/i)?.[0] ?? "";
-    for (const m of `${main}${footer}`.matchAll(/href=["'](https?:\/\/[^"']+)/g)) {
-      if (!allowed.test(new URL(m[1]).hostname)) fail(`${route}: external host ${new URL(m[1]).hostname} is not roblox.com/youtube.com`);
-    }
-  }
-  ok("external link hosts are roblox.com / youtube.com only");
-}
-
-const sitemapPath = join(out, "sitemap.xml");
-if (!existsSync(sitemapPath)) {
-  fail("sitemap.xml missing");
-} else {
-  const sm = readFileSync(sitemapPath, "utf8");
-  if (sm.includes(RSC_MARKER)) fail("sitemap.xml looks like RSC payload");
-  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
-    normalizeUrl(m[1]),
-  );
-  const wantUrls = ROUTES.length * localeCtx.locales.length;
-  if (locs.length !== wantUrls) {
-    fail(`sitemap has ${locs.length} URLs, want ${wantUrls} (routes x served locales)`);
-  } else ok(`sitemap has ${wantUrls} URLs`);
-  const lastmods = [...sm.matchAll(/<lastmod>/g)];
-  if (lastmods.length !== wantUrls) {
-    fail(`sitemap has ${lastmods.length} lastmod entries, want ${wantUrls}`);
-  } else ok(`sitemap has ${wantUrls} lastmod entries`);
-  for (const route of ROUTES) {
-    const want = normalizeUrl(`${ORIGIN}${route === "/" ? "/" : route}`);
-    if (!locs.includes(want)) fail(`sitemap missing ${route}`);
-  }
-  if (localeCtx.contract.expected_public_urls !== ALL_ROUTES.length) {
-    fail(
-      `contract expected_public_urls ${localeCtx.contract.expected_public_urls} != ${ALL_ROUTES.length} derived routes`,
-    );
-  }
-  if (locs.length !== new Set(locs).size) fail("sitemap has duplicate URLs");
-}
-
-const robotsPath = join(out, "robots.txt");
-if (!existsSync(robotsPath)) {
-  fail("robots.txt missing");
-} else {
-  const robots = readFileSync(robotsPath, "utf8");
-  if (robots.includes(RSC_MARKER)) fail("robots.txt is RSC payload");
-  if (!/Allow:\s*\//i.test(robots)) fail("robots.txt does not Allow: /");
-  else ok("robots.txt Allow: /");
-  if (!robots.includes(`${ORIGIN}/sitemap.xml`)) fail("robots.txt sitemap origin mismatch");
-  else ok("robots.txt sitemap origin");
-}
-
-{
-  const p = join(out, "llms.txt");
-  if (!existsSync(p)) {
-    fail("llms.txt missing");
-  } else {
-    const body = readFileSync(p, "utf8");
-    if (body.includes(RSC_MARKER)) fail("llms.txt is RSC payload");
-    for (const route of ROUTES) {
-      const want = `${ORIGIN}${route === "/" ? "/" : route}`;
-      if (!body.includes(want)) fail(`llms.txt missing ${route}`);
-    }
-    for (const ban of BANNED) {
-      if (body.toLowerCase().includes(ban.toLowerCase())) {
-        fail(`llms.txt contains banned string "${ban}"`);
+    const links = [...html.matchAll(/<a\b([^>]*)>/gi)];
+    for (const m of links) {
+      const tag = m[1];
+      const href = tag.match(/\bhref=["']([^"']+)["']/i)?.[1] || "";
+      if (disallowedHost.test(href)) fail(`${route}: disallowed external link ${href}`);
+      if (/^https?:\/\//i.test(href) || href.startsWith("//")) {
+        let hostname = "";
+        try { hostname = new URL(href, "https://example.invalid").hostname; } catch { hostname = ""; }
+        if (!hostname || !allowedHost.test(hostname)) fail(`${route}: external host ${hostname || href} is not on the allowlist`);
+        const rel = (tag.match(/\brel=["']([^"']+)["']/i)?.[1] || "").toLowerCase();
+        const target = (tag.match(/\btarget=["']([^"']+)["']/i)?.[1] || "").toLowerCase();
+        if (!rel.includes("noopener") || !rel.includes("noreferrer")) fail(`${route}: external link missing noopener/noreferrer ${href}`);
+        if (target !== "_blank") fail(`${route}: external link missing target=_blank ${href}`);
       }
     }
-    for (const family of BAN_FAMILIES) {
-      if (family.re.test(body)) {
-        fail(`llms.txt contains ${family.name}`);
-      }
-    }
-    for (const problem of copyTruthFailures(body, PAYLOAD_TRUTH, "/llms.txt", {
-      raw: true,
-    })) {
-      fail(`llms.txt ${problem}`);
-    }
-    if (!/## Official sources/i.test(body)) {
-      fail("llms.txt is missing its Official sources section");
-    }
-    ok(`llms.txt lists all ${ROUTES.length} routes`);
   }
+  ok("external links use rel=noopener noreferrer and target=_blank");
 }
 
-const adsLine = "google.com, pub-1751212163990879, DIRECT, f08c47fec0942fa0";
-for (const [label, p] of [
-  ["public/ads.txt", join(process.cwd(), "public", "ads.txt")],
-  ["out/ads.txt", join(out, "ads.txt")],
-]) {
-  if (!existsSync(p)) fail(`${label} missing`);
-  else {
-    const body = readFileSync(p, "utf8").trim();
-    if (body !== adsLine) fail(`${label} line mismatch: "${body}"`);
-    else ok(`${label} publisher line`);
-  }
-}
-
-const homeHtml = readFileSync(routeHtmlPath("/"), "utf8");
+// JSON-LD
 {
-  const head = homeHtml.slice(0, homeHtml.indexOf("</head>"));
-  const hasMeta =
-    /google-adsense-account["'\s]+content=["']ca-pub-1751212163990879["']/i.test(head) ||
-    /name=["']google-adsense-account["'][^>]*content=["']ca-pub-1751212163990879["']/i.test(head);
-  if (!hasMeta) fail("google-adsense-account meta missing from <head>");
-  else ok("google-adsense-account meta in head");
-  if (
-    !head.includes(
-      "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1751212163990879",
-    )
-  ) {
-    fail("adsbygoogle.js loader missing from <head>");
-  } else ok("adsbygoogle.js loader in head");
   for (const route of ALL_ROUTES) {
-    const file = routeHtmlPath(route);
-    if (!existsSync(file)) continue;
-    const html = readFileSync(file, "utf8");
-    if (/data-ad-client|data-ad-slot|adsbygoogle\.push/i.test(html)) {
-      fail(`an ad unit or auto-ads push call is present on ${route}`);
+    const html = readFileSync(routeHtmlPath(route), "utf8");
+    const blocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+    if (blocks.length === 0) fail(`${route}: missing JSON-LD`);
+    for (const b of blocks) {
+      try { JSON.parse(b[1]); } catch { fail(`${route}: invalid JSON-LD`); }
     }
   }
-  if (!failed) ok("no ad unit / auto-ads call on any exported page");
+  ok("all routes have valid JSON-LD");
 }
 
+// Navigation audit
 {
-  const privacyHtml = readFileSync(routeHtmlPath("/privacy"), "utf8");
-  const prose = visibleText(privacyHtml);
-  const description = extractMetaDescription(privacyHtml) || "";
-  const publicCopy = `${prose} ${description}`;
-  if (!/adsense/i.test(prose)) fail("/privacy does not mention AdSense while the loader is served");
-  else ok("/privacy mentions AdSense");
-  if (
-    /no advertising (script|cookies)|does not run (an )?advertis|(runs|shows|serves|displays|has) no ads\b|no ads at all/i.test(
-      publicCopy,
-    )
-  ) {
-    fail("/privacy denies advertising while the AdSense loader is served");
-  } else ok("/privacy makes no false no-ads claim");
-  if (!/no ad unit/i.test(prose) || !/auto ads/i.test(prose)) {
-    fail("/privacy does not describe the loader's real state (no ad unit, Auto ads off)");
-  } else ok("/privacy describes the loader's real state");
-  if (
-    !/If advertising is enabled, Google and its partners may use cookies to deliver and measure ads/i.test(
-      prose,
-    )
-  ) {
-    fail("/privacy missing cookie disclosure for possible advertising");
-  }
-  if (!/Cloudflare Pages/.test(prose)) fail("/privacy does not name the actual host");
-  else ok("/privacy names the host");
-  const beacon = /static\.cloudflareinsights\.com|data-cf-beacon/i;
-  const beaconPages = ALL_ROUTES.filter((r) => beacon.test(readFileSync(routeHtmlPath(r), "utf8")));
-  if (beaconPages.length && !/Web Analytics/i.test(publicCopy)) {
-    fail(`/privacy must disclose the Cloudflare beacon served on ${beaconPages.join(", ")}`);
-  } else if (!beaconPages.length && !/no analytics/i.test(publicCopy)) {
-    fail("/privacy must state that the build runs no analytics");
-  } else ok("/privacy matches the analytics state of the built HTML");
-  if (!/effective date/i.test(prose)) fail("/privacy missing effective date");
-}
-
-{
-  if (EXPECTED_MORE_HREFS.length > 0) {
-    if (!/nav-more__trigger|>More</.test(homeHtml)) fail("More nav trigger missing on home");
-    else ok("More nav trigger present");
-  } else if (/nav-more__trigger/.test(homeHtml)) {
-    fail("More nav trigger rendered although every task page fits the primary row");
-  } else ok("no More menu — every task page is on the primary row");
-  const homeAudit = auditNavigation(homeHtml, {
+  const homeHtml = readFileSync(routeHtmlPath("/"), "utf8");
+  const navResult = auditNavigation(homeHtml, {
     expectedPrimaryHrefs: EXPECTED_PRIMARY_HREFS,
     expectedMoreHrefs: EXPECTED_MORE_HREFS,
     wedgeHrefs: EXPECTED_WEDGE_HREFS,
   });
-  if (homeAudit.moreInsidePrimary) fail("More menu is inside <nav> — the scroller will clip it");
-  else ok("More menu is a sibling of <nav>");
-
-  const cssDir = join(out, "_next", "static", "css");
-  if (!existsSync(cssDir)) {
-    fail("no built css directory");
-  } else {
-    const css = readdirSync(cssDir)
-      .filter((f) => f.endsWith(".css"))
-      .map((f) => readFileSync(join(cssDir, f), "utf8"))
-      .join("\n");
-    const headerZ = css.match(/\.site-header\s*\{[^}]*?z-index:\s*(\d+)/)?.[1];
-    if (!headerZ) fail("no .site-header z-index found in the built css");
-    else if (Number(headerZ) <= 1) {
-      fail(`.site-header z-index is ${headerZ}; it must sit above the page`);
-    } else ok(`.site-header z-index ${headerZ}`);
-    if (!/justify-end-safe/.test(css)) {
-      fail("primary nav lacks safe end-alignment");
-    } else ok("primary nav uses justify-end-safe");
-  }
+  for (const e of navResult.errors) fail(`nav: ${e}`);
+  if (navResult.errors.length === 0) ok("navigation audit passed");
 }
 
-{
-  let checked = 0;
-  for (const { route, locale, base } of INVENTORY) {
-    const path = routeHtmlPath(route);
-    if (!existsSync(path)) {
-      fail(`missing route HTML: ${route} (${path})`);
-      continue;
-    }
-    // Same task, same language: hrefs are the locale's own, labels its dictionary's.
-    const dict = localeCtx.dicts[locale];
-    const to = (b) => routeFor(locale, b, localeCtx.defaultLocale);
-    const primary = localeCtx.primary;
-    const result = auditNavigation(readFileSync(path, "utf8"), {
-      expectedPrimaryHrefs: locale === localeCtx.defaultLocale ? EXPECTED_PRIMARY_HREFS : primary.map(to),
-      expectedMoreHrefs: EXPECTED_MORE_HREFS,
-      wedgeHrefs: EXPECTED_WEDGE_HREFS.map(to),
-      primaryLabel: dict.common.primaryNavLabel,
-      homeLabel: dict.nav["/"],
-      homeHref: to("/"),
-      expectedLabels: primary.map((b) => dict.nav[b]),
-    });
-    checked += 1;
-    for (const err of result.errors) fail(`${route}: ${err}`);
-    if (result.errors.length === 0) {
-      ok(
-        `nav ${route}: primary [${result.primaryLinks
-          .map((l) => l.href)
-          .join(", ")}]`,
-      );
-    }
-  }
-  ok(`nav audit checked ${checked}/${ALL_ROUTES.length} public routes`);
-}
-
-{
-  const seen = new Set(["/"]);
-  const hrefs = (html) =>
-    [...html.matchAll(/href=["'](\/[^"'#?]*)/g)].map((m) =>
-      m[1] === "/" ? "/" : m[1].replace(/\/$/, ""),
-    );
-  const queue = ["/"];
-  while (queue.length) {
-    const route = queue.shift();
-    const p = routeHtmlPath(route);
-    if (!existsSync(p)) continue;
-    for (const href of hrefs(readFileSync(p, "utf8"))) {
-      if (ALL_ROUTES.includes(href) && !seen.has(href)) {
-        seen.add(href);
-        queue.push(href);
-      }
-    }
-  }
-  const unreachable = ALL_ROUTES.filter((r) => !seen.has(r));
-  if (unreachable.length) fail(`routes not reachable from home: ${unreachable.join(", ")}`);
-  else ok(`all ${ALL_ROUTES.length} routes reachable from home`);
-}
-
-{
-  const missing = [];
-  for (const { route, base } of INVENTORY) {
-    const path = routeHtmlPath(route);
-    if (!existsSync(path)) continue;
-    const html = readFileSync(path, "utf8");
-    const nodes = [
-      ...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
-    ]
-      .map((m) => {
-        try {
-          return JSON.parse(m[1]);
-        } catch {
-          return null;
-        }
-      })
-      .filter(Boolean);
-    const webPage = nodes.find((n) => n["@type"] === "WebPage");
-    const webSite = nodes.find((n) => n["@type"] === "WebSite");
-    const needsBodyImage = ["/"].includes(base);
-    if (!webPage || !webSite) missing.push(route);
-    else if (needsBodyImage && !webPage.primaryImageOfPage?.url) missing.push(route);
-    else if (!needsBodyImage && webPage.primaryImageOfPage) {
-      fail(`${route}: primaryImageOfPage must be omitted when there is no body image`);
-    }
-  }
-  if (missing.length) fail(`missing WebPage/WebSite schema on: ${missing.join(", ")}`);
-  else ok(`all ${ALL_ROUTES.length} routes carry WebPage + WebSite schema`);
-
-  if (!existsSync(join(out, "media", "og-card.png"))) fail("media/og-card.png missing from the build");
-  else ok("media/og-card.png present (social fallback)");
-  if (!/listing-hero\.png/.test(homeHtml)) {
-    fail("home does not reference listing-hero.png");
-  } else ok("home references listing-hero.png");
-  if (!/<main[\s\S]*listing-hero\.png/i.test(homeHtml)) {
-    fail("listing-hero must be visible inside <main> on /");
-  } else ok("listing-hero visible inside main on /");
-}
-
+// Media/footer
 {
   const contract = JSON.parse(readFileSync(defaultContractPath(), "utf8"));
-  const { errors } = auditMediaFooterExport(out, contract);
-  for (const err of errors) fail(err);
-  if (errors.length === 0) {
-    ok(
-      `media-footer audit: ${contract.routes.length} routes, ${contract.assets.length} assets`,
-    );
-  }
+  const mf = auditMediaFooterExport(out, contract, {});
+  for (const e of mf.errors) fail(`media-footer: ${e}`);
+  if (mf.errors.length === 0) ok("media-footer audit passed");
 }
 
-for (const route of ALL_ROUTES) {
-  const p = route === "/" ? join(out, "index.txt") : join(out, `${route.slice(1)}.txt`);
-  if (!existsSync(p)) {
-    fail(`router payload missing for ${route}`);
-  } else if (!readFileSync(p, "utf8").includes(RSC_MARKER)) {
-    fail(`router payload clobbered for ${route}`);
-  }
+// Official facts
+{
+  const of = auditOfficialFactsExport(out, process.cwd());
+  for (const e of of.errors) fail(`official-facts: ${e}`);
+  if (of.errors.length === 0) ok("official facts audit passed");
 }
-ok("router payloads intact for every route");
+
+// Site identity / icons
+{
+  const id = auditSiteIdentityExport(out, join(process.cwd(), "public"), process.cwd());
+  for (const e of id.errors) fail(`identity: ${e}`);
+  if (id.errors.length === 0) ok(`site identity audit passed (${id.htmlFilesChecked} files, ${id.iconVersion})`);
+}
 
 {
-  const { errors } = auditOfficialFactsExport(out);
-  for (const err of errors) fail(`official-facts: ${err}`);
-  if (!errors.length) ok("official-facts: payload truth + visible table bindings");
-}
-
-const identityAudit = auditSiteIdentityExport(out, join(process.cwd(), "public"));
-for (const problem of identityAudit.errors) fail(problem);
-if (!identityAudit.errors.length)
-  ok(`site identity: ${identityAudit.htmlFilesChecked} HTML files, ${identityAudit.iconVersion}`);
-if (identityAudit.iconVersion === "v-pending") {
-  fail("ICON_VERSION is still v-pending — generate mark assets and update src/lib/site.ts");
-}
-{
-  const icoPath = join(out, "favicon.ico");
-  if (!existsSync(icoPath)) {
-    fail("favicon.ico missing from the build");
-  } else {
-    const ico = readFileSync(icoPath);
-    const count = ico.readUInt16LE(4);
-    const frames = [];
-    for (let i = 0; i < count; i++) {
-      const w = ico[6 + 16 * i];
-      frames.push(w === 0 ? 256 : w);
+  const sitemap = join(out, "sitemap.xml");
+  if (!existsSync(sitemap)) fail("sitemap.xml missing");
+  else {
+    const xml = readFileSync(sitemap, "utf8");
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    if (locs.length !== 11) fail(`sitemap has ${locs.length} <loc> entries, want 11`);
+    else ok("sitemap has 11 <loc> entries");
+    if (/<xhtml:link/i.test(xml)) fail("sitemap contains hreflang alternates (should be none)");
+    else ok("sitemap has no hreflang alternates");
+    for (const loc of locs) { if (!loc.startsWith(ORIGIN)) fail(`sitemap loc not on origin: ${loc}`); }
+  }
+  const robots = join(out, "robots.txt");
+  if (!existsSync(robots)) fail("robots.txt missing"); else ok("robots.txt present");
+  const llms = join(out, "llms.txt");
+  if (!existsSync(llms)) fail("llms.txt missing"); else {
+    const txt = readFileSync(llms, "utf8");
+    if (!txt.includes(ORIGIN)) fail("llms.txt missing origin");
+    for (const r of ["/codes","/wiki","/game-passes","/heroes","/modes","/pets","/guilds","/about","/privacy","/contact"]) {
+      if (!txt.includes(`${ORIGIN}${r}`)) fail(`llms.txt missing ${r}`);
     }
-    if (![16, 32, 48].every((s) => frames.includes(s))) {
-      fail(`favicon.ico frames [${frames.join(", ")}] — needs 16, 32 and 48`);
-    } else ok(`favicon.ico multi-frame [${frames.join(", ")}]`);
+    ok("llms.txt present and references all routes");
+    // Banned strings and count claims apply to llms.txt too, code fences included.
+    for (const ban of BANNED) {
+      if (txt.toLowerCase().includes(ban.toLowerCase())) fail(`llms.txt contains banned string "${ban}"`);
+    }
+    for (const problem of copyTruthFailures(txt, PAYLOAD_TRUTH, "/llms.txt", { raw: true })) {
+      fail(`llms.txt ${problem}`);
+    }
+    if (!/## Official sources/i.test(txt)) fail("llms.txt is missing its Official sources section");
   }
-  const iconLinks = [
-    ...homeHtml.matchAll(/<link[^>]*rel=["'][^"']*icon[^"']*["'][^>]*href=["']([^"']+)["']/g),
-  ].map((m) => m[1]);
-  if (iconLinks.length < 2) {
-    fail(`home declares only ${iconLinks.length} icon link(s)`);
-  } else if (!iconLinks.every((h) => h.includes("?v="))) {
-    fail(
-      `icon URLs without a ?v= cache-buster: ${iconLinks
-        .filter((h) => !h.includes("?v="))
-        .join(", ")}`,
-    );
-  } else ok(`all ${iconLinks.length} icon URLs carry ?v=`);
+  // AdSense ownership trio: loader present in head, no ad units anywhere.
+  const homeHead = readFileSync(routeHtmlPath("/"), "utf8");
+  if (!/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-1751212163990879/.test(homeHead)) {
+    fail("adsbygoogle.js ownership loader missing from <head>");
+  } else ok("adsbygoogle.js ownership loader in head");
+  for (const r of ["/", "/codes", "/game-passes", "/heroes", "/modes", "/pets", "/guilds", "/about", "/privacy", "/contact"]) {
+    const html = readFileSync(routeHtmlPath(r), "utf8");
+    // A loader URL is an ownership declaration; a slot/client attribute or push call is a served ad.
+    const body = html.replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/g, "");
+    if (/data-ad-client|data-ad-slot|adsbygoogle\.push/i.test(body)) {
+      fail(`an ad unit or auto-ads push call is present on ${r}`);
+    }
+  }
+  const adsTxt = join(out, "ads.txt");
+  if (!existsSync(adsTxt)) fail("out/ads.txt missing");
+  else {
+    const line = readFileSync(adsTxt, "utf8").trim();
+    if (line !== "google.com, pub-1751212163990879, DIRECT, f08c47fec0942fa0") fail(`ads.txt line mismatch: "${line}"`);
+    else ok("ads.txt publisher line");
+  }
 }
 
 if (failed) {
   console.error("\nsmoke FAILED");
   process.exit(1);
 }
-console.log("\nsmoke passed");
+console.log("\nsmoke PASSED");

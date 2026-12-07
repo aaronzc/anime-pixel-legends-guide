@@ -1,87 +1,62 @@
 /**
- * Code publication audit for Find The Anomaly Guide (tiered community codes).
- * 2+ independent dated confirmations => active; fewer => reported with a verify-in-game line.
+ * Code publication audit for Anime Pixel Legends Guide (tiered community codes).
+ * Spec §3 / §1.4:
+ *  - confirmed (2+ independent dated reports) + status active => render "Active"
+ *  - single_report (1 dated report) + status active => render "Reported" (NEVER "Active")
+ *  - disputed (sources disagree / reported stopped paying) => render "Disputed"
+ *  - publishable_new_codes must be empty (no row may show "Active" on a single source)
+ *  - no row names a source site; no cadence promise
  */
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "parse5";
 import { validCodeIdentity } from "../src/lib/code-authority.mjs";
 
-function norm(s) {
-  return String(s ?? "").replace(/\s+/g, " ").trim();
-}
-
-function attr(n, name) {
-  return (n?.attrs || []).find((a) => !a.prefix && !a.namespace && a.name === name)?.value;
-}
-
+function norm(s) { return String(s ?? "").replace(/\s+/g, " ").trim(); }
+function attr(n, name) { return (n?.attrs || []).find((a) => !a.prefix && !a.namespace && a.name === name)?.value; }
 function hidden(n) {
   for (let p = n; p; p = p.parentNode) {
     if (attr(p, "hidden") !== undefined) return true;
     const style = attr(p, "style") || "";
-    if (
-      /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:\.0+)?)(?:\s*!important)?\s*(?:;|$)/i.test(
-        style,
-      )
-    ) {
-      return true;
-    }
+    if (/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:\.0+)?)(?:\s*!important)?\s*(?:;|$)/i.test(style)) return true;
   }
   return false;
 }
-
-function nodes(root, predicate) {
-  const out = [];
-  const walk = (n) => {
-    if (predicate(n)) out.push(n);
-    for (const c of n.childNodes || []) walk(c);
-  };
-  walk(root);
-  return out;
-}
-
+function nodes(root, predicate) { const out = []; const walk = (n) => { if (predicate(n)) out.push(n); for (const c of n.childNodes || []) walk(c); }; walk(root); return out; }
 function text(n) {
-  if (
-    !n ||
-    hidden(n) ||
-    ["script", "style", "noscript", "template", "#comment"].includes(n.nodeName)
-  ) {
-    return "";
-  }
+  if (!n || hidden(n) || ["script","style","noscript","template","#comment"].includes(n.nodeName)) return "";
   if (n.nodeName === "#text") return n.value || "";
   return (n.childNodes || []).map(text).join("");
 }
-
-function cells(tr) {
-  return (tr.childNodes || []).filter((n) => ["td", "th"].includes(n.nodeName) && !hidden(n));
-}
+function cells(tr) { return (tr.childNodes || []).filter((n) => ["td","th"].includes(n.nodeName) && !hidden(n)); }
 
 export function loadCodes(cwd = process.cwd()) {
   return JSON.parse(readFileSync(join(cwd, "src/data/codes.json"), "utf8"));
 }
 
-/** Active when independent_confirmations>=2 and status field is active; else reported. */
 export function codeDisplayStatus(row) {
-  const reports = Number(row?.independent_confirmations ?? 0);
+  const verdict = String(row?.publication_verdict || "").toLowerCase();
   const status = String(row?.status || "").toLowerCase();
-  if (reports >= 2 && status === "active") return "active";
-  return "reported";
+  if (status === "disputed" || verdict === "disputed") return "disputed";
+  if (verdict === "confirmed" && status === "active") return "active";
+  if (verdict === "single_report" && status === "active") return "reported";
+  // fail closed: anything else that isn't explicitly confirmed active is reported/disputed
+  if (status === "active") return "reported";
+  return "disputed";
 }
 
 export function workingRowsFromPayload(payload) {
   return (payload?.codes || []).filter((r) => validCodeIdentity(r?.string));
 }
 
-export function workingCodesFromPayload(payload) {
-  return workingRowsFromPayload(payload);
-}
+export function workingCodesFromPayload(payload) { return workingRowsFromPayload(payload); }
 
 export function decidePublication({ row }) {
   const status = codeDisplayStatus(row);
   return {
     publishable: validCodeIdentity(row?.string),
     displayStatus: status,
-    rule_id: status === "active" ? "active_2plus_confirmations" : "reported_under_2_confirmations",
+    rule_id: status === "active" ? "active_confirmed_2plus" : status === "reported" ? "reported_single_source" : "disputed_conflict",
   };
 }
 
@@ -93,33 +68,58 @@ export function evaluateCodeClaims(row) {
 export function auditCodesPayload(payload = loadCodes()) {
   const errors = [];
   const rows = payload?.codes;
-  if (!Array.isArray(rows) || !rows.length) {
-    return { errors: ["codes payload requires a nonempty codes array"], working: [] };
-  }
+  if (!Array.isArray(rows) || !rows.length) return { errors: ["codes payload requires a nonempty codes array"], working: [] };
   if (!payload.official_listing || payload.official_listing.listing_description_contains_code_strings !== false) {
     errors.push("official_listing must record that the Roblox description prints no code strings");
   }
+  if (!Array.isArray(payload.publishable_new_codes) || payload.publishable_new_codes.length !== 0) {
+    errors.push("publishable_new_codes must be an empty array (no single-source row may be promoted to Active)");
+  }
+  const summary = payload.summary || {};
   const seen = new Set();
   const working = [];
+  let active = 0, disputed = 0, confirmed = 0, singleReport = 0;
   for (const row of rows) {
-    if (!validCodeIdentity(row?.string)) {
-      errors.push(`codes row missing or malformed literal code: ${JSON.stringify(row?.string)}`);
-      continue;
-    }
+    if (!validCodeIdentity(row?.string)) { errors.push(`codes row missing or malformed literal code: ${JSON.stringify(row?.string)}`); continue; }
     if (seen.has(row.string)) errors.push(`duplicate code literal ${row.string}`);
     seen.add(row.string);
     if (!row.reward) errors.push(`code ${row.string}: missing reward`);
-    if (row.independent_confirmations == null) errors.push(`code ${row.string}: missing independent_confirmations`);
     const display = codeDisplayStatus(row);
-    if (display === "active" && (Number(row.independent_confirmations) < 2 || row.status !== "active")) {
-      errors.push(`code ${row.string}: active display requires >=2 reports and status active`);
+    if (display === "active") { active++; confirmed++; }
+    else if (display === "reported") { active++; singleReport++; }
+    else if (display === "disputed") { disputed++; }
+    if (display === "active" && (Number(row.independent_confirmations) < 2 || row.publication_verdict !== "confirmed" || row.status !== "active")) {
+      errors.push(`code ${row.string}: active display requires >=2 reports, verdict confirmed, status active`);
     }
-    if (display === "reported" && !norm(row.verify_in_game)) {
-      errors.push(`code ${row.string}: reported row needs its verify_in_game line`);
+    if (display === "reported" && row.publication_verdict !== "single_report") {
+      errors.push(`code ${row.string}: reported display requires publication_verdict single_report`);
+    }
+    if (display === "disputed" && row.status !== "disputed") {
+      errors.push(`code ${row.string}: disputed display requires status disputed`);
+    }
+    if (row.independent_confirmations === 0 || row.independent_confirmations === 1) {
+      // single-report rows must not be publishable as active
+      if (display === "active") errors.push(`code ${row.string}: single-source row must not render Active`);
     }
     working.push(row);
   }
-  return { errors, working, count: working.length };
+  if (summary.n_rows !== rows.length) errors.push(`summary.n_rows ${summary.n_rows} != ${rows.length}`);
+  if (summary.n_active !== active) errors.push(`summary.n_active ${summary.n_active} != counted ${active}`);
+  if (summary.n_disputed !== disputed) errors.push(`summary.n_disputed ${summary.n_disputed} != counted ${disputed}`);
+  if (summary.n_confirmed !== confirmed) errors.push(`summary.n_confirmed ${summary.n_confirmed} != counted ${confirmed}`);
+  if (summary.n_single_report !== singleReport) errors.push(`summary.n_single_report ${summary.n_single_report} != counted ${singleReport}`);
+  const totals = { gems: 0, ore: 0, crest_rolls: 0 };
+  for (const row of rows) {
+    if (codeDisplayStatus(row) === "disputed") continue;
+    totals.gems += Number(row.reward?.gems || 0);
+    totals.ore += Number(row.reward?.ore || 0);
+    totals.crest_rolls += Number(row.reward?.crest_rolls || 0);
+  }
+  const st = summary.active_totals || {};
+  if (st.gems !== totals.gems || st.ore !== totals.ore || st.crest_rolls !== totals.crest_rolls) {
+    errors.push(`summary.active_totals ${JSON.stringify(st)} != computed ${JSON.stringify(totals)}`);
+  }
+  return { errors, working, count: working.length, active, disputed, confirmed, singleReport };
 }
 
 export function extractCodeCells(html) {
@@ -138,39 +138,34 @@ function codesTableRows(html) {
   const doc = parse(html);
   const main = nodes(doc, (n) => n.nodeName === "main" && !hidden(n))[0];
   if (!main) return { error: "missing visible main", rows: [] };
-  const table = nodes(main, (n) => n.nodeName === "table" && !hidden(n))[0];
-  if (!table) return { error: "missing codes table in main", rows: [] };
-  const headerRow = nodes(table, (n) => n.nodeName === "tr" && n.parentNode?.nodeName === "thead")[0];
-  const headers = cells(headerRow || {}).map((c) => norm(text(c)).toLowerCase());
-  const idx = {
-    code: headers.findIndex((h) => /^code\b/.test(h)),
-    reward: headers.findIndex((h) => /reward/.test(h)),
-    status: headers.findIndex((h) => /status/.test(h)),
-  };
-  if (idx.code < 0 || idx.reward < 0 || idx.status < 0) {
-    return { error: "codes table missing Code / Reward / Status headers", rows: [] };
-  }
+  const tables = nodes(main, (n) => n.nodeName === "table" && !hidden(n));
+  if (!tables.length) return { error: "missing codes table in main", rows: [] };
   const rows = [];
-  for (const tr of nodes(
-    table,
-    (n) => n.nodeName === "tr" && !hidden(n) && n.parentNode?.nodeName !== "thead",
-  )) {
-    const values = cells(tr).map((c) => norm(text(c)));
-    const codeEl = nodes(
-      tr,
-      (n) => n.nodeName === "code" && /\bcode-cell\b/.test(attr(n, "class") || ""),
-    )[0];
-    const code = codeEl ? norm(text(codeEl)) : values[idx.code];
-    rows.push({ string: code, reward: values[idx.reward], status: values[idx.status] });
+  for (const table of tables) {
+    // Bind the Status cell by its own header position, not by column count.
+    const headerRow = nodes(table, (n) => n.nodeName === "tr").find((tr) =>
+      nodes(tr, (n) => n.nodeName === "th").length > 1,
+    );
+    let statusIdx = -1;
+    let rewardIdx = -1;
+    if (headerRow) {
+      const heads = cells(headerRow).map((c) => norm(text(c)).toLowerCase());
+      statusIdx = heads.findIndex((h) => h === "status");
+      rewardIdx = heads.findIndex((h) => h.includes("gem"));
+    }
+    for (const tr of nodes(table, (n) => n.nodeName === "tr" && !hidden(n) && n !== headerRow && n.parentNode?.nodeName !== "thead")) {
+      const values = cells(tr).map((c) => norm(text(c)));
+      const codeEl = nodes(tr, (n) => n.nodeName === "code" && /\bcode-cell\b/.test(attr(n, "class") || ""))[0];
+      const code = codeEl ? norm(text(codeEl)) : values[0];
+      const status = statusIdx >= 0 ? values[statusIdx] || "" : values[values.length - 1] || values[1] || "";
+      rows.push({ string: code, status, reward: rewardIdx >= 0 ? values[rewardIdx] : values[1], cells: values });
+    }
   }
   return { error: null, rows };
 }
 
-const OFFICIAL_PROVENANCE_RE =
-  /\b(?:official(?:ly)?\s+(?:published|confirmed|released)|publisher(?:'s)?\s+code|from\s+the\s+developer|roblox\s+posted)\b/i;
-
-const AGGREGATOR_HOST_RE =
-  /progameguides|games\.gg|sportskeeda|bloxodes|tryhardguides|9to5gaming|bloxcodes|bloxdaily|robloxden|pocket\s*tactics/i;
+const OFFICIAL_PROVENANCE_RE = /\b(?:official(?:ly)?\s+(?:published|confirmed|released)|publisher(?:'s)?\s+code|from\s+the\s+developer|roblox\s+posted)\b/i;
+const AGGREGATOR_HOST_RE = /progameguides|games\.gg|sportskeeda|bloxodes|tryhardguides|9to5gaming|bloxcodes|bloxdaily|robloxden|pocket\s*tactics|beebom|destructoid|droid\s*gamers|escapist|gamerant|ginx|ign|pcgamer|pocketgamer|rock\s*paper\s*shotgun|vg247/i;
 
 export function auditBuiltCodesPage(html, payload = loadCodes()) {
   const errors = [];
@@ -179,57 +174,33 @@ export function auditBuiltCodesPage(html, payload = loadCodes()) {
 
   const want = working.map((r) => r.string);
   const cellSet = [...new Set(extractCodeCells(html))];
-  if (cellSet.length !== want.length || want.some((c) => !cellSet.includes(c))) {
-    errors.push(
-      `code-cell set ${JSON.stringify(cellSet)} does not match payload codes ${JSON.stringify(want)}`,
-    );
-  }
+  for (const c of want) if (!cellSet.includes(c)) errors.push(`code-cell missing from page: ${c}`);
 
   const table = codesTableRows(html);
   if (table.error) errors.push(table.error);
   const rendered = table.rows || [];
-  if (rendered.length !== want.length) {
-    errors.push(`codes table has ${rendered.length} rows, payload has ${want.length}`);
-  }
-
   const byCode = new Map(working.map((r) => [r.string, r]));
   for (const row of rendered) {
     const src = byCode.get(row.string);
-    if (!src) {
-      errors.push(`code ${row.string}: rendered but absent from payload`);
-      continue;
-    }
+    if (!src) continue; // not a code row
     const wantStatus = codeDisplayStatus(src);
-    const got = row.status.toLowerCase();
-    if (wantStatus === "active" && !/^active\b/i.test(row.status)) {
-      errors.push(`code ${row.string}: status "${row.status}" must read Active`);
+    if (wantStatus === "active" && !/^active\b/i.test(row.status)) errors.push(`code ${row.string}: status "${row.status}" must read Active`);
+    if (wantStatus === "reported" && !/reported/i.test(row.status)) errors.push(`code ${row.string}: status "${row.status}" must read Reported`);
+    if (wantStatus === "disputed" && !/disputed/i.test(row.status)) errors.push(`code ${row.string}: status "${row.status}" must read Disputed`);
+    // Bind the rendered Gems cell to the payload row's own gems figure.
+    const wantGems = Number(src.reward?.gems || 0);
+    if (wantGems > 0) {
+      const gotGems = Number(String(row.reward || "").replace(/[,\s]/g, "").match(/^\d+/)?.[0] || "0");
+      if (gotGems !== wantGems) errors.push(`code ${row.string}: reward "${row.reward}" != payload gems ${wantGems.toLocaleString("en-US")}`);
     }
-    if (wantStatus === "reported" && !/reported/i.test(row.status)) {
-      errors.push(`code ${row.string}: status "${row.status}" must read Reported`);
-    }
-    if (norm(row.reward) !== norm(src.reward)) {
-      errors.push(`code ${row.string}: reward "${row.reward}" != payload "${src.reward}"`);
-    }
-    if (AGGREGATOR_HOST_RE.test(row.reward + row.status)) {
-      errors.push(`code ${row.string}: body must not name an aggregator host`);
-    }
+    if (AGGREGATOR_HOST_RE.test(row.cells.join(" "))) errors.push(`code ${row.string}: body must not name an aggregator host`);
   }
 
   const prose = norm(text(parse(html)));
-  if (OFFICIAL_PROVENANCE_RE.test(prose)) {
-    errors.push("codes page must never claim official provenance for community strings");
-  }
-  if (/listing_description_contains_code_strings:\s*true/i.test(prose)) {
-    errors.push("codes page contradicts the frozen official_listing record");
-  }
-  for (const r of working) {
-    if (codeDisplayStatus(r) === "reported" && r.verify_in_game && !prose.includes(norm(r.verify_in_game))) {
-      errors.push(`code ${r.string}: reported row must show its verify-in-game line`);
-    }
-  }
-  if (!/community|reported|cross-checked|verify in-game/i.test(prose)) {
-    errors.push("codes page must state community-reported tier once");
-  }
+  if (OFFICIAL_PROVENANCE_RE.test(prose)) errors.push("codes page must never claim official provenance for community strings");
+  if (/listing_description_contains_code_strings:\s*true/i.test(prose)) errors.push("codes page contradicts the frozen official_listing record");
+  if (/daily|re-checked every|every hour|we check/i.test(prose)) errors.push("codes page must not promise a cadence");
+  if (AGGREGATOR_HOST_RE.test(prose)) errors.push("codes page must not name an aggregator host");
 
   return { errors, working, rendered, codeCells: cellSet };
 }

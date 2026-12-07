@@ -2,168 +2,120 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { PRIMARY_GAME } from "./site";
 
-/**
- * Readers for the frozen payloads in src/data/*.json.
- *
- * The JSON is captured from official Roblox endpoints (and dated public player
- * reports for the community rows) and must not drift: the build gate runs
- * `git diff --quiet -- src/data`. Every page reads its facts from here.
- */
-
-export type GameSnapshot = {
-  id: number;
-  rootPlaceId: number;
-  name: string;
-  canonicalUrl: string;
-  creator: {
-    id: number;
-    name: string;
-    type: string;
-    hasVerifiedBadge: boolean;
-  };
-  description: string;
-  playing: number;
-  visits: number;
-  favoritedCount: number;
-  maxPlayers: number;
-  created: string;
-  updated: string;
-  genre: string;
-  genre_l1: string;
-  genre_l2: string;
-  universeAvatarType: string;
-};
+/** Frozen payload readers. JSON is captured from official Roblox endpoints and
+ *  dated public reports; the build gate asserts git diff --quiet -- src/data. */
 
 export type GamesPayload = {
   checked_at: string;
   checked_tz: string;
   source: string;
-  game: GameSnapshot;
+  game: {
+    name: string;
+    place_id: number;
+    universe_id: number;
+    creator: { id: number; name: string; type: string; hasVerifiedBadge?: boolean };
+    genre_l1: string;
+    genre_l2: string;
+    max_players: number;
+    avatar: string;
+    visits: number;
+    playing: number;
+    favorited_count: number;
+    created: string;
+    updated: string;
+    official_url: string;
+    description: string;
+  };
+  official_facts_used?: string[];
+  votes: { upVotes: number; downVotes: number };
+  votes_note?: string;
 };
 
 export type GamePass = {
-  id: number;
-  productId: number;
+  pass_id: number;
   name: string;
-  displayDescription: string;
-  price_robux: number;
-  isForSale: boolean;
+  price_robux: number | null;
+  is_for_sale: boolean;
+  dev_description: string;
   created: string;
   updated: string;
-};
-
-export type Badge = {
-  id: number;
-  name: string;
-  displayDescription: string;
-  created: string;
-  awardedCount: number;
-  pastDayAwardedCount: number;
-  winRatePercentage: number;
-  iconFile: string;
-};
-
-export type GroupSnapshot = {
-  id: number;
-  name: string;
-  memberCount: number;
-  url: string;
-  note: string;
-};
-
-export type CodeRow = {
-  string: string;
-  reward: string;
-  status: "active" | "reported" | string;
-  publication_verdict: string;
-  first_reported: string;
-  checked_at: string;
-  independent_confirmations: number;
-  expired: boolean;
-  reward_note: string | null;
+  icon_file: string;
 };
 
 export type CodesPayload = {
   checked_at: string;
   checked_tz: string;
+  official_listing: { checked_at: string; source: string; listing_description_contains_code_strings: boolean; note: string };
   publication_rule: string;
   publishable_new_codes: string[];
-  expired: unknown[];
-  failure_cases: string[];
-  redemption: {
-    tier: string;
-    independent_confirmations: number;
-    checked_at: string;
-    steps: string[];
+  summary: {
+    n_rows: number;
+    n_active: number;
+    n_disputed: number;
+    n_confirmed: number;
+    n_single_report: number;
+    active_totals: { gems: number; ore: number; crest_rolls: number };
+    totals_basis: string;
   };
+  redemption: { tier: string; independent_confirmations: number; checked_at: string; steps: string[] };
   codes: CodeRow[];
+  expired: unknown[];
+  expired_note: string;
+  failure_cases: { case: string; why: string; action: string }[];
 };
 
-export type NamedAnimal = {
-  name: string;
-  zone: string | null;
-  rarity?: string;
-  status: string;
-  income_report?: string | null;
-  added_report?: string;
+export type CodeRow = {
+  string: string;
+  status: "active" | "disputed" | "expired" | string;
+  publication_verdict: "confirmed" | "single_report" | "disputed" | string;
+  reward: { gems: number; ore: number; crest_rolls: number; other: number | null };
+  independent_confirmations: number | null;
+  first_reported: string | number;
+  checked_at: string;
+  expired: boolean | string;
+  note: string;
 };
 
-export type NamedZone = {
+export type HeroRow = {
   name: string;
-  number: number | null;
-  status: string;
-  evidence: string;
+  tier: string;
+  rarity: string;
+  role: string;
+  element: string;
+  skill: string;
+  note: string;
 };
 
 export type CommunityFacts = {
   checked_at: string;
   basis: string;
-  zones: {
-    count_official: number;
-    layout_official: string;
-    named: NamedZone[];
-    gaps: string;
+  rarity_ladder_official: string;
+  hero_count_claim: string;
+  roster_status_label: string;
+  distributions: {
+    rarity: Record<string, number>;
+    tier: Record<string, number>;
+    element: Record<string, number>;
+    role: Record<string, number>;
   };
-  animals: {
-    count_official: string;
-    named: NamedAnimal[];
-    gaps: string;
-  };
-  rarity_families_official: { name: string; evidence: string }[];
-  instruments: {
-    count_official: string;
-    named: unknown[];
-    gaps: string;
-    effects_split_community: string;
-  };
-  mechanics: { fact: string; status: string }[];
-  update_reports: { report: string; status: string; note: string }[];
-};
-
-export type MediaAsset = {
-  file: string;
-  type: string;
-  width: number;
-  height: number;
-  sha256_12: string;
-};
-
-export type BadgeMediaAsset = {
-  badge_id: number;
-  file: string;
-  width: number;
-  height: number;
-  sha256_12: string;
-  basis: string;
+  heroes: HeroRow[];
+  mechanics: { topic: string; official: boolean; status?: string; fact: string }[];
+  update_reports: { date: string; fact: string; tier: string }[];
 };
 
 export type MediaManifest = {
   checked_at: string;
-  media: {
-    gameIcon: MediaAsset;
-    listingHero: MediaAsset;
-    badgeIcons: BadgeMediaAsset[];
-  };
+  media: Record<
+    string,
+    {
+      file: string;
+      width: number;
+      height: number;
+      sha256_12: string;
+      source_url: string;
+      basis: string;
+    }
+  >;
   declared_none: Record<string, string>;
 };
 
@@ -177,30 +129,24 @@ export function getGamesPayload(): GamesPayload {
   return readJson<GamesPayload>("games.json");
 }
 
-export function getGame(): GameSnapshot {
+export function getGame(): GamesPayload["game"] {
   const game = getGamesPayload().game;
-  if (String(game.rootPlaceId) !== PRIMARY_GAME.placeId) {
+  if (String(game.place_id) !== PRIMARY_GAME.placeId) {
     throw new Error(`[data] missing place ${PRIMARY_GAME.placeId}`);
   }
   return game;
 }
 
 export function getGroupPayload() {
-  return readJson<{ checked_at: string; group: GroupSnapshot }>("group.json");
+  return readJson<{ checked_at: string; source: string; group: { id: number; name: string; type: string; official_url: string; member_count: number | null; member_count_note: string } }>("group.json");
 }
 
-export function getGroup(): GroupSnapshot {
+export function getGroup() {
   return getGroupPayload().group;
 }
 
 export function getPassesPayload() {
-  return readJson<{
-    checked_at: string;
-    checked_tz: string;
-    source: string;
-    n_passes: number;
-    passes: GamePass[];
-  }>("game-passes.json");
+  return readJson<{ checked_at: string; checked_tz: string; source: string; n_passes: number; passes: GamePass[] }>("game-passes.json");
 }
 
 export function getPasses(): GamePass[] {
@@ -208,18 +154,7 @@ export function getPasses(): GamePass[] {
 }
 
 export function getBadgesPayload() {
-  return readJson<{
-    checked_at: string;
-    checked_tz: string;
-    source: string;
-    n_badges: number;
-    winRate_note: string;
-    badges: Badge[];
-  }>("badges.json");
-}
-
-export function getBadges(): Badge[] {
-  return getBadgesPayload().badges;
+  return readJson<{ checked_at: string; checked_tz: string; source: string; n_badges: number; note: string; badges: unknown[] }>("badges.json");
 }
 
 export function getCodesPayload(): CodesPayload {
@@ -228,13 +163,6 @@ export function getCodesPayload(): CodesPayload {
 
 export function getCodes(): CodeRow[] {
   return getCodesPayload().codes;
-}
-
-/** Two or more independent dated confirmations ⇒ active; anything less stays reported. */
-export function codeDisplayStatus(row: CodeRow): "active" | "reported" {
-  return row.status === "active" && row.independent_confirmations >= 2
-    ? "active"
-    : "reported";
 }
 
 export function getCommunityFacts(): CommunityFacts {
@@ -254,19 +182,7 @@ function safeDate(iso: string): Date | null {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
-/** Calendar date in UTC, e.g. "5 December 2026". */
-export function formatLongDate(iso: string): string {
-  const d = safeDate(iso);
-  if (!d) return iso.slice(0, 10);
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone: "UTC",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(d);
-}
-
-/** Calendar date in the payload's own check calendar (CST), e.g. "4 December 2026". */
+/** Calendar date in the payload's check calendar (CST), e.g. "7 December 2026". */
 export function formatCstDate(iso: string): string {
   const d = safeDate(iso);
   if (!d) return iso.slice(0, 10);
@@ -289,7 +205,7 @@ export function formatMonthYear(iso: string): string {
   }).format(d);
 }
 
-/** Exact record stamp in UTC, e.g. "26 Nov 2026, 08:54 UTC". */
+/** Exact record stamp in UTC, e.g. "9 Nov 2026, 17:45 UTC". */
 export function formatStamp(iso: string): string {
   const d = safeDate(iso);
   if (!d) return iso.slice(0, 16).replace("T", " ");
@@ -308,7 +224,7 @@ export function formatStamp(iso: string): string {
   return `${day}, ${time} UTC`;
 }
 
-/** Short UTC calendar day for a date-only stamp, e.g. "26 Nov 2026". */
+/** Short UTC calendar day for a date-only stamp, e.g. "03 Dec 2026". */
 export function formatDayShort(iso: string): string {
   const d = safeDate(iso);
   if (!d) return iso.slice(0, 10);

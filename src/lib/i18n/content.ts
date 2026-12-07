@@ -1,12 +1,7 @@
 import {
-  codeDisplayStatus,
   formatCount,
   formatCstDate,
   formatMonthYear,
-  formatStamp,
-  getBadges,
-  getBadgesPayload,
-  getCodes,
   getCodesPayload,
   getCommunityFacts,
   getGame,
@@ -14,63 +9,84 @@ import {
   getGroup,
   getPasses,
   getPassesPayload,
-  type GamePass,
 } from "@/lib/data";
 import type { Dictionary } from "@/lib/i18n/messages/types";
 import { PRIMARY_GAME } from "@/lib/site";
 
+type GamePayload = {
+  checked_at: string;
+  game: {
+    name: string;
+    place_id: number;
+    universe_id: number;
+    creator: { id: number; name: string; type: string };
+    genre_l1: string;
+    genre_l2: string;
+    max_players: number;
+    avatar: string;
+    visits: number;
+    playing: number;
+    favorited_count: number;
+    created: string;
+    updated: string;
+    official_url: string;
+  };
+  votes: { upVotes: number; downVotes: number };
+};
+
+type PassPayload = {
+  name: string;
+  price_robux: number | null;
+  is_for_sale: boolean;
+};
+
+type CodesShape = {
+  checked_at: string;
+  summary: {
+    n_rows: number;
+    n_active: number;
+    n_disputed: number;
+    n_confirmed: number;
+    n_single_report: number;
+    active_totals: { gems: number; ore: number; crest_rolls: number };
+  };
+  codes: { string: string; status: string; publication_verdict: string }[];
+};
+
+type FactsShape = {
+  checked_at: string;
+  heroes: unknown[];
+};
+
 /**
  * Facts live once in src/data/*.json. Dictionary copy fills {tokens} at render.
- * Every count below is derived from the payload arrays, never typed by hand.
- * Check dates are rendered in the payload's CST calendar; record stamps keep
- * their exact UTC clock time.
+ * Every count below is derived from payload arrays, never typed by hand.
  */
 export function buildVars(dict: Dictionary): Record<string, string | number> {
-  const game = getGame();
+  const gamePayload = getGamesPayload() as unknown as GamePayload;
+  const game = getGame() as unknown as GamePayload["game"];
   const group = getGroup();
-  const facts = getCommunityFacts();
-  const codesPayload = getCodesPayload();
-  const codes = getCodes();
-  const passes = getPasses();
-  const badges = getBadges();
+  const facts = getCommunityFacts() as unknown as FactsShape;
+  const codesPayload = getCodesPayload() as unknown as CodesShape;
+  const codes = codesPayload.codes;
+  const passes = getPasses() as unknown as PassPayload[];
 
-  const active = codes.filter((c) => codeDisplayStatus(c) === "active");
-  const activeCode = active[0];
-  const snowy = codes.find((c) => c.string === "SNOWY");
+  const active = codes.filter((c) => c.status === "active");
+  const confirmed = codes.filter((c) => c.publication_verdict === "confirmed");
+  const singleReport = codes.filter((c) => c.publication_verdict === "single_report");
+  const disputed = codes.filter((c) => c.status === "disputed");
+  const expired = codes.filter((c) => c.status === "expired");
 
-  const passByName = (name: string) => passes.find((p) => p.name === name);
-  const priceOf = (name: string) => passByName(name)?.price_robux ?? 0;
+  const totals = codesPayload.summary.active_totals;
 
-  const x2Luck = priceOf("x2 LUCK");
-  const x4Luck = priceOf("x4 LUCK");
-  const x8Luck = priceOf("x8 LUCK");
-  const vip = priceOf("VIP");
-  const x2Cash = priceOf("x2 Cash");
-  const x2Breath = priceOf("x2 BREATH");
-  const winter = passByName("Winter Pass");
-  const cheapest = [...passes]
-    .filter((p) => p.isForSale)
-    .reduce<GamePass | null>(
-      (best, p) => (best == null || p.price_robux < best.price_robux ? p : best),
-      null,
-    );
+  const forSale = passes
+    .filter((p) => p.is_for_sale)
+    .slice()
+    .sort((a, b) => (a.price_robux ?? 0) - (b.price_robux ?? 0));
+  const priceOf = (name: string) =>
+    passes.find((p) => p.name === name)?.price_robux ?? 0;
 
-  const initialBadge = badges.reduce((a, b) =>
-    b.awardedCount > a.awardedCount ? b : a,
-  );
-  const rarestBadge = badges.reduce((a, b) =>
-    a.awardedCount < b.awardedCount ? a : b,
-  );
-
-  const animalCount =
-    /^\d+\+?/.exec(facts.animals.count_official)?.[0] ?? "41+";
-  const instrumentCount = Number(
-    /^\d+/.exec(facts.instruments.count_official)?.[0] ?? 20,
-  );
-  const winterDropDate =
-    facts.update_reports
-      .map((row) => /dated (\d{1,2} [A-Z][a-z]+ \d{4})/.exec(row.report)?.[1])
-      .find(Boolean) ?? "28 November 2026";
+  const notForSale = passes.find((p) => !p.is_for_sale);
 
   return {
     siteName: dict.common.siteName,
@@ -78,58 +94,55 @@ export function buildVars(dict: Dictionary): Record<string, string | number> {
     creator: PRIMARY_GAME.creator,
     placeId: PRIMARY_GAME.placeId,
     universeId: PRIMARY_GAME.universeId,
+    groupId: PRIMARY_GAME.groupId,
     playUrl: PRIMARY_GAME.officialPlayUrl,
     groupUrl: PRIMARY_GAME.officialGroupUrl,
     groupName: group.name,
-    groupId: group.id,
-    groupMembers: formatCount(group.memberCount),
     genreSlash: `${game.genre_l1} / ${game.genre_l2}`,
-    maxPlayers: game.maxPlayers,
+    maxPlayers: game.max_players,
+    avatar: game.avatar,
     playing: formatCount(game.playing),
     visits: formatCount(game.visits),
-    favourites: formatCount(game.favoritedCount),
+    favourites: formatCount(game.favorited_count),
+    votesUp: formatCount(gamePayload.votes.upVotes),
+    votesDown: formatCount(gamePayload.votes.downVotes),
     gameCreated: formatCstDate(game.created),
     gameUpdated: formatCstDate(game.updated),
-    checkedDate: formatCstDate(getGamesPayload().checked_at),
-    checkedMonth: formatMonthYear(getGamesPayload().checked_at),
+    checkedDate: formatCstDate(gamePayload.checked_at),
+    checkedMonth: formatMonthYear(gamePayload.checked_at),
     codesDate: formatCstDate(codesPayload.checked_at),
     codesMonth: formatMonthYear(codesPayload.checked_at),
-    badgesDate: formatCstDate(getBadgesPayload().checked_at),
-    passesDate: formatCstDate(getPassesPayload().checked_at),
+    passesDate: formatCstDate(
+      (getPassesPayload() as unknown as { checked_at: string }).checked_at,
+    ),
     factsDate: formatCstDate(facts.checked_at),
     codeCount: codes.length,
     activeCodeCount: active.length,
-    expiredCodeCount: codesPayload.expired.length,
-    activeCode: activeCode?.string ?? "",
-    activeCodeReward: activeCode?.reward ?? "",
-    activeConfirmations: activeCode?.independent_confirmations ?? 0,
-    snowyCode: snowy?.string ?? "",
-    snowyReward: snowy?.reward ?? "",
-    snowyConfirmations: snowy?.independent_confirmations ?? 0,
-    badgeCount: badges.length,
-    badgeTopName: initialBadge.name,
-    badgeTopRate: initialBadge.winRatePercentage,
-    badgeWallName: rarestBadge.name,
-    badgeWallRate: rarestBadge.winRatePercentage,
+    confirmedCodeCount: confirmed.length,
+    singleReportCodeCount: singleReport.length,
+    disputedCodeCount: disputed.length,
+    expiredCodeCount: expired.length,
+    activeGems: formatCount(totals.gems),
+    activeOre: formatCount(totals.ore),
+    activeCrestRolls: formatCount(totals.crest_rolls),
     passCount: passes.length,
-    passForSaleCount: passes.filter((p) => p.isForSale).length,
-    x2LuckPrice: x2Luck,
-    x4LuckPrice: x4Luck,
-    x8LuckPrice: x8Luck,
-    luckComboPrice: x2Luck + x4Luck,
-    luckComboSaving: x8Luck - (x2Luck + x4Luck),
-    vipPrice: vip,
-    x2CashPrice: x2Cash,
-    x2BreathPrice: x2Breath,
-    winterPrice: winter?.price_robux ?? 0,
-    winterCreated: winter ? formatStamp(winter.created) : "",
-    cheapestPass: cheapest?.name ?? "",
-    cheapestPassPrice: cheapest?.price_robux ?? 0,
-    zoneCount: facts.zones.count_official,
-    animalCount,
-    instrumentCount,
-    namedAnimalCount: facts.animals.named.length,
-    namedZoneCount: facts.zones.named.length,
-    winterDropDate,
+    passForSaleCount: forSale.length,
+    passNotForSaleCount: passes.length - forSale.length,
+    cheapestPass: forSale[0]?.name ?? "",
+    cheapestPassPrice: forSale[0]?.price_robux ?? 0,
+    secondCheapestPass: forSale[1]?.name ?? "",
+    secondCheapestPassPrice: forSale[1]?.price_robux ?? 0,
+    cheapestFirstPairPrice:
+      (forSale[0]?.price_robux ?? 0) + (forSale[1]?.price_robux ?? 0),
+    allForSaleTotal: formatCount(forSale.reduce((sum, p) => sum + (p.price_robux ?? 0), 0)),
+    vipPrice: priceOf("VIP"),
+    crestRollPrice: priceOf("INSTANT CREST ROLL"),
+    skipSummonPrice: priceOf("SKIP SUMMON ANIMATION"),
+    speedPrice: priceOf("2x SPEED"),
+    biggerBagPrice: priceOf("BIGGER BAG"),
+    petStoragePrice: priceOf("MORE PET STORAGE"),
+    dropsPrice: priceOf("2x DROPS"),
+    notForSalePass: notForSale?.name ?? "",
+    heroCount: (facts.heroes as unknown[]).length,
   };
 }

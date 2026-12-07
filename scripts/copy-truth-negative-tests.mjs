@@ -99,10 +99,29 @@ const cases = [
     expectError: /non-affiliation disclaimer/i,
   },
   {
+    id: "daily-cadence-claim",
+    description: "'we re-check the codes daily' still fails the copy-truth gate",
+    mutate(dir) {
+      const p = routeFile(dir, "/game-passes");
+      const html = readFileSync(p, "utf8");
+      const mutated = html.replace(
+        "</main>",
+        '<p data-copy-probe="daily-claim">We re-check the codes daily.</p></main>',
+      );
+      if (mutated === html) throw new Error("case was a no-op");
+      writeFileSync(p, mutated);
+    },
+    proof(dir) {
+      const html = readFileSync(routeFile(dir, "/game-passes"), "utf8");
+      return html.includes('data-copy-probe="daily-claim"') && html.includes("We re-check the codes daily.");
+    },
+    expectError: /daily/i,
+  },
+  {
     id: "meta-description-process-denial",
     description: "research-process denial in the meta description",
     mutate(dir) {
-      const p = routeFile(dir, "/badges");
+      const p = routeFile(dir, "/heroes");
       const html = readFileSync(p, "utf8");
       writeFileSync(
         p,
@@ -113,7 +132,7 @@ const cases = [
       );
     },
     proof(dir) {
-      const html = readFileSync(routeFile(dir, "/badges"), "utf8");
+      const html = readFileSync(routeFile(dir, "/heroes"), "utf8");
       return html.includes("We do not publish numbers we cannot check.");
     },
     expectError: /research-process denial/i,
@@ -176,7 +195,7 @@ const cases = [
       const html = readFileSync(routeFile(dir, "/about"), "utf8");
       return html.includes("we will not <span>invent</span> it.") && mainText(html).includes("we will not invent it.");
     },
-    expectError: /banned string "we will not invent"/i,
+    expectError: /research-process denial|banned string "we will not invent"/i,
   },
   {
     id: "entity-spaced-ban",
@@ -204,7 +223,7 @@ const cases = [
     mutate(dir) {
       const p = routeFile(dir, "/game-passes");
       const html = readFileSync(p, "utf8");
-      const pass = { name: "VIP", price: 49 }; // VIP costs 299; the cheapest priced pass is x2 Cash at 78
+      const pass = { name: "VIP", price: 49 }; // VIP costs 199; cheapest for-sale passes are 99 R$
       const mutated = html.replace(
         "</main>",
         `<p>${pass.name} is the cheapest pass at ${pass.price} R$.</p></main>`,

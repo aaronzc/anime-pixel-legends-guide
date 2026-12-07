@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Localized-export audit for Find The Anomaly Guide.
+ * Localized-export audit for Anime Pixel Legends Guide.
  *
  * Asserts, for every base path × non-English locale in the static export:
  *   - the page exists and `<html lang>` is that locale;

@@ -1,15 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wake Up An Animal Guide">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Anime Pixel Legends Guide">
   <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0" stop-color="#f2c94c"/>
-      <stop offset="1" stop-color="#120c26"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#242852"/>
+      <stop offset="100%" stop-color="#10122A"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#120c26"/>
-  <path d="M32 5 A27 27 0 0 1 2 32 L2 32 Q 2 32 2 32" fill="none" stroke="#524884" stroke-width="1.2"/>
-  <circle cx="32" cy="32" r="24" fill="#120c26"/>
-  <ellipse cx="32" cy="32" rx="13" ry="18" fill="#f2c94c"/>
-  <ellipse cx="32" cy="44" rx="2" ry="6" fill="#f2c94c"/>
-  <line x1="32" y1="44" x2="32" y2="52" stroke="#f2c94c" stroke-width="2.5"/>
-  <line x1="28" y1="46" x2="36" y2="46" stroke="#f2c94c" stroke-width="2.5"/>
+  <rect x="3.84" y="3.84" width="56.32" height="56.32" rx="10.24" fill="url(#bg)"/>
+  <rect x="7.68" y="7.68" width="48.64" height="48.64" rx="6.4" fill="none" stroke="#2A2E5A" stroke-width="1.2"/>
+  <rect x="12.00" y="12.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="20.00" y="12.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="28.00" y="12.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="36.00" y="12.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="44.00" y="12.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="16.00" y="16.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="24.00" y="16.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="32.00" y="16.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="40.00" y="16.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="48.00" y="16.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="12.00" y="20.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="20.00" y="20.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="28.00" y="20.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="36.00" y="20.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="44.00" y="20.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="16.00" y="24.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="24.00" y="24.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="32.00" y="24.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="40.00" y="24.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="48.00" y="24.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="12.00" y="28.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="20.00" y="28.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="28.00" y="28.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="36.00" y="28.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="44.00" y="28.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="16.00" y="32.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="24.00" y="32.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="32.00" y="32.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="40.00" y="32.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="48.00" y="32.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="12.00" y="36.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="20.00" y="36.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="28.00" y="36.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="36.00" y="36.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="44.00" y="36.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="16.00" y="40.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="24.00" y="40.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="32.00" y="40.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="40.00" y="40.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="48.00" y="40.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="12.00" y="44.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="20.00" y="44.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="28.00" y="44.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="36.00" y="44.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="44.00" y="44.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="16.00" y="48.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="24.00" y="48.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="32.00" y="48.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="40.00" y="48.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <rect x="48.00" y="48.00" width="3.00" height="3.00" fill="#282C5A"/>
+  <polygon points="32.77,13.31 38.22,25.00 51.03,26.58 41.60,35.38 44.06,48.04 32.77,41.79 21.48,48.04 23.94,35.38 14.51,26.58 27.32,25.00" fill="#0A0A18" opacity="0.7"/>
+  <polygon points="32.00,12.16 37.45,23.85 50.26,25.43 40.83,34.23 43.29,46.89 32.00,40.64 20.71,46.89 23.17,34.23 13.74,25.43 26.55,23.85" fill="#F4C542"/>
+  <polygon points="32.00,17.54 36.25,25.50 45.15,27.09 38.88,33.60 40.13,42.54 32.00,38.60 23.87,42.54 25.12,33.60 18.85,27.09 27.75,25.50" fill="#FFE482"/>
+  <polygon points="32.00,24.06 35.00,27.23 38.94,29.11 36.85,32.94 36.29,37.26 32.00,36.46 27.71,37.26 27.15,32.94 25.06,29.11 29.00,27.23" fill="#F4C542"/>
+  <polygon points="38.90,14.58 45.30,24.82 40.82,26.10 46.58,36.34 38.90,31.22 42.10,28.66" fill="#082830" opacity="0.8"/>
+  <polygon points="38.40,14.08 44.80,24.32 40.32,25.60 46.08,35.84 38.40,30.72 41.60,28.16" fill="#4AE0D7"/>
+  <rect x="11.65" y="14.21" width="2.30" height="2.30" fill="#FFE482"/>
+  <rect x="50.05" y="46.21" width="2.30" height="2.30" fill="#4AE0D7"/>
+  <rect x="12.93" y="48.77" width="2.30" height="2.30" fill="#F4C542"/>
 </svg>

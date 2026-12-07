@@ -110,7 +110,7 @@ POLICY_MODULE_REQUIREMENTS = {
 
 SUPPORT_ROUTES = {
     "/which-game", "/start-here", "/beginner-guide", "/getting-started",
-    "/how-to-redeem-codes", "/how-to-play", "/faq", "/support", "/help",
+    "/pets", "/wiki", "/faq", "/support", "/help",
     "/glossary", "/first-steps", "/new-player", "/basic", "/basics",
     "/first-session", "/controls",
 }

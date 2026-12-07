@@ -265,25 +265,25 @@ test("decoded dimensions of every declared asset match the contract (hero 767x43
     const dims = readImageDimensions(readFileSync(file), asset.path);
     assert.deepEqual(dims, { width: asset.width, height: asset.height }, asset.path);
   }
-  const hero = contract.assets.find((a) => a.route === "/");
-  assert.deepEqual([hero.width, hero.height], [768, 432]);
+  const hero = contract.assets.find((a) => a.id === "listing-hero");
+  assert.deepEqual([hero.width, hero.height], [767, 432]);
 });
 
-test("valid how-to-play game-icon chip + footer: empty errors", () => {
-  const r = auditMediaFooterHtml(page({ route: "/how-to-play" }), contract, { route: "/how-to-play" });
+test("valid wiki listing hero + footer: empty errors", () => {
+  const r = auditMediaFooterHtml(page({ route: "/wiki" }), contract, { route: "/wiki" });
   assert.equal(r.errors.length, 0, r.errors.join("\n"));
 });
 
-test("how-to-play without the game-icon chip fails", () => {
-  const r = auditMediaFooterHtml(page({ route: "/how-to-play", imgs: "<p>no chip</p>" }), contract, {
-    route: "/how-to-play",
+test("wiki without the listing hero fails", () => {
+  const r = auditMediaFooterHtml(page({ route: "/wiki", imgs: "<p>no chip</p>" }), contract, {
+    route: "/wiki",
   });
-  assert.ok(r.errors.some((e) => /missing declared image in <main>: \/media\/game-icon\.png/.test(e)), r.errors.join("\n"));
+  assert.ok(r.errors.some((e) => /missing declared image in <main>: \/media\/listing-hero\.png/.test(e)), r.errors.join("\n"));
 });
 
 test("game-icon chip with a wrong alt fails", () => {
-  const html = page({ route: "/how-to-play" }).replace(/alt="[^"]*"/, 'alt="Roblox icon"');
-  const r = auditMediaFooterHtml(html, contract, { route: "/how-to-play" });
+  const html = page({ route: "/" }).replace(/alt="[^"]*"/, 'alt="Roblox icon"');
+  const r = auditMediaFooterHtml(html, contract, { route: "/" });
   assert.ok(r.errors.some((e) => /alt mismatch/.test(e)), r.errors.join("\n"));
 });
 

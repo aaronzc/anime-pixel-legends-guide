@@ -8,19 +8,37 @@ export type Ref = { label: string; href: string };
  * Static media keys. Pixel paths and intrinsic dimensions come from
  * src/data/media-manifest.json; only alt text is translated here.
  */
-export type MediaKey = "homeHero" | "gameIcon";
+export type MediaKey =
+  | "homeHero"
+  | "gameIcon"
+  | "listingHero"
+  | "promoAwaken"
+  | "promoSecrets"
+  | "promoGuild"
+  | "pass-2100116130"
+  | "pass-2094393419"
+  | "pass-2074504677"
+  | "pass-2075542770"
+  | "pass-2075980738"
+  | "pass-2075380687"
+  | "pass-2075926651"
+  | "pass-2079236311";
 
 /**
  * Data-backed parts. `kind` selects which payload rows are read from src/data/*.json.
  */
 export type DataKind =
   | "codes"
+  | "activeCodes"
+  | "disputedCodes"
   | "redemptionSteps"
   | "failureCases"
   | "passes"
-  | "badges"
-  | "namedAnimals"
-  | "namedZones";
+  | "heroDistribution"
+  | "heroRoster"
+  | "modes"
+  | "petGaps"
+  | "guildFacts";
 
 export type Spacing = "mt-2" | "mt-3" | "mt-4";
 
@@ -47,6 +65,13 @@ export type Part =
   | { t: "chip"; media: MediaKey; caption: string }
   | { t: "figure"; media: MediaKey; caption: string }
   | {
+      t: "table";
+      caption?: string;
+      headers: string[];
+      rows: string[][];
+      spacing?: Spacing;
+    }
+  | {
       t: "cards";
       items: { kicker: string; title: string; body: string; href: string }[];
     };
@@ -64,6 +89,7 @@ export type Block =
       caption: string;
     }
   | { t: "title"; kicker?: string; lead: string }
+  | { t: "figure"; media: MediaKey; caption: string }
   | { t: "section"; id?: string; title: string; parts: Part[]; bare?: boolean }
   | { t: "stamp"; text: string }
   | { t: "faq"; items: { question: string; answer: string }[] }
@@ -79,9 +105,11 @@ const LABEL_KEYS = [
   "copied",
   "active",
   "reported",
+  "disputed",
   "forSale",
   "notForSale",
   "recordCreated",
+  "recordUpdated",
   "noValue",
   "notPublished",
   "noteLabel",

@@ -13,7 +13,7 @@ const source = join(root, "out");
 const scriptRoot = dirname(fileURLToPath(import.meta.url));
 const auditCli = join(scriptRoot, "media-footer-audit.mjs");
 const contract = join(scriptRoot, "media-footer.contract.json");
-const snapshotFiles = ["index.html", "how-to-play.html", "game-passes.html"].concat(
+const snapshotFiles = ["index.html", "wiki.html", "game-passes.html"].concat(
   existsSync(join(source, "tl.html")) ? ["tl.html"] : [],
 );
 const originals = snapshotFiles.map((file) => [

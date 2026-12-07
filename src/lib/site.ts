@@ -2,7 +2,7 @@
 
 export const SITE_NAME = "Anime Pixel Legends Guide";
 /** Mark-derived cache version (sha256[:8] of public/mark.png). Bump only with the mark. */
-export const ICON_VERSION = "v-b3eb80f5";
+export const ICON_VERSION = "v-bca760eb";
 /** Pages origin until a purchased domain is attached. */
 export const SITE_FALLBACK_ORIGIN = "https://anime-pixel-legends-guide-8du.pages.dev";
 

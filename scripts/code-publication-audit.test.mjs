@@ -1,38 +1,35 @@
-/**
- * Offline code publication tests (Find The Anomaly tier shape).
- */
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  auditCodesPayload,
-  auditBuiltCodesPage,
-  loadCodes,
-  codeDisplayStatus,
-  workingCodesFromPayload,
-} from "./code-publication-audit.mjs";
+import { auditCodesPayload, auditBuiltCodesPage, loadCodes, codeDisplayStatus, workingCodesFromPayload } from "./code-publication-audit.mjs";
 
-test("payload: two community code rows validate", () => {
+test("payload: 16 code rows validate with expected tiers", () => {
   const payload = loadCodes();
-  const { errors, working, count } = auditCodesPayload(payload);
-  assert.equal(errors.length, 0, errors.join("; "));
-  assert.equal(count, 2);
-  assert.equal(working.length, 2);
+  const res = auditCodesPayload(payload);
+  assert.equal(res.errors.length, 0, res.errors.join("; "));
+  assert.equal(res.count, 16);
+  assert.equal(res.confirmed, 4);
+  assert.equal(res.singleReport, 3);
+  assert.equal(res.disputed, 9);
 });
 
-test("display status: active needs >=2 confirmations + active field (UPDATE1 has 5); the spaced row stays reported", () => {
+test("display status: confirmed active => active; single_report active => reported; disputed => disputed", () => {
   const payload = loadCodes();
-  const active = payload.codes.find((r) => r.string === "UPDATE1");
-  assert.equal(codeDisplayStatus(active), "active");
-  const single = payload.codes.find((r) => r.string === "UPDATE 1");
+  const confirmed = payload.codes.find((r) => r.publication_verdict === "confirmed");
+  assert.equal(codeDisplayStatus(confirmed), "active");
+  const single = payload.codes.find((r) => r.publication_verdict === "single_report");
   assert.equal(codeDisplayStatus(single), "reported");
+  const disputed = payload.codes.find((r) => r.status === "disputed");
+  assert.equal(codeDisplayStatus(disputed), "disputed");
 });
 
-test("workingCodesFromPayload returns all code literals", () => {
+test("publishable_new_codes is empty (no single-source promotion)", () => {
   const payload = loadCodes();
-  const rows = workingCodesFromPayload(payload);
-  assert.equal(rows.length, 2);
-  assert.ok(rows.some((r) => r.string === "UPDATE1"));
-  assert.ok(rows.some((r) => r.string === "UPDATE 1"));
+  assert.deepEqual(payload.publishable_new_codes, []);
+});
+
+test("workingCodesFromPayload returns all 16 rows", () => {
+  const rows = workingCodesFromPayload(loadCodes());
+  assert.equal(rows.length, 16);
 });
 
 test("built page auditor rejects official-provenance prose", () => {

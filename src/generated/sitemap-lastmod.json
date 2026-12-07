@@ -1,0 +1,17 @@
+{
+  "_comment": "Generated from reviewed significant-change records. Do not edit by hand. Source: scripts/gen-sitemap-lastmod.mjs",
+  "_headDate": "2026-12-07",
+  "routes": {
+    "/": "2026-12-07",
+    "/about": "2026-12-07",
+    "/codes": "2026-12-07",
+    "/contact": "2026-12-07",
+    "/game-passes": "2026-12-07",
+    "/guilds": "2026-12-07",
+    "/heroes": "2026-12-07",
+    "/modes": "2026-12-07",
+    "/pets": "2026-12-07",
+    "/privacy": "2026-12-07",
+    "/wiki": "2026-12-07"
+  }
+}

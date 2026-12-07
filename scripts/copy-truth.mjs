@@ -190,6 +190,10 @@ export const BAN_FAMILIES = [
     re: /\bnever guess (?:the )?(?:amounts?|numbers?|cash total|prices?)\b/i,
   },
   {
+    name: "daily cadence claim",
+    re: /\b(?:check|checks|checked|re-?check(?:ed|s)?|update[sd]?|refreshed?)\b[\w\s,'-]{0,20}\bdaily\b|\bdaily\s+(?:checks?|re-?checks?|updates?)\b/i,
+  },
+  {
     name: "author redemption claim",
     re: /\b(?:was|were) redeemed in-game by the authors\b/i,
   },
@@ -275,14 +279,14 @@ export function buildPayloadTruth(codes, passes) {
   const passRows = (passes?.passes ?? passes?.data ?? []).map((p) => ({
     ...p,
     price: p.price ?? p.price_robux,
-    forSale: p.for_sale ?? p.isForSale ?? p.forSale,
-    desc: p.desc ?? p.description ?? p.displayDescription,
+    forSale: p.is_for_sale ?? p.for_sale ?? p.isForSale ?? p.forSale,
+    desc: p.desc ?? p.description ?? p.displayDescription ?? p.dev_description,
   }));
   const prices = passRows
     .map((p) => p.price)
     .filter((v) => typeof v === "number");
   const pricedRows = passRows.filter(
-    (p) => typeof p.price === "number" && p.forSale,
+    (p) => typeof p.price === "number" && p.forSale === true,
   );
   const cheapest = pricedRows.length
     ? pricedRows.reduce((a, b) => (a.price <= b.price ? a : b))

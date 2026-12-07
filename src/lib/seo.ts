@@ -15,17 +15,37 @@ const OG_FALLBACK: MediaRef = {
   alt: SITE_NAME,
 };
 
-/**
- * Visible main media for WebPage.primaryImageOfPage.
- * The home listing hero is the only visible primary image; pass and badge
- * icons stay out of this map.
- */
+/** Visible main media for WebPage.primaryImageOfPage. */
 export const VISIBLE_PAGE_MEDIA: Record<string, MediaRef | null> = {
   "/": {
     path: "/media/listing-hero.png",
-    width: 768,
+    width: 767,
     height: 432,
     alt: en.data.media.homeHero.alt,
+  },
+  "/wiki": {
+    path: "/media/listing-hero.png",
+    width: 767,
+    height: 432,
+    alt: en.data.media.listingHero.alt,
+  },
+  "/heroes": {
+    path: "/media/promo-awaken.png",
+    width: 767,
+    height: 432,
+    alt: en.data.media.promoAwaken.alt,
+  },
+  "/modes": {
+    path: "/media/promo-secrets.png",
+    width: 767,
+    height: 432,
+    alt: en.data.media.promoSecrets.alt,
+  },
+  "/guilds": {
+    path: "/media/promo-guild.png",
+    width: 767,
+    height: 432,
+    alt: en.data.media.promoGuild.alt,
   },
 };
 
@@ -37,12 +57,11 @@ export const GAME_ICON_MEDIA: MediaRef = {
   alt: en.data.media.gameIcon.alt,
 };
 
-/**
- * Social OG/Twitter: wide listing hero on home; otherwise og-card.
- */
+/** Social OG/Twitter: wide listing hero on home; otherwise og-card. */
 export const SOCIAL_PAGE_MEDIA: Record<string, MediaRef> = {
   "/": VISIBLE_PAGE_MEDIA["/"]!,
 };
+
 function toAbsolute(media: MediaRef) {
   return {
     url: absoluteUrl(media.path),

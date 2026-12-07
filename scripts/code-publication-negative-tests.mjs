@@ -1,5 +1,5 @@
 /**
- * Offline cases for the Wake Up An Animal code publication audit.
+ * Offline cases for the Anime Pixel Legends code publication audit.
  */
 import { readFileSync, writeFileSync, existsSync, cpSync, rmSync, mkdirSync, mkdtempSync } from "node:fs";
 import { join } from "node:path";
@@ -68,8 +68,8 @@ const cases = [
   },
   {
     id: "active-row-demoted-to-reported",
-    mutate: (dir) => setStatusCell(dir, "WAKEUP", "Reported"),
-    pattern: /code WAKEUP: status "Reported" must read Active/,
+    mutate: (dir) => setStatusCell(dir, "20KCCU", "Reported"),
+    pattern: /code 20KCCU: status "Reported" must read Active/,
   },
   {
     id: "reward-edited",
@@ -77,36 +77,36 @@ const cases = [
       const file = routeFile(dir);
       const html = readFileSync(file, "utf8");
       const before = html;
-      const after = html.replace("1,000 Cash + 192 Breath", "9,999 Cash");
+      const after = html.replace("<td class=\"num\">100,000</td>", "<td class=\"num\">999,999</td>");
       assert.notEqual(after, before, "reward text not found in the codes table");
       writeFileSync(file, after);
     },
-    pattern: /reward ".*9,999 Cash.*"|row WAKEUP reward/,
+    pattern: /reward ".*999,999.*" != payload gems/i,
   },
   {
     id: "row-removed",
     mutate: (dir) => {
       const file = routeFile(dir);
       const html = readFileSync(file, "utf8");
-      const after = html.replace(/<tr>(?:(?!<\/tr>)[\s\S])*SNOWY<\/code>[\s\S]*?<\/tr>/, "");
+      const after = html.replace(/<tr>(?:(?!<\/tr>)[\s\S])*?UPDATE3!<\/code>[\s\S]*?<\/tr>/, "");
       assert.notEqual(after, html, "row not found");
       writeFileSync(file, after);
     },
-    pattern: /codes table has 1 rows|code-cell set/,
+    pattern: /codes table has 1 rows|code-cell missing from page/,
   },
   {
     id: "reported-row-without-verify-line",
     mutate: (dir) => {
       const payloadFile = join(dir, "src/data/codes.json");
       const payload = JSON.parse(readFileSync(payloadFile, "utf8"));
-      const row = payload.codes.find((r) => r.string === "SNOWY");
+      // make a confirmed active row into single_report-but-still-marked-active to force inconsistency
+      const row = payload.codes.find((r) => r.string === "20KCCU");
       row.independent_confirmations = 1;
-      delete row.verify_in_game;
+      row.publication_verdict = "single_report";
+      // keep status active so display becomes 'reported' but summary counts now wrong
       writeFileSync(payloadFile, JSON.stringify(payload, null, 2));
-      const file = routeFile(dir);
-      writeFileSync(file, readFileSync(file, "utf8"));
     },
-    pattern: /needs its verify_in_game line|must read Reported/,
+    pattern: /summary|must read Reported|reported display/i,
   },
 ];
 

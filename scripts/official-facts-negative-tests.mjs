@@ -7,7 +7,6 @@ import assert from "node:assert/strict";
 
 const ROOT = process.cwd();
 
-/** Replace every literal `from` in a built page; a no-op is a case defect. */
 function edit(root, route, from, to) {
   const file = join(root, "out", `${route.slice(1)}.html`);
   const before = readFileSync(file, "utf8");
@@ -16,7 +15,6 @@ function edit(root, route, from, to) {
   assert.notEqual(after, before, `${route}: "${from}" edit was a no-op`);
   writeFileSync(file, after);
 }
-
 function patchJson(root, rel, fn) {
   const file = join(root, rel);
   const data = JSON.parse(readFileSync(file, "utf8"));
@@ -27,48 +25,48 @@ function patchJson(root, rel, fn) {
 const cases = [
   {
     id: "pass-shows-invented-price",
-    mutate: (r) => edit(r, "/game-passes", ">116<", ">888<"),
-    error: /price cell|not in the frozen payload|Robux amount/,
+    mutate: (r) => edit(r, "/game-passes", ">R$99<", ">R$888<"),
+    error: /price cell|not in the frozen payload|Robux amount|expected/i,
   },
   {
     id: "pass-description-rewritten",
-    mutate: (r) => edit(r, "/game-passes", "Gold VIP tag, +20% money", "Gold VIP tag, +50% money"),
+    mutate: (r) => edit(r, "/game-passes", "Double the chance of every equipment drop", "Triple the chance of every equipment drop"),
     error: /effect text|not match its own official/,
   },
   {
-    id: "badge-share-hand-edited",
-    mutate: (r) => edit(r, "/badges", "0.614", "0.999"),
-    error: /win-rate cell/,
-  },
-  {
-    id: "badge-count-edited",
-    mutate: (r) => edit(r, "/badges", "3,104,034", "999,999"),
-    error: /badge "First Wake-Up" count|not in the frozen payload/,
-  },
-  {
     id: "code-string-shadowed",
-    mutate: (r) => edit(r, "/codes", "WAKEUP", "WAKEUPLONGER"),
-    error: /!= payload \[WAKEUP, SNOWY\]|reward/,
+    mutate: (r) => edit(r, "/codes", "40KCCU", "40KCCUX"),
+    error: /missing code string|code-cell missing|codes table/i,
   },
   {
-    id: "place-id-removed-from-overview",
-    mutate: (r) => edit(r, "/how-to-play", "122281262593872", "000000000000000"),
-    error: /place id 122281262593872 not stated/,
+    id: "active-total-tampered",
+    mutate: (r) => edit(r, "/codes", "800,000", "900,000"),
+    error: /active totals|800,000/i,
   },
   {
-    id: "fabricated-endings-framework-in-payload",
-    mutate: (r) => patchJson(r, "src/data/community-facts.json", (d) => { d.endings = { rows: [] }; }),
-    error: /fabricated events\/endings|events\/endings frameworks/,
+    id: "place-id-removed-from-wiki",
+    mutate: (r) => edit(r, "/wiki", "127888232241302", "000000000000000"),
+    error: /place id 127888232241302 not stated|127888232241302/,
   },
   {
-    id: "badge-winrate-becomes-string",
-    mutate: (r) => patchJson(r, "src/data/badges.json", (d) => { d.badges[0].winRatePercentage = "0.919"; }),
-    error: /winRatePercentage must be a number/,
+    id: "hero-removed",
+    mutate: (r) => edit(r, "/heroes", "Soul King", "Soul Queen"),
+    error: /missing hero|Soul King/,
   },
   {
     id: "pass-count-shortened",
     mutate: (r) => patchJson(r, "src/data/game-passes.json", (d) => { d.passes = d.passes.slice(0, 7); }),
     error: /expected exactly 8 passes/,
+  },
+  {
+    id: "badge-added",
+    mutate: (r) => patchJson(r, "src/data/badges.json", (d) => { d.badges = [{ id: 1, name: "Fake" }]; d.n_badges = 1; }),
+    error: /expected 0 badges/,
+  },
+  {
+    id: "code-disputed-made-active",
+    mutate: (r) => patchJson(r, "src/data/codes.json", (d) => { const row = d.codes.find((c)=>c.status==='disputed'); row.status='active'; row.publication_verdict='confirmed'; row.independent_confirmations=2; }),
+    error: /expected 7 active|expected 9 disputed|n_active|n_disputed|active totals/i,
   },
 ];
 
@@ -81,32 +79,22 @@ function copy(root) {
     if (existsSync(join(ROOT, file))) cpSync(join(ROOT, file), join(root, file));
   }
   for (const dep of ["parse5", "entities", "css-tree", "mdn-data", "source-map-js"]) {
-    cpSync(join(ROOT, "node_modules", dep), join(root, "node_modules", dep), { recursive: true });
+    const src = join(ROOT, "node_modules", dep);
+    if (existsSync(src)) cpSync(src, join(root, "node_modules", dep), { recursive: true });
   }
 }
 
-const temp = mkdtempSync(join(tmpdir(), "official-facts-neg-"));
+const temp = mkdtempSync(join(tmpdir(), "apl-official-neg-"));
 let failed = 0;
 for (const c of cases) {
   const root = join(temp, c.id);
   copy(root);
-  try {
-    c.mutate(root);
-  } catch (e) {
-    console.error(`FAIL ${c.id}: case threw ${e.message}`);
-    failed += 1;
-    continue;
-  }
-  const r = spawnSync(process.execPath, [join(root, "scripts/static-smoke.mjs")], {
-    cwd: root,
-    env: process.env,
-    encoding: "utf8",
-    timeout: 180000,
-  });
+  try { c.mutate(root); } catch (e) { console.error(`FAIL ${c.id}: case threw ${e.message}`); failed += 1; continue; }
+  const r = spawnSync(process.execPath, [join(root, "scripts/static-smoke.mjs")], { cwd: root, env: process.env, encoding: "utf8", timeout: 180000 });
   const out = `${r.stdout}\n${r.stderr}`;
   if (r.status === 0 || !c.error.test(out)) {
     console.error(`FAIL ${c.id}: smoke did not fail as expected (exit ${r.status})`);
-    console.error(out.slice(-600));
+    console.error(out.slice(-800));
     failed += 1;
   } else {
     console.log(`ok   ${c.id}`);

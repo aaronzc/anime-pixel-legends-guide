@@ -1,74 +1,78 @@
 {
-  "siteName": "Wake Up An Animal Guide",
+  "siteName": "Anime Pixel Legends Guide",
   "summary": [
-    "A player guide to Wake Up An Animal on Roblox: working codes, all eight game passes with live prices, every badge with official award counts, and the animals and zones to chase."
+    "A player guide to Anime Pixel Legends on Roblox: dated codes with a disputed block, all eight game passes with live store prices, the 90-documented hero roster, and every boss mode the UPD3 listing names."
   ],
   "entries": [
     {
       "section": "Codes",
       "path": "/codes",
-      "title": "Working codes",
-      "blurb": "Two active codes: WAKEUP and SNOWY"
+      "title": "Anime Pixel Legends codes",
+      "blurb": "Seven reported active codes, nine disputed rows, redemption steps, and what each pays in Gems, Ore and Crest Rolls (checked 7 December 2026)."
+    },
+    {
+      "section": "Overview",
+      "path": "/wiki",
+      "title": "Wiki and loop overview",
+      "blurb": "What the game is, the core loop, and every system the UPD3 listing names."
     },
     {
       "section": "Game Passes",
       "path": "/game-passes",
-      "title": "Eight game passes",
-      "blurb": "All eight passes with live Robux prices and descriptions"
+      "title": "All eight game passes",
+      "blurb": "Live Robux prices, verbatim developer effect text, and which passes to buy first."
     },
     {
-      "section": "Badges",
-      "path": "/badges",
-      "title": "Five official badges",
-      "blurb": "Badge award counts and lifetime win rates"
+      "section": "Heroes",
+      "path": "/heroes",
+      "title": "90-hero roster",
+      "blurb": "Documented roster from Rare to Divine sorted by tier, role, element and rarity, with status labels."
     },
     {
-      "section": "Animals",
-      "path": "/animals",
-      "title": "41+ animals",
-      "blurb": "Named animals across 8 zones with rarities"
+      "section": "Modes",
+      "path": "/modes",
+      "title": "Game modes",
+      "blurb": "Story battles, raids to ABYSS, World Boss, Boss Rush, Elemental Rush, Secret Boss, Infinite Mode and duels."
     },
     {
-      "section": "Zones",
-      "path": "/zones",
-      "title": "Eight zones",
-      "blurb": "All eight zones in progression order"
+      "section": "Pets",
+      "path": "/pets",
+      "title": "Pets and Beast Eggs",
+      "blurb": "Hatching, shinies, bag limits from the store record, and what is still unverified."
     },
     {
-      "section": "Instruments",
-      "path": "/instruments",
-      "title": "20 instruments",
-      "blurb": "Luck-boosting instruments for animal wakes"
-    },
-    {
-      "section": "Overview",
-      "path": "/how-to-play",
-      "title": "How to play",
-      "blurb": "The loop, controls, rarities and offline cash in order"
+      "section": "Guilds",
+      "path": "/guilds",
+      "title": "Guild systems",
+      "blurb": "Guild boss, weekly quests and guild shop as named on the listing, plus what is not yet documented."
     },
     {
       "section": "About",
       "path": "/about",
       "title": "About this guide",
-      "blurb": "What this guide covers and how its figures are dated"
+      "blurb": "Scope, how figures are dated, and where game or account problems belong."
     },
     {
       "section": "About",
       "path": "/privacy",
       "title": "Privacy policy",
-      "blurb": "Data handling, installed scripts and effective date"
+      "blurb": "Data handling, scripts, and links to Roblox (effective 7 December 2026)."
     },
     {
       "section": "About",
       "path": "/contact",
-      "title": "Contact",
-      "blurb": "Where guide feedback and game help go"
+      "title": "Contact and in-game help",
+      "blurb": "Where guide feedback goes and where Roblox/account/purchase problems must go instead."
     }
   ],
   "officialSources": [
     {
       "label": "Official game page",
-      "url": "https://www.roblox.com/games/122281262593872/Wake-Up-An-Animal"
+      "url": "https://www.roblox.com/games/127888232241302/Anime-Pixel-Legends"
+    },
+    {
+      "label": "FairsGames group",
+      "url": "https://www.roblox.com/groups/52278791"
     }
   ]
 }

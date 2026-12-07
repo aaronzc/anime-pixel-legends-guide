@@ -20,15 +20,15 @@ const BACKUP = join(process.cwd(), ".nav-negative-backup.html");
 const EXPECTED_PRIMARY = [
   "/",
   "/codes",
+  "/wiki",
   "/game-passes",
-  "/badges",
-  "/how-to-play",
-  "/animals",
-  "/zones",
-  "/instruments",
+  "/heroes",
+  "/modes",
+  "/pets",
+  "/guilds",
 ];
 const EXPECTED_MORE = [];
-const EXPECTED_WEDGE = ["/codes", "/game-passes", "/badges"];
+const EXPECTED_WEDGE = ["/codes", "/wiki", "/game-passes"];
 
 if (!existsSync(TARGET)) {
   console.error("out/index.html missing — run the build first");
@@ -157,7 +157,7 @@ const cases = [
       mutatePrimary(html, (inner) => {
         const home = inner.match(/<a\b[^>]*href=["']\/["'][\s\S]*?<\/a>/i);
         const wedge = inner.match(/<a\b[^>]*href=["']\/codes["'][\s\S]*?<\/a>/i);
-        const task = inner.match(/<a\b[^>]*href=["']\/how-to-play["'][\s\S]*?<\/a>/i);
+        const task = inner.match(/<a\b[^>]*href=["']\/heroes["'][\s\S]*?<\/a>/i);
         if (!home || !wedge || !task) throw new Error("fixture anchors missing");
         const swapped = inner
           .replace(wedge[0], "WEDGE")
@@ -167,13 +167,13 @@ const cases = [
       }),
     expectPrimary: [
       "/",
-      "/how-to-play",
+      "/heroes",
+      "/wiki",
       "/game-passes",
-      "/badges",
       "/codes",
-      "/animals",
-      "/zones",
-      "/instruments",
+      "/modes",
+      "/pets",
+      "/guilds",
     ],
     expectError: /wedge/i,
   },
@@ -192,13 +192,13 @@ const cases = [
       }),
     expectPrimary: [
       "/",
-      "/game-passes",
+      "/wiki",
       "/codes",
-      "/badges",
-      "/how-to-play",
-      "/animals",
-      "/zones",
-      "/instruments",
+      "/game-passes",
+      "/heroes",
+      "/modes",
+      "/pets",
+      "/guilds",
     ],
     expectError: /wedge/i,
   },

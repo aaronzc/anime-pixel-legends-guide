@@ -1,5 +1,5 @@
 /**
- * Offline lastmod gate for Wake Up An Animal Guide.
+ * Offline lastmod gate for Anime Pixel Legends Guide.
  *
  * English-only v1: manifest == declared SITEMAP_LAST_MODIFIED == ROUTES table
  * == sitemap, exactly the contract's expected_public_urls (11), every URL on the
@@ -13,7 +13,7 @@ import { spawnSync } from "node:child_process";
 const ROOT = resolve(process.cwd());
 const MANIFEST = join(ROOT, "src/generated/sitemap-lastmod.json");
 const SITEMAP = join(ROOT, "out/sitemap.xml");
-const BUILD_DAY = "2026-12-05";
+const BUILD_DAY = "2026-12-07";
 const TODAY = process.env.SITEMAP_TODAY || BUILD_DAY;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -155,7 +155,8 @@ withCopy(
   (dir) => {
     const p = join(dir, "src/generated/sitemap-lastmod.json");
     const m = JSON.parse(readFileSync(p, "utf8"));
-    delete m.routes["/badges"];
+    // Add a route to the manifest that is NOT in the declared route table.
+    m.routes["/badges"] = "2026-12-07";
     writeFileSync(p, JSON.stringify(m, null, 2));
   },
   /manifest routes .* != declared/,
@@ -166,9 +167,13 @@ withCopy(
   (dir) => {
     const p = join(dir, "src/lib/routes.ts");
     const src = readFileSync(p, "utf8");
+    // Drift the /codes route lastmod so it differs from the manifest.
     writeFileSync(
       p,
-      src.replace(/(path: "\/zones"[^}]*?lastmod: ")\d{4}-\d{2}-\d{2}/, "$12026-11-20"),
+      src.replace(
+        /(path: "\/codes"[^}]*?lastmod: ")\d{4}-\d{2}-\d{2}/,
+        "$12026-11-20",
+      ),
     );
   },
   /route table .* != declared/,

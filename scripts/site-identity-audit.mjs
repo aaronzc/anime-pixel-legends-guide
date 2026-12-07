@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse, parseFragment } from "parse5";
 
-export const NAME = "Wake Up An Animal Guide";
+export const NAME = "Anime Pixel Legends Guide";
 
 function iconVersionFromSite(cwd) {
   const src = readFileSync(join(cwd, "src/lib/site.ts"), "utf8");

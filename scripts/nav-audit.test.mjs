@@ -5,15 +5,15 @@ import { auditNavigation } from "./nav-audit.mjs";
 const PRIMARY = [
   "/",
   "/codes",
+  "/wiki",
   "/game-passes",
-  "/badges",
-  "/how-to-play",
-  "/animals",
-  "/zones",
-  "/instruments",
+  "/heroes",
+  "/modes",
+  "/pets",
+  "/guilds",
 ];
 const MORE = [];
-const WEDGE = ["/codes", "/game-passes", "/badges"];
+const WEDGE = ["/codes", "/wiki", "/game-passes"];
 const OPTS = {
   expectedPrimaryHrefs: PRIMARY,
   expectedMoreHrefs: MORE,
@@ -23,12 +23,12 @@ const OPTS = {
 const LABELS = [
   "Home",
   "Codes",
+  "Wiki",
   "Game Passes",
-  "Badges",
-  "How to Play",
-  "Animals",
-  "Zones",
-  "Instruments",
+  "Heroes",
+  "Modes",
+  "Pets",
+  "Guilds",
 ];
 
 function primaryAnchors(hrefs = PRIMARY, labels = LABELS, hrefAttr = (h) => `href="${h}"`) {
@@ -347,14 +347,14 @@ test("shipped continuous three-wedge prefix passes", () => {
   assert.deepEqual(r.primaryLinks.map((l) => l.href).slice(0, 4), [
     "/",
     "/codes",
+    "/wiki",
     "/game-passes",
-    "/badges",
   ]);
 });
 
 test("wedge entirely missing fails", () => {
-  const hrefs = ["/", "/codes", "/badges", "/how-to-play"];
-  const labels = ["Home", "Codes", "Badges", "How to Play"];
+  const hrefs = ["/", "/codes", "/modes", "/heroes"];
+  const labels = ["Home", "Codes", "Modes", "Heroes"];
   const r = audit(
     orderPage(hrefs, labels),
     {

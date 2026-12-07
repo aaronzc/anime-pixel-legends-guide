@@ -1,17 +1,17 @@
 {
   "_status": "source",
   "common": {
-    "siteName": "Wake Up An Animal Guide",
-    "siteShort": "Wake Up An Animal",
-    "defaultTitle": "Wake Up An Animal on Roblox — Codes, Passes, Badges & Animals",
-    "defaultDescription": "A player guide to Wake Up An Animal on Roblox: working codes, all eight game passes with live prices, every badge with official award counts, and the animals and zones to chase.",
+    "siteName": "Anime Pixel Legends Guide",
+    "siteShort": "Anime Pixel Legends Guide",
+    "defaultTitle": "Anime Pixel Legends on Roblox — Codes, Wiki, Heroes and Passes",
+    "defaultDescription": "A player guide to Anime Pixel Legends on Roblox: dated codes, all eight game passes with live prices, the 90-documented hero roster, and every boss mode the UPD3 listing names.",
     "primaryNavLabel": "Primary",
     "languageSwitcherAria": "Language",
     "afterThis": "After this",
     "faqHeading": "FAQ",
-    "footerBlurb": "Independent fan guide for the Roblox game by FixEyeGames.",
+    "footerBlurb": "Independent fan guide for the Roblox game by FairsGames.",
     "footerCopyright": "© {year} {siteName}",
-    "footerSources": "Figures come from the official Roblox listing, badge and store records and public player reports, checked on the dates shown.",
+    "footerSources": "Figures come from the official Roblox listing, store records and public player reports, checked on the dates shown.",
     "footer": {
       "guidesAria": "Footer guides",
       "guidesHeading": "Guides",
@@ -21,35 +21,35 @@
       "siteHeading": "Site",
       "labels": {
         "/codes": "Codes",
+        "/wiki": "Wiki",
         "/game-passes": "Game Passes",
-        "/badges": "Badges",
-        "/how-to-play": "How to Play",
-        "/animals": "Animals",
-        "/zones": "Zones",
-        "/instruments": "Instruments",
+        "/heroes": "Heroes",
+        "/modes": "Modes",
+        "/pets": "Pets",
+        "/guilds": "Guilds",
         "/about": "About",
         "/privacy": "Privacy",
         "/contact": "Contact",
         "official:play": "Official game page",
-        "official:group": "FixEyeGames group"
+        "official:group": "FairsGames group"
       }
     },
     "notFound": {
-      "title": "Page not found — Wake Up An Animal Guide",
+      "title": "Page not found — Anime Pixel Legends Guide",
       "h1": "Page not found",
       "body": "This URL is not part of the guide. Use the header navigation or start from the home page.",
-      "home": "Wake Up An Animal Guide home"
+      "home": "Anime Pixel Legends Guide home"
     }
   },
   "nav": {
     "/": "Home",
     "/codes": "Codes",
+    "/wiki": "Wiki",
     "/game-passes": "Game Passes",
-    "/badges": "Badges",
-    "/how-to-play": "How to Play",
-    "/animals": "Animals",
-    "/zones": "Zones",
-    "/instruments": "Instruments",
+    "/heroes": "Heroes",
+    "/modes": "Modes",
+    "/pets": "Pets",
+    "/guilds": "Guilds",
     "/about": "About",
     "/privacy": "Privacy",
     "/contact": "Contact"
@@ -57,17 +57,54 @@
   "data": {
     "media": {
       "homeHero": {
-        "alt": "Promotional art from the official Wake Up An Animal Roblox listing"
+        "alt": "Promotional art from the official Anime Pixel Legends Roblox listing"
       },
       "gameIcon": {
-        "alt": "Wake Up An Animal game icon from the official Roblox listing"
+        "alt": "Anime Pixel Legends game icon from the official Roblox listing"
+      },
+      "listingHero": {
+        "alt": "Promotional art from the official Anime Pixel Legends Roblox listing showing the UPD3 hero lineup"
+      },
+      "promoAwaken": {
+        "alt": "Promotional art showing hero awakening from the official Anime Pixel Legends listing"
+      },
+      "promoSecrets": {
+        "alt": "Promotional art showing secrets and modes from the official Anime Pixel Legends listing"
+      },
+      "promoGuild": {
+        "alt": "Promotional art showing guilds from the official Anime Pixel Legends listing"
+      },
+      "pass-2100116130": {
+        "alt": "INSTANT CREST ROLL game pass icon"
+      },
+      "pass-2094393419": {
+        "alt": "2x DROPS game pass icon"
+      },
+      "pass-2074504677": {
+        "alt": "SKIP SUMMON ANIMATION game pass icon"
+      },
+      "pass-2075542770": {
+        "alt": "MORE PET STORAGE game pass icon"
+      },
+      "pass-2075980738": {
+        "alt": "BIGGER BAG game pass icon"
+      },
+      "pass-2075380687": {
+        "alt": "2x SPEED game pass icon"
+      },
+      "pass-2075926651": {
+        "alt": "VIP game pass icon"
+      },
+      "pass-2079236311": {
+        "alt": "HATCH ALL game pass icon"
       }
     },
     "labels": {
       "copy": "Copy",
       "copied": "Copied",
-      "active": "active",
-      "reported": "reported",
+      "active": "Active",
+      "reported": "Reported",
+      "disputed": "Disputed",
       "forSale": "For sale",
       "notForSale": "Not for sale",
       "recordCreated": "Record created",
@@ -79,28 +116,32 @@
         "official": "official",
         "community": "community",
         "single-report": "single report",
+        "single_report": "single report",
         "community-single": "single report",
         "community-two": "community",
-        "active": "active",
-        "reported": "reported"
-      }
+        "disputed": "disputed",
+        "active": "Active",
+        "reported": "Reported",
+        "confirmed": "Confirmed"
+      },
+      "recordUpdated": "Record updated"
     }
   },
   "pages": {
     "/": {
       "meta": {
-        "title": "Wake Up An Animal on Roblox — Codes, Passes, Badges & Animals",
-        "description": "A player guide to Wake Up An Animal on Roblox: working codes, all eight game passes with live prices, every badge with official award counts, and the animals and zones to chase.",
-        "h1": "Wake Up An Animal Guide"
+        "title": "Anime Pixel Legends on Roblox — Codes, Wiki, Heroes and Passes",
+        "description": "A player guide to Anime Pixel Legends on Roblox: dated codes, all eight game passes with live prices, the 90-documented hero roster, and every boss mode the UPD3 listing names.",
+        "h1": "Anime Pixel Legends Guide"
       },
       "blocks": [
         {
           "t": "hero",
           "kicker": "Independent player guide to {gameName} on Roblox by {creator}",
-          "lead": "Wake Up An Animal is a Roblox incremental simulator about waking sleeping animals with a musical blast. Train Breath at the fans, throw so the wave reaches the field, collect the animals that join you, and spend the Cash they earn on the instruments and pen space that push you toward the next zone. This guide keeps the live tables the game does not put in one place: every working code, all eight passes with their store prices, and each official badge with its award count.",
+          "lead": "Anime Pixel Legends is a Roblox turn-based RPG about summoning anime-inspired pixel heroes, building a team and pushing through story battles, raids and repeatable boss modes. The game listing promises 90+ heroes from Rare up to Secret and Divine, and the store sells eight passes that accelerate the collection. This guide keeps the tables the game does not put in one place: a dated codes table that reports the disagreement between its sources, all eight passes with live store prices, the complete documented hero roster, and a page for each battle system the UPD3 listing names.",
           "actions": [
             {
-              "label": "Working codes",
+              "label": "Dated codes",
               "href": "/codes"
             },
             {
@@ -139,7 +180,7 @@
             },
             {
               "t": "checked",
-              "text": "Live counters read from the official Roblox record on {gamesDate}. They move minute by minute in the live game; this is the dated reading, not a feed.",
+              "text": "Live counters read from the official Roblox record on {checkedDate}. They move minute by minute in the live game; this is the dated reading, not a feed.",
               "links": [
                 {
                   "label": "Official game page",
@@ -157,11 +198,11 @@
             {
               "t": "features",
               "items": [
-                "**Codes:** {activeCodeCount} strings are active on {codesDate}. `{activeCode}` pays {activeCodeReward}; `{snowyCode}` grants {snowyReward} and is the one row whose reward rests on a single report. The full table, the redemption path and the failure cases are on [codes](/codes).",
-                "**Passes:** the store lists {passCount} game passes, all for sale. The cheapest is {cheapestPass} at R${cheapestPassPrice}; the biggest luck bundle is x8 LUCK at R${x8LuckPrice}. Prices and exact effects are on [game passes](/game-passes).",
-                "**Badges:** the game carries {badgeCount} official badges. {badgeTopName} sits at a {badgeTopRate} lifetime award share and {badgeWallName} at {badgeWallRate}; the counts, the created stamps and the honest reading of both are on [badges](/badges).",
-                "**Animals and zones:** the listing promises {animalCount} animals across {zoneCount} zones, with Rare, Secret and Rainbow families. The named rows players report, and the mechanics behind the dark silhouettes, are on [animals](/animals) and [zones](/zones).",
-                "**Instruments:** the listing promises {instrumentCount} instruments that boost Luck. What Luck changes, what it does not change and the upgrade order players report are on [instruments](/instruments)."
+                "**Codes:** {codeCount} strings are tracked on {codesDate}. {activeCodeCount} are reported active, {disputedCodeCount} are disputed after the UPD3 milestone drop, and {expiredCodeCount} are confirmed expired. The full table, the redemption path and the failure cases are on [codes](/codes).",
+                "**Passes:** the store lists {passCount} game passes, {passForSaleCount} of them for sale between R${cheapestPassPrice} and R${dropsPrice}. The developer's own effect text sits beside each price on [game passes](/game-passes).",
+                "**Heroes:** the listing promises 90+ heroes from Rare up to Secret and Divine, and the documented roster below covers {heroCount} units across six rarities on [heroes](/heroes).",
+                "**Modes:** the listing names nine battle systems, from auto or manual story fights to raids up to ABYSS, the global World Boss, Boss Rush, Elemental Rush, a secret boss, Infinite Mode, live duels and a guild boss on [modes](/modes).",
+                "**Pets and guilds:** hatch pets and Beast Eggs, hunt for shinies, and use the guild boss, weekly quests and guild shop. The limits the store documents and the cells that stay unpublished are on [pets](/pets) and [guilds](/guilds)."
               ]
             }
           ]
@@ -173,21 +214,21 @@
           "parts": [
             {
               "t": "p",
-              "text": "Every card opens one task page. If you are new, read the overview first; if you are mid-run, jump straight to the table you need."
+              "text": "Every card opens one task page. The overview explains the loop; the tables answer a single question each, with the date the numbers were checked."
             },
             {
               "t": "cards",
               "items": [
                 {
-                  "kicker": "How to play",
-                  "title": "The loop, controls and systems",
-                  "body": "What the game is, the wake-and-collect loop in order, the run limits, and every system the listing names.",
-                  "href": "/how-to-play"
+                  "kicker": "Overview",
+                  "title": "The loop, systems and UPD3",
+                  "body": "What the game is, the summon-to-raid loop in order, the run rules and every element the listing names.",
+                  "href": "/wiki"
                 },
                 {
                   "kicker": "Codes",
-                  "title": "The codes that work today",
-                  "body": "Both active strings, the reward each one grants, the five-step Shop path and what to try when the box rejects a code.",
+                  "title": "The strings worth trying today",
+                  "body": "Seven active rows with their Gems, Ore and Crest Rolls, nine disputed rows, the redemption path and the failure cases.",
                   "href": "/codes"
                 },
                 {
@@ -197,69 +238,30 @@
                   "href": "/game-passes"
                 },
                 {
-                  "kicker": "Badges",
-                  "title": "Every badge with its award count",
-                  "body": "Five official rows, each with its unlock line, lifetime award share, past-day count and created stamp.",
-                  "href": "/badges"
+                  "kicker": "Heroes",
+                  "title": "The 90-documented roster",
+                  "body": "Every documented hero sorted by tier, role, element and rarity, with the awakening note and the status label.",
+                  "href": "/heroes"
                 },
                 {
-                  "kicker": "Animals",
-                  "title": "Rarities and the collection",
-                  "body": "The 41+ promise, the rarity families, the named animals players report and how the dark silhouettes work.",
-                  "href": "/animals"
+                  "kicker": "Modes",
+                  "title": "Every battle system named",
+                  "body": "Story fights, raids to ABYSS, the global World Boss, rushes, the secret boss, Infinite Mode and duels.",
+                  "href": "/modes"
                 },
                 {
-                  "kicker": "Zones",
-                  "title": "All eight zones in order",
-                  "body": "What is official about the zone line, the named community rows, and the Breath progression advice.",
-                  "href": "/zones"
+                  "kicker": "Pets",
+                  "title": "Beast Eggs, shinies and bag limits",
+                  "body": "What the store documents about pet slots and hatching, and the gaps that stay unpublished.",
+                  "href": "/pets"
                 },
                 {
-                  "kicker": "Instruments",
-                  "title": "Luck and the music shop",
-                  "body": "The 20-instrument promise, what Luck changes, the honest gap in public naming and the upgrade order.",
-                  "href": "/instruments"
-                },
-                {
-                  "kicker": "About",
-                  "title": "What this guide is",
-                  "body": "Scope, the date model, ownership, and where game, account and purchase problems actually belong.",
-                  "href": "/about"
+                  "kicker": "Guilds",
+                  "title": "Boss, weekly quests and shop",
+                  "body": "The three guild features the listing names, what is documented about each, and what is still unknown.",
+                  "href": "/guilds"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "loop",
-          "title": "The loop in one screen",
-          "parts": [
-            {
-              "t": "p",
-              "text": "A session starts in the open field. Hold E at a fan to train Breath, then throw: the wake blast travels only as far as your Breath allows, and every sleeping animal it reaches joins the pen and starts earning Cash. Cash buys the next instrument for Luck and the next pen slot for capacity; Breath buys distance, and distance is what opens the next zone. The listing says animals keep earning even while you are offline, so a long break is not wasted time.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "figure",
-              "media": "homeHero",
-              "caption": "Promotional art from the official Roblox listing — listing art, not a gameplay screenshot."
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "The loop is deliberately short, and the long game is collection rather than a finish line: the listing sets {animalCount} animals across {zoneCount} zones as the promise, and the rarest finds are described there as 1-in-trillions odds. The [how to play](/how-to-play) page lays the same loop out step by step for a first session."
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "what-this-is",
-          "title": "What this guide is",
-          "parts": [
-            {
-              "t": "p",
-              "text": "This is a fan-made reference for one game: place `{placeId}` by the {creator} group. Volatile blocks carry the date they were checked, official records are labelled official, community rows say community or single report, and every table renders the rows its headline count claims. Start with [how to play](/how-to-play) for orientation, then use the tables when you need a code, a price or a badge number."
             }
           ]
         },
@@ -267,20 +269,16 @@
           "t": "after",
           "links": [
             {
-              "label": "How to play",
-              "href": "/how-to-play"
-            },
-            {
               "label": "Codes",
               "href": "/codes"
             },
             {
-              "label": "Game passes",
-              "href": "/game-passes"
+              "label": "Wiki overview",
+              "href": "/wiki"
             },
             {
-              "label": "Badges",
-              "href": "/badges"
+              "label": "Game passes",
+              "href": "/game-passes"
             }
           ]
         }
@@ -288,33 +286,68 @@
     },
     "/codes": {
       "meta": {
-        "title": "Wake Up An Animal Codes (December 2026)",
-        "description": "The Wake Up An Animal codes working as of 4 December 2026, what each one grants, how to redeem them in the Shop, and what to try when the box rejects one.",
-        "h1": "Wake Up An Animal Codes"
+        "title": "Anime Pixel Legends Codes (December 2026)",
+        "description": "Anime Pixel Legends codes checked 7 December 2026: seven reported working, nine disputed after the UPD3 milestone drop, what each pays in Gems, Ore and Crest Rolls, and how to redeem them.",
+        "h1": "Anime Pixel Legends Codes"
       },
       "blocks": [
         {
           "t": "title",
-          "kicker": "Working codes checked 4 December 2026",
-          "lead": "Two strings are live on {codesDate}: {activeCode} and {snowyCode}. Each row below gives the reward the reports agree on, the date the string was first reported, and the caveats that belong to that specific reward. The official listing itself prints no codes, so the table is built from dated public reports and labelled accordingly."
+          "kicker": "Checked {codesDate} · UPD3",
+          "lead": "The listing itself prints no code strings; it points players to the developer's Discord for codes. The rows below are tracked from dated public reports, and each carries its own status. Seven are reported active, nine are disputed because one dated list still shows them paying while another dated list reports they stopped on 2–3 December 2026, and none has been confirmed dead by two independent sources. Redeem them in game and treat a disputed row as possibly finished."
         },
         {
           "t": "section",
-          "id": "codes",
-          "title": "The codes and what they grant",
+          "id": "summary",
+          "title": "What the table tracks",
           "parts": [
             {
               "t": "p",
-              "text": "Copy a code with the button beside it, then paste it into the code box exactly as shown. A row counts as active here only when two or more independent dated reports agree on the same string; the reward note under each row says how solid that reward is on its own.",
+              "text": "Sixteen rows are tracked on {codesDate}: {activeCodeCount} reported active, {disputedCodeCount} disputed and {expiredCodeCount} confirmed expired. A row counts as active only when a dated report names the exact string; the four two-source rows and the three single-report rows are both shown below, with the single-report rows labelled Reported rather than Active."
+            },
+            {
+              "t": "stats",
+              "spacing": "mt-4",
+              "items": [
+                {
+                  "label": "Tracked rows",
+                  "value": "{codeCount}"
+                },
+                {
+                  "label": "Reported active",
+                  "value": "{activeCodeCount}"
+                },
+                {
+                  "label": "Disputed",
+                  "value": "{disputedCodeCount}"
+                },
+                {
+                  "label": "Confirmed expired",
+                  "value": "{expiredCodeCount}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "working-codes",
+          "title": "The codes reported active",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Copy a code with the button beside it, then paste it into the code box exactly as shown. A trailing exclamation mark or a capital letter is part of the string. Confirmed rows show Active; a row that rests on one dated report shows Reported, which means it is worth trying but has not been matched by a second list.",
               "spacing": "mt-2"
             },
             {
               "t": "data",
-              "kind": "codes",
-              "caption": "Wake Up An Animal codes with rewards and status",
+              "kind": "activeCodes",
+              "caption": "Anime Pixel Legends active codes with rewards and first-reported dates",
               "headers": [
                 "Code",
-                "Reward",
+                "Gems",
+                "Ore",
+                "Crest Rolls",
                 "Status",
                 "First reported"
               ]
@@ -322,28 +355,86 @@
             {
               "t": "p",
               "spacing": "mt-3",
-              "text": "The {activeCode} Cash figure is consistent across reports, while one tracker puts the Breath part higher on a trained account; treat 192 as the reported floor rather than a fixed payout. {snowyCode} is confirmed as a working string by {snowyConfirmations} reports, but only one states the reward, which is why its row carries a single-report note and the prompt to verify the throw in game."
+              "text": "The four two-source rows are 20KCCU, MAINT, JUSTICEFORCRYUX! and Sorryreset!. The three single-report rows are 40KCCU, 30KCCU and THANKYOUCCU!. Try the last three first if any active code refuses: they are the newest additions and the ones most likely to change at the next check."
             },
             {
               "t": "checked",
-              "text": "Code strings and rewards checked {codesDate}."
+              "text": "Code strings, rewards and statuses checked {codesDate}."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "combined-payout",
+          "title": "What the seven active rows add up to",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Taken together, the seven active rows pay {activeGems} Gems, {activeOre} Ore and {activeCrestRolls} Crest Rolls. Those totals are the sum of the reward cells in the table above, not a separate estimate. Redeeming all seven on one account is the fastest free start a new player can make."
+            },
+            {
+              "t": "stats",
+              "spacing": "mt-4",
+              "items": [
+                {
+                  "label": "Gems",
+                  "value": "{activeGems}"
+                },
+                {
+                  "label": "Ore",
+                  "value": "{activeOre}"
+                },
+                {
+                  "label": "Crest Rolls",
+                  "value": "{activeCrestRolls}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "disputed",
+          "title": "The disputed codes",
+          "parts": [
+            {
+              "t": "p",
+              "text": "These nine rows are disputed. One dated public list still shows them paying, while another dated 7 December 2026 reports they stopped paying on 2–3 December 2026 when the milestone codes went live. The table keeps both readings instead of silently dropping the rows; try them, then check the table date again.",
+              "spacing": "mt-2"
+            },
+            {
+              "t": "data",
+              "kind": "disputedCodes",
+              "caption": "Anime Pixel Legends disputed codes with rewards and status",
+              "headers": [
+                "Code",
+                "Gems",
+                "Ore",
+                "Crest Rolls",
+                "Status",
+                "First reported"
+              ]
+            },
+            {
+              "t": "p",
+              "spacing": "mt-3",
+              "text": "Verify each disputed row in game before planning around it. A disputed code that pays nothing is behaving exactly as the newer report describes, and it does not mean your account is broken."
             }
           ]
         },
         {
           "t": "section",
           "id": "expired",
-          "title": "Expired codes",
+          "title": "Confirmed-expired codes",
           "parts": [
             {
               "t": "p",
-              "text": "No code has been reported dead as of 4 December 2026. That is a dated statement about the reports read for this table, not a promise that every string will work forever: a seasonal code can stop working after its event closes, and this block will gain a row on the next check if a report confirms one has died.",
-              "spacing": "mt-2"
+              "text": "No code has been confirmed dead by two independent sources as of {codesDate}. That is a dated statement about this check, not a promise that every string lives forever: a code can stop paying after its milestone passes, and this block will gain a row when a second source confirms one has died."
             },
             {
               "t": "p",
               "spacing": "mt-3",
-              "text": "The count is explicit: {activeCodeCount} active and {expiredCodeCount} expired rows at this check. If the box refuses {activeCode} or {snowyCode} today, work through the failure cases below before assuming the code is gone."
+              "text": "The count is explicit in the table above: {activeCodeCount} active, {disputedCodeCount} disputed and {expiredCodeCount} confirmed expired. The nine disputed rows are the ones most likely to become the first confirmed-expired rows at the next check."
             }
           ]
         },
@@ -354,7 +445,7 @@
           "parts": [
             {
               "t": "p",
-              "text": "The redemption path is short, but it is not in the open field: the box sits at the bottom of the Shop. The five steps below are the ordered route from the Roblox game page to the reward landing.",
+              "text": "The redemption path sits inside the game, not on this page. The five steps below are the ordered route from the Roblox game page to the reward banner.",
               "spacing": "mt-2"
             },
             {
@@ -364,7 +455,7 @@
             {
               "t": "p",
               "spacing": "mt-3",
-              "text": "Redeem one code at a time and wait for the confirmation before starting the next. If the reward does not appear, rejoin the server once before treating the code as broken — a lagging session can deliver late."
+              "text": "Redeem one code at a time and wait for the confirmation before starting the next. If the reward does not appear, rejoin the server once before treating the code as broken."
             }
           ]
         },
@@ -375,7 +466,7 @@
           "parts": [
             {
               "t": "p",
-              "text": "Most rejections are input problems rather than dead codes. These are the five cases worth ruling out first, in the order that usually finds the answer.",
+              "text": "Most rejections are input problems rather than dead codes. These are the four cases worth ruling out first.",
               "spacing": "mt-2"
             },
             {
@@ -387,17 +478,12 @@
         {
           "t": "section",
           "id": "purpose",
-          "title": "What the codes are actually for",
+          "title": "What the rewards are for",
           "parts": [
             {
               "t": "p",
-              "text": "Cash and Breath feed two different bottlenecks. Cash buys instruments, which raise Luck, and pen space, which lets more animals earn at once; Breath is the range stat, and range is what lets a throw reach a farther field. A code that pays both therefore shortens the early grind on two fronts at once, but neither reward replaces playing the loop: the Cash is a nudge toward your first instrument, and the Breath is a head start on the training you would do at the fans anyway.",
+              "text": "Gems and Ore are the currencies the store itself prices against: VIP pays a 25% gems bonus and a 500-gem gift, so gems are the income stat the paid rows accelerate. Crest Rolls tie to the listing's crest system, the same system the instant-roll pass compresses into one tap. Spend the free rewards on the things that lower a bottleneck you can already feel, rather than buying a pass to solve a problem you have not met.",
               "spacing": "mt-2"
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "If you have not bought anything yet, spend the code Cash before spending Robux. The [game passes](/game-passes) page shows which paid luck effects stack with the free throw, and the [instruments](/instruments) page explains why Luck changes rarity rather than reach."
             }
           ]
         },
@@ -405,309 +491,117 @@
           "t": "after",
           "links": [
             {
-              "label": "Game passes",
+              "label": "Game passes — INSTANT CREST ROLL",
               "href": "/game-passes"
             },
             {
-              "label": "Animals",
-              "href": "/animals"
+              "label": "Hero roster",
+              "href": "/heroes"
             },
             {
-              "label": "Instruments",
-              "href": "/instruments"
+              "label": "Wiki overview",
+              "href": "/wiki"
             }
           ]
         }
       ]
     },
-    "/game-passes": {
+    "/wiki": {
       "meta": {
-        "title": "Wake Up An Animal Game Passes: Prices and What to Buy First",
-        "description": "All eight Wake Up An Animal game passes with live Robux prices, exactly what each one does, which to buy first, and what free play already covers.",
-        "h1": "Wake Up An Animal Game Passes"
+        "title": "Anime Pixel Legends Wiki: Loop, Systems and UPD3",
+        "description": "What Anime Pixel Legends is and how the loop runs: summoning, rarities, awakening, raids to ABYSS, the global World Boss, guilds, pets, trading and offline rewards.",
+        "h1": "Anime Pixel Legends Wiki"
       },
       "blocks": [
         {
           "t": "title",
-          "kicker": "Store records checked 5 December 2026",
-          "lead": "The game lists {passCount} game passes and every one is for sale on {passesDate}. The table below keeps the developer's own effect text verbatim beside the live Robux price, because the difference between a luck pass and a Breath pass decides whether it is worth buying at all. All prices are store records from this check; confirm them in the in-game store before paying.",
-          "spacing": "mt-2"
+          "kicker": "Overview · UPD3 listing read {checkedDate}",
+          "lead": "{gameName} is a Roblox {genreSlash} by {creator}. You summon anime-inspired pixel heroes, build a team, and push through story battles, raids and repeatable boss modes. The listing carries the [UPD3] label in its title, and the store record for the place was updated on {gameUpdated}. This page is the map: it explains the loop, the run rules and every system the official listing names, then points you to the table for each one."
         },
         {
           "t": "section",
-          "id": "passes",
-          "title": "All eight game passes",
+          "id": "at-a-glance",
+          "title": "At a glance",
           "parts": [
             {
-              "t": "data",
-              "kind": "passes",
-              "caption": "Wake Up An Animal game passes with live Robux prices",
-              "headers": [
-                "Pass",
-                "Price (R$)",
-                "What it does",
-                "Sale status"
-              ]
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "The Winter Pass row carries its own record date, {winterCreated}, because that is when the store created the product. A pass record date is not a patch date, so treat it as the moment the item appeared in the store rather than as the date of a game update."
-            },
-            {
-              "t": "checked",
-              "text": "Prices, descriptions and sale states read from the official store record on {passesDate}."
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "limits",
-          "title": "What each pass does not do",
-          "parts": [
-            {
-              "t": "p",
-              "text": "Three boundaries matter more than the headline numbers, and all three come from the official text rather than from player guesswork.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "features",
-              "spacing": "mt-3",
+              "t": "stats",
               "items": [
-                "**Luck passes raise rarity, not range.** x2, x4 and x8 LUCK multiply the luck on every throw; none of them extends the wake blast. Range is Breath, so a luck pass cannot reach an animal that sits outside your Breath radius.",
-                "**x2 Cash doubles money, not luck.** The text says double money from every animal. It raises the income of what you already own and does nothing to the rarity of the next wake-up.",
-                "**The Winter Pass only matters with SNOWY animals.** It doubles Snowflakes from SNOWY animals and raises the SNOWY chance in snowstorms from 10% to 25%. Outside a snowstorm, or without SNOWY animals in play, the value is the snow trail rather than the economy."
-              ]
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "bundles",
-          "title": "Bundle arithmetic",
-          "parts": [
-            {
-              "t": "p",
-              "text": "The luck passes are sold as separate products, so the first decision is whether stacking the two cheaper tiers beats the top tier. The rows show x2 LUCK at R${x2LuckPrice} and x4 LUCK at R${x4LuckPrice}; buying both costs R${luckComboPrice} in total and gives the same 8x multiplier as the single x8 LUCK product at R${x8LuckPrice}. The combination saves R${luckComboSaving} at these prices, but it means two purchases instead of one.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "VIP is a different shape of value: R${vipPrice} bundles a free x1000 LUCK throw each day, +20% money and the gold tag. That once-a-day throw is far larger than the x8 multiplier on its own, but it is one throw per day rather than a permanent multiplier on every throw, so it suits a player who logs in regularly more than one who plays in long occasional sessions. The [instruments](/instruments) page shows how these paid luck effects stack with the free luck you earn in game."
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "The cheapest first purchase on the store today is {cheapestPass} at R${cheapestPassPrice}. If your only goal is to speed up the early loop, that is the lowest entry point; if you have not redeemed {activeCode} yet, do that first because the code Cash costs nothing and moves you toward the same first instrument."
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "free-play",
-          "title": "What happens if you buy nothing",
-          "parts": [
-            {
-              "t": "p",
-              "text": "Free play reaches the whole collection. The listing sets {animalCount} animals across {zoneCount} zones and prints no paid-only zone or animal; passes scale how quickly you get there rather than unlocking a separate map. Breath still trains at the fans, Cash still accumulates from the pen, and instruments still come from the in-game music shop. A free account progresses on the same loop as a paying one, only more slowly at the luck and income multipliers.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "That makes the purchase question a speed question, not an access question. Buy a pass when the bottleneck you feel in play matches its effect: luck passes when the same common animals keep appearing, x2 Cash when income stalls, x2 BREATH when the next field sits just out of reach. Advice, not a rule printed by the game."
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "confirm",
-          "title": "Confirm the price before buying",
-          "parts": [
-            {
-              "t": "p",
-              "text": "Robux prices shown here are store records checked on {passesDate}. The in-game store is the authority at the moment of purchase: open it, read the price on the row you intend to buy, and compare it with this table before confirming. A sale, a bundle change or a regional price display can make the live store differ from a dated record, and the page will move its check date the next time the records are read.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "Nothing on this page is a purchase link and no price here can charge an account. Purchases happen only inside Roblox after you confirm them there."
-            }
-          ]
-        },
-        {
-          "t": "after",
-          "links": [
-            {
-              "label": "Codes first — free rewards",
-              "href": "/codes"
-            },
-            {
-              "label": "Badges — Zone Collector as the long goal",
-              "href": "/badges"
-            },
-            {
-              "label": "Instruments and luck",
-              "href": "/instruments"
-            }
-          ]
-        }
-      ]
-    },
-    "/badges": {
-      "meta": {
-        "title": "Wake Up An Animal Badges: Award Counts and Win Rates",
-        "description": "The five official Wake Up An Animal badges with each award count, lifetime win rate and unlock condition, read from the Roblox badge records on 5 December 2026.",
-        "h1": "Wake Up An Animal Badges"
-      },
-      "blocks": [
-        {
-          "t": "title",
-          "kicker": "Official badge records read 5 December 2026",
-          "lead": "The game carries {badgeCount} official badges, and each row below is a direct read of the Roblox badge record: the unlock line, the lifetime award count, the award share, the past-day count and the created stamp. Rows are sorted from the most-awarded badge down, so the top of the table is the step almost every player reaches and the bottom is the wall.",
-          "spacing": "mt-2"
-        },
-        {
-          "t": "section",
-          "id": "records",
-          "title": "The five official badges",
-          "parts": [
-            {
-              "t": "p",
-              "text": "An award count is the number of players who have ever earned that badge, not the number who are playing now. The share column is the badge API's own award rate measured from 0 to 1 — 0.919 means about 91.9% of players ever earned the badge — and the created stamp is when the badge record itself appeared. Read a row left to right: who it is for, how many reached it, how rare that is across the lifetime of the game, how many earned it in the past day, and when the record began.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "data",
-              "kind": "badges",
-              "caption": "Wake Up An Animal official badges with award counts and lifetime award shares",
-              "headers": [
-                "Icon",
-                "Badge",
-                "Unlock condition",
-                "Times awarded",
-                "Lifetime award share",
-                "Past day",
-                "Created"
+                {
+                  "label": "Place",
+                  "value": "{placeId}"
+                },
+                {
+                  "label": "Universe",
+                  "value": "{universeId}"
+                },
+                {
+                  "label": "Developer",
+                  "value": "{creator} (group {groupId})"
+                },
+                {
+                  "label": "Servers",
+                  "value": "{maxPlayers} players"
+                },
+                {
+                  "label": "Created",
+                  "value": "{gameCreated}"
+                },
+                {
+                  "label": "Listing update",
+                  "value": "{gameUpdated}"
+                }
               ]
             },
             {
               "t": "p",
-              "spacing": "mt-3",
-              "text": "The lifetime award share is the badge API's own percentage for how many players ever reached the badge. It is not your odds per throw, not a per-zone drop chance, and not a measure of how likely the next wake-up is to be rare; those are separate game mechanics. A badge with a high share simply means a large slice of all players have earned it at some point."
+              "text": "The game runs on {maxPlayers}-player servers and uses the {avatar} avatar type. The live counters on the home page are a dated reading from the official record; the facts on this page come from the listing description and store records checked {checkedDate}.",
+              "spacing": "mt-3"
             },
             {
-              "t": "checked",
-              "text": "Badge records and award counts read from the official Roblox badge API on {badgesDate}."
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "reading",
-          "title": "Reading the numbers",
-          "parts": [
-            {
-              "t": "p",
-              "text": "The funnel is steep and the two ends tell the story. {badgeTopName} sits at a {badgeTopRate} lifetime award share, which is about as close to universal as a badge gets: waking the first animal is the step the game is built around. {badgeWallName} sits at {badgeWallRate}, roughly one player in eight, and it is the real long game: finding every animal of a single zone in the Animal Index asks for a complete set rather than one lucky wake-up.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "The Frozen Kingdom badge proves a zone name that the rest of the public record leaves unnamed: its unlock line says 'Reach the Frozen Kingdom, zone 5.' That makes zone 5 the one numbered zone with an official name attached, and it is why the [zones page](/zones) can label one row official while the others stay community rows."
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "Between those ends, Legendary Find and Giant Waker mark the rarity chase, while Frozen Kingdom marks distance. If you are deciding what to chase next, the answer depends on which row is still missing: distance for the zone badge, breadth for the collector badge. The [animals page](/animals) explains the Index side of that collection."
-            }
-          ]
-        },
-        {
-          "t": "after",
-          "links": [
-            {
-              "label": "Zones",
-              "href": "/zones"
-            },
-            {
-              "label": "Animals",
-              "href": "/animals"
-            }
-          ]
-        }
-      ]
-    },
-    "/how-to-play": {
-      "meta": {
-        "title": "How to Play Wake Up An Animal: Loop, Controls and Systems",
-        "description": "What Wake Up An Animal is, how the wake-and-collect loop runs, and which controls, rarities and offline earnings a first-session player needs to know.",
-        "h1": "How to Play Wake Up An Animal"
-      },
-      "blocks": [
-        {
-          "t": "title",
-          "kicker": "First-session overview · checked {checkedDate}",
-          "lead": "A first session needs four things: the fan that trains Breath, the throw that wakes animals, the pen that turns them into Cash, and the music shop that turns Cash into Luck. This page puts those in order, then lists every system the official listing names so a new player knows what the HUD and the shop are actually for.",
-          "spacing": "mt-2"
-        },
-        {
-          "t": "section",
-          "id": "what-it-is",
-          "title": "What the game is",
-          "parts": [
-            {
-              "t": "p",
-              "text": "**{gameName}** is a Roblox incremental simulator published by the [{creator}]({groupUrl}) group, place ID `{placeId}` and universe `{universeId}`. The official record files it under {genreSlash}, opens servers of {maxPlayers} players, and uses R15 avatars. It is free to play. The listing describes the fantasy plainly: play instruments, wake amazing animals, train Breath to reach farther, and grow a collection.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "chip",
-              "media": "gameIcon",
-              "caption": "The game icon from the official Roblox listing."
+              "t": "figure",
+              "media": "listingHero",
+              "caption": "Promotional art from the official Roblox listing, read {checkedDate}."
             }
           ]
         },
         {
           "t": "section",
           "id": "core-loop",
-          "title": "The core loop, in order",
+          "title": "The core loop",
           "parts": [
             {
               "t": "p",
-              "text": "The loop is one chain, repeated with bigger numbers each pass. Run it in this order and the early game stops feeling like guesswork.",
-              "spacing": "mt-2"
+              "text": "The loop is short enough to learn in one session and long enough to keep feeding the same currencies back into your team."
             },
             {
               "t": "steps",
-              "spacing": "mt-3",
+              "spacing": "mt-4",
               "items": [
-                "**Train Breath at the fans.** Hold E at a fan in the field to build the Breath stat. Breath sets how far your wake blast reaches.",
-                "**Throw so the blast reaches a sleeping animal.** The wave wakes animals inside its range; an animal outside the range stays asleep no matter how many throws you make.",
-                "**Let the woken animals join and earn Cash.** The listing says animals earn Cash even while you are offline, so the pen keeps working between sessions.",
-                "**Spend Cash on instruments and pen space.** Instruments raise Luck, which changes the rarity of what you wake, and pen space decides how many animals earn at once.",
-                "**Push Breath farther to open the next zone.** New zones are distance, not a menu unlock: the next field is beyond the reach of your current Breath."
+                "Summon heroes and roll crests. The listing puts 90+ heroes on the table, from Rare all the way up to Secret and Divine, and crests sit beside heroes as the roll layer the store also sells shortcuts for.",
+                "Build a team from the roster. Roles, elements and rarities matter because later modes ask you to bring a team that can survive longer fights, not just hit harder.",
+                "Fight story battles. The listing says battles can run auto or manual, and manual play lets you fire your ultimates yourself instead of waiting for the game to spend them.",
+                "Gear up and awaken. The listing names awakening and gear as the progression steps after a summon lands, and raids are where players report the awakening materials dropping.",
+                "Push repeatable modes. Raids, the global World Boss, Boss Rush, Elemental Rush, the secret boss and Infinite Mode keep paying gear, drops and currency once story progress slows down.",
+                "Feed the side systems back in. Pets and Beast Eggs, trading and the Auction House, duels, and guild work all sit around the same account and the same roster rather than replacing it."
               ]
             }
           ]
         },
         {
           "t": "section",
-          "id": "rules",
-          "title": "Run rules and limits",
+          "id": "rules-and-limits",
+          "title": "Rules and limits worth knowing",
           "parts": [
             {
               "t": "features",
-              "spacing": "mt-2",
+              "spacing": "mt-4",
               "items": [
-                "**Server size is {maxPlayers} players.** The official record caps a server at five, so the field is shared with a small group rather than a crowd.",
-                "**There is no published ending.** The listing sets collection as the goal: grow the collection and become the best. Treat the endgame as completing the Index, not reaching a final screen.",
-                "**The promise is {animalCount} animals across {zoneCount} zones.** Those are the developer's own numbers, and they are the scale to plan around.",
-                "**Progress is persistent and offline.** Cash keeps accruing from the pen while you are away, so returning after a break does not reset the loop.",
-                "**The rarest finds are described as 1-in-trillions odds.** That is a listing claim about the top of the rarity table, not a published per-throw chance."
+                "**Raid speed is fixed.** The 2x SPEED pass unlocks 2x and 3x battle speed in fights, but the store text excludes raids — raids keep their own speed.",
+                "**A Mythic summon still plays its cutscene.** SKIP SUMMON ANIMATION skips summon animations, but the Mythic cutscene still plays. The pass is a toggle in the summon menu.",
+                "**Bag limits are split by type.** BIGGER BAG adds 250 gear slots for a total of 500 gear slots. MORE PET STORAGE adds 100 pet slots for a total of 200 pet slots. Gear and pets do not share one cap.",
+                "**HATCH ALL is not on sale.** The store record lists HATCH ALL with the effect “Hatch every egg that is ready with one tap”, but the pass is not for sale in the store record checked {passesDate}.",
+                "**Codes redeem once per Roblox account.** A code that worked on your account will not pay again on the same account. The redemption path and failure cases live on the [codes page](/codes).",
+                "**Offline rewards exist.** The listing says you earn rewards even while you are offline. The exact offline payout is not published in the store records, so this page does not put a number on it."
               ]
             }
           ]
@@ -718,64 +612,73 @@
           "title": "Every system the listing names",
           "parts": [
             {
+              "t": "p",
+              "text": "Each line below is a system named by the official listing or the official store text. Where a detail is not published, the linked page says so plainly."
+            },
+            {
               "t": "features",
-              "spacing": "mt-2",
+              "spacing": "mt-4",
               "items": [
-                "**Animals:** the collectibles. They sleep in the field, wake when the blast reaches them, and earn Cash in the pen.",
-                "**Zones:** {zoneCount} fields in a line outward from the starter field, each reached by more Breath rather than by a paid unlock.",
-                "**Instruments:** {instrumentCount} instruments that boost Luck. The listing frames them as the music side of the game and the main Luck upgrade.",
-                "**Breath:** the range stat, trained at fans. It decides whether a throw can reach a distant animal at all.",
-                "**Luck:** the rarity stat, raised by instruments and by paid luck passes. It changes what you wake, not how far the wave travels.",
-                "**Cash and offline earnings:** the currency animals produce, including while you are offline. It buys instruments and pen capacity.",
-                "**Rarity families:** Rare, Secret and Rainbow on the listing, with Legendary appearing in the badge wording 'Wake up a Legendary animal or rarer.'",
-                "**Badges:** {badgeCount} official records tracking first wake-up, rarity finds, distance, giants and a complete zone collection."
+                "**Heroes (90+).** The listing promises 90+ heroes from Rare up to Secret and Divine. The documented roster on this guide covers {heroCount} heroes and marks every row as a single report. See [Heroes](/heroes).",
+                "**Rarity ladder.** The listing names Rare, Secret and Divine as the ends of the ladder; the store pass text also names Mythic. The documented roster uses Rare, Epic, Legendary, Mythic, Secret and Divine.",
+                "**Awakening.** The listing tells players to awaken their heroes. Awakening materials are reported to drop from named raids, but the exact material per hero is not published in a dated official table. See [Heroes](/heroes).",
+                "**Gear and bags.** Gear is the equipment layer around the roster. The store records document the base and upgraded bag limits: 250 gear slots by default, 500 with BIGGER BAG. See [Game Passes](/game-passes).",
+                "**Crests.** The listing says you roll crests. Codes can pay Crest Rolls and the INSTANT CREST ROLL pass rolls hundreds at once and keeps the best one. See [Codes](/codes) and [Game Passes](/game-passes).",
+                "**Raids (to ABYSS).** The listing names raid bosses with difficulty up to ABYSS. Raids also keep their own speed even when the 2x SPEED pass is active. See [Modes](/modes).",
+                "**World Boss.** The listing names a global World Boss that every server fights together. See [Modes](/modes).",
+                "**Boss Rush.** Named by the listing as a repeatable boss mode. The run format and rewards are not published in official store text. See [Modes](/modes).",
+                "**Elemental Rush.** Named by the listing as a repeatable boss mode. The element rules and rewards are not published in official store text. See [Modes](/modes).",
+                "**Secret Boss.** Named by the listing; the 2x DROPS pass text also names the secret boss as a source of equipment drops. See [Modes](/modes).",
+                "**Infinite Mode.** Named by the listing as an endless mode. Wave rewards and reset rules are not published in official store text. See [Modes](/modes).",
+                "**Guilds.** The listing names a guild boss, weekly quests and a guild shop. The numbers behind those features are not published. See [Guilds](/guilds).",
+                "**Pets, Beast Eggs and shinies.** The listing names pet hatching, Beast Eggs and shiny hunting. Store text documents the pet bag limit. See [Pets](/pets).",
+                "**Trading and Auction House.** The listing says you can trade with friends or sell in the Auction House. Fees, limits and listing rules are not published in the store records used here.",
+                "**Duels.** The listing says you can challenge other players to live duels. Ranking and reward rules are not published in the store records used here. See [Modes](/modes).",
+                "**Auto or manual battles.** The listing says battles can run auto or manual and that you can fire your ultimates yourself.",
+                "**Offline rewards.** The listing says you earn rewards even while you are offline. The payout formula is not published.",
+                "**Codes.** The listing points players to the developer's Discord for codes. This guide tracks the dated public rows on the [Codes](/codes) page."
               ]
             }
           ]
         },
         {
           "t": "section",
-          "id": "next",
+          "id": "where-next",
           "title": "Where to go next",
           "parts": [
             {
-              "t": "p",
-              "text": "Each task page takes one part of the loop deeper. The six links below cover every task page on the site.",
-              "spacing": "mt-2"
-            },
-            {
               "t": "links",
-              "spacing": "mt-3",
+              "spacing": "mt-4",
               "items": [
                 {
                   "label": "Codes",
                   "href": "/codes",
-                  "body": "the two live strings, their rewards and the exact redemption path."
+                  "body": "The dated code table, redemption path and the disputed rows."
                 },
                 {
                   "label": "Game passes",
                   "href": "/game-passes",
-                  "body": "all eight passes with live prices and what each one actually changes."
+                  "body": "All eight passes, live Robux prices and the developer's own effect text."
                 },
                 {
-                  "label": "Badges",
-                  "href": "/badges",
-                  "body": "the five official records with award counts and the honest reading."
+                  "label": "Heroes",
+                  "href": "/heroes",
+                  "body": "The 90-documented roster with rarity, role, element and tier."
                 },
                 {
-                  "label": "Animals",
-                  "href": "/animals",
-                  "body": "the 41+ promise, the rarity families and the named collection rows."
+                  "label": "Modes",
+                  "href": "/modes",
+                  "body": "Every battle mode the listing names, from raids to duels."
                 },
                 {
-                  "label": "Zones",
-                  "href": "/zones",
-                  "body": "the eight-zone line, the named community rows and Breath progression."
+                  "label": "Pets",
+                  "href": "/pets",
+                  "body": "Beast Eggs, shinies and the bag limits the store documents."
                 },
                 {
-                  "label": "Instruments",
-                  "href": "/instruments",
-                  "body": "what the 20 instruments do, what Luck changes and the upgrade order."
+                  "label": "Guilds",
+                  "href": "/guilds",
+                  "body": "The guild boss, weekly quests and guild shop, plus the gaps that stay unknown."
                 }
               ]
             }
@@ -793,90 +696,158 @@
               "href": "/game-passes"
             },
             {
-              "label": "Animals",
-              "href": "/animals"
+              "label": "Heroes",
+              "href": "/heroes"
             }
           ]
         }
       ]
     },
-    "/animals": {
+    "/game-passes": {
       "meta": {
-        "title": "Wake Up An Animal Animals: Rarities and the Collection",
-        "description": "How animals, rarities and the Animal Index work in Wake Up An Animal: the 41+ animals the game promises, the named ones players report, and the Secret and Rainbow families.",
-        "h1": "Wake Up An Animal Animals"
+        "title": "Anime Pixel Legends Game Passes: Prices and What to Buy First",
+        "description": "All eight Anime Pixel Legends game passes with live Robux prices from the store record, the developer's own effect text, and which ones to buy first.",
+        "h1": "Anime Pixel Legends Game Passes"
       },
       "blocks": [
         {
           "t": "title",
-          "kicker": "Collection notes checked {factsDate}",
-          "lead": "The official frame is simple: {animalCount} animals across {zoneCount} zones, with Rare, Secret and Rainbow named on the listing and the rarest finds described as 1-in-trillions odds. What the listing does not print is the animal list itself. This page keeps the official frame, the named rows public reports agree on, and the gaps between them clearly apart.",
-          "spacing": "mt-2"
+          "kicker": "Store record checked {passesDate}",
+          "lead": "The {gameName} store lists {passCount} game passes. {passForSaleCount} are for sale right now, priced from R${cheapestPassPrice} to R${dropsPrice}, and {passNotForSaleCount} is listed but not for sale. The table below keeps the developer's own effect text next to each live price so you can compare what you actually get before spending Robux."
         },
         {
           "t": "section",
-          "id": "official-frame",
-          "title": "The official frame",
+          "id": "pass-table",
+          "title": "All eight passes",
           "parts": [
             {
               "t": "p",
-              "text": "The listing promises {animalCount} animals across {zoneCount} unique zones and names three rarity families: Rare, Secret and Rainbow. A fourth word appears in the official badge record: Legendary Find unlocks with the line “Wake up a Legendary animal or rarer.” The wording places Legendary above Rare, but the listing does not publish the full rarity ladder or the odds for each family, so this guide does not invent one.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "What the game does say is that the top of the table is extreme: 1-in-trillions odds for the rarest finds. Treat that as the developer's description of the rarest tier rather than a number you can plan a session around."
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "named",
-          "title": "Named animals public reports agree on",
-          "parts": [
-            {
-              "t": "p",
-              "text": "The table lists only animals that a public report names. A dash means the report does not place the animal in a zone or does not state a rarity; those cells stay empty rather than estimated. Every row is community or single report, never official, because the listing does not publish an animal list.",
-              "spacing": "mt-2"
+              "text": "Prices below come from the Roblox store record read on {passesDate}. Re-confirm the price in the in-game store before buying, because store records can change after this check."
             },
             {
               "t": "data",
-              "kind": "namedAnimals",
-              "caption": "Named Wake Up An Animal animals with zone, rarity and report status",
+              "kind": "passes",
+              "caption": "Anime Pixel Legends game passes",
               "headers": [
-                "Animal",
-                "Zone",
-                "Rarity",
+                "Pass",
+                "Price (R$)",
+                "What it does",
                 "Status"
-              ]
+              ],
+              "spacing": "mt-4"
             },
             {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "Verify each community or single-report row in game before treating it as a fixed fact; the Status column records how many dated public reports named the animal."
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "Income figures are deliberately absent from the table. Players report incomes that span from a few dollars a second to trillions a second, but each figure comes from one player's single playthrough and depends on their instruments, pen and playtime. Treat any per-second number you see elsewhere as one run's result, not a stat of the animal, and verify it in your own pen."
+              "t": "checked",
+              "text": "Store record checked {passesDate}. The effect text is the developer's own store description."
             }
           ]
         },
         {
           "t": "section",
-          "id": "silhouette",
-          "title": "The silhouette mechanic",
+          "id": "what-passes-do-not-do",
+          "title": "What each pass does not do",
           "parts": [
             {
               "t": "p",
-              "text": "Community reports describe an unknown animal as a dark silhouette in the field until you wake one, which is why a new zone looks emptier than it is. The first wake-up reveals the animal and adds it to the Animal Index. Completing every animal of one zone in the Index is the condition for the Zone Collector badge, the rarest of the five official records at a {badgeWallRate} lifetime award share.",
-              "spacing": "mt-2"
+              "text": "The store text sets the limits. Reading those limits matters more than the name on the button."
+            },
+            {
+              "t": "features",
+              "spacing": "mt-4",
+              "items": [
+                "**2x SPEED excludes raids.** The pass unlocks 2x and 3x battle speed in fights, but raids keep their own speed. Buying it does not speed up raid clears.",
+                "**SKIP SUMMON ANIMATION keeps the Mythic cutscene.** The pass skips summon animations and can be toggled in the summon menu, but a Mythic still plays its cutscene.",
+                "**BIGGER BAG is gear only.** It adds 250 gear bag slots for a total of 500. It does not raise the pet cap.",
+                "**MORE PET STORAGE is pets only.** It adds 100 pet bag slots for a total of 200. It does not raise the gear cap.",
+                "**HATCH ALL is a convenience row, not a purchase right now.** The store record lists the effect as “Hatch every egg that is ready with one tap”, but the pass is not for sale in the record checked {passesDate}.",
+                "**2x DROPS doubles equipment drop chance, not rarity.** The store text says it doubles the chance of every equipment drop in story, raids and the secret boss. It does not say it raises hero rarity, crest quality or summon odds."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "bundle-math",
+          "title": "What the prices add up to",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The numbers below come straight from the table rows on this page."
+            },
+            {
+              "t": "features",
+              "spacing": "mt-4",
+              "items": [
+                "**Cheapest first pair:** {cheapestPass} (R${cheapestPassPrice}) plus {secondCheapestPass} (R${secondCheapestPassPrice}) = R${cheapestFirstPairPrice}. These are the two lowest-priced for-sale entries.",
+                "**All seven for-sale passes together:** R${allForSaleTotal}. That total covers every pass marked For sale in the table and excludes {notForSalePass}, which is not for sale.",
+                "**VIP is the only recurring-income row.** At R${vipPrice} it gives +25% gems from playing, a gift of 500 gems each day, and a gold VIP tag in chat and in raids. The other passes are convenience or capacity purchases.",
+                "**The two R${cheapestPassPrice} rows are the cheapest entries.** {cheapestPass} and {secondCheapestPass} sit at the bottom of the for-sale price range."
+              ]
             },
             {
               "t": "p",
-              "spacing": "mt-3",
-              "text": "The practical consequence is that a silhouette is information rather than decoration: it tells you a slot exists and has not been filled. When a field shows several silhouettes, raising Luck is the lever that changes which one you are likely to reveal, while raising Breath is what lets the throw reach the field at all. The [badges page](/badges) has the full award table, and the [zones page](/zones) covers the distance side."
+              "text": "Which pass is “best” depends on what is slowing you down. The table shows the effect; the choice is yours.",
+              "muted": true,
+              "spacing": "mt-3"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "free-play",
+          "title": "What happens if you buy nothing",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Free play reaches every mode named by the listing. The passes change speed, convenience and storage, not access."
+            },
+            {
+              "t": "features",
+              "spacing": "mt-4",
+              "items": [
+                "**Codes cover the free reward lane.** The active code rows on this guide add up to {activeGems} Gems, {activeOre} Ore and {activeCrestRolls} Crest Rolls. Redeem them before paying for currency convenience. See [Codes](/codes).",
+                "**The bag caps only bite when you fill them.** The store text puts the base caps at 250 gear slots and 100 pet slots. You can play, earn drops and hatch pets until those caps matter to you.",
+                "**Speed and instant rolls are convenience, not gates.** 2x SPEED makes fights faster outside raids, and INSTANT CREST ROLL saves menu time. Neither is required to enter story, raids, the World Boss or duels."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "before-buying",
+          "title": "Before you buy",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Re-confirm the price in the in-game store before buying. The Robux prices on this page are store records checked {passesDate}, and the game can change its store after that check."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "next-steps",
+          "title": "Next steps",
+          "parts": [
+            {
+              "t": "links",
+              "spacing": "mt-4",
+              "items": [
+                {
+                  "label": "Codes",
+                  "href": "/codes",
+                  "body": "Claim the free Gems, Ore and Crest Rolls before spending Robux."
+                },
+                {
+                  "label": "Modes",
+                  "href": "/modes",
+                  "body": "See where 2x DROPS applies: story, raids and the secret boss."
+                },
+                {
+                  "label": "Wiki overview",
+                  "href": "/wiki",
+                  "body": "Read how passes fit into the wider summon, raid and guild loop."
+                }
+              ]
             }
           ]
         },
@@ -884,104 +855,148 @@
           "t": "after",
           "links": [
             {
-              "label": "Zones",
-              "href": "/zones"
+              "label": "Codes",
+              "href": "/codes"
             },
             {
-              "label": "Badges",
-              "href": "/badges"
+              "label": "Modes",
+              "href": "/modes"
+            },
+            {
+              "label": "Wiki overview",
+              "href": "/wiki"
             }
           ]
         }
       ]
     },
-    "/zones": {
+    "/heroes": {
       "meta": {
-        "title": "Wake Up An Animal Zones: All Eight in Order",
-        "description": "Wake Up An Animal hides its animals across eight zones opened by Breath training. What is official about each one, and what players report, checked 5 December 2026.",
-        "h1": "Wake Up An Animal Zones"
+        "title": "Anime Pixel Legends Heroes: Rarities, Roles and the 90-Hero Roster",
+        "description": "The Anime Pixel Legends hero roster as documented on 7 December 2026: 90 units from Rare to Divine, sorted by tier, role, element and rarity, with status labels.",
+        "h1": "Anime Pixel Legends Heroes"
       },
       "blocks": [
         {
           "t": "title",
-          "kicker": "Zone notes checked {factsDate}",
-          "lead": "The official count is {zoneCount} zones, arranged in a line outward from the starter field, with reach set by Breath training. The listing names no zone except through the badge record, so this page keeps the one official name, the community rows, and the empty Breath thresholds visibly apart.",
-          "spacing": "mt-2"
+          "kicker": "Roster documented {factsDate} · 90+ heroes promised",
+          "lead": "The official {gameName} listing promises 90+ heroes from Rare all the way up to Secret and Divine. The store's own pass text also names Mythic. The roster below documents {heroCount} heroes as of {factsDate}. Every row is a single report and should be verified in game before you plan a summon, upgrade or raid team around it."
         },
         {
           "t": "section",
-          "id": "official",
-          "title": "What is official",
+          "id": "roster-scope",
+          "title": "What this roster covers",
           "parts": [
             {
-              "t": "features",
-              "spacing": "mt-2",
-              "items": [
-                "**The count is {zoneCount}.** The listing promises animals across 8 unique zones; this page renders eight as the declared total rather than a discovered subset.",
-                "**Zones sit in a line outward from the starter field.** Distance comes from Breath training, not from a level gate or a pass purchase.",
-                "**Zone 5 is Frozen Kingdom.** The official Frozen Kingdom badge unlocks with 'Reach the Frozen Kingdom, zone 5.', which names one numbered zone outright."
-              ]
+              "t": "p",
+              "text": "This page uses the listing's own rarity promise and a dated public roster that covers {heroCount} heroes. Because the listing promises 90+ heroes, the table below is described as {heroCount} documented heroes against that promise — not as proof that exactly {heroCount} heroes exist in the game forever. New updates can add or change units."
             },
             {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "No public source lists all eight zone names or any Breath threshold for entering one. The table therefore leaves every threshold as not published and marks each row with the strength of the report behind its name."
+              "t": "features",
+              "spacing": "mt-4",
+              "items": [
+                "**Rarity ladder (official frame):** Rare through Secret and Divine are named by the listing. Mythic is named in the store's own pass text. The documented roster uses Rare, Epic, Legendary, Mythic, Secret and Divine.",
+                "**Status label:** every roster row below is a single report. Treat the tier, role, element, skill and note as community-reported values and verify them in game.",
+                "**No stat dump:** this page does not publish HP, ATK or star numbers because the source figures looked derived. The roster keeps the fields that can be compared without guessing hidden maths."
+              ]
             }
           ]
         },
         {
           "t": "section",
-          "id": "named",
-          "title": "Named zone rows",
+          "id": "distribution",
+          "title": "Roster distribution",
           "parts": [
+            {
+              "t": "p",
+              "text": "The counts below are calculated from the rendered roster rows. They add up to {heroCount}."
+            },
             {
               "t": "data",
-              "kind": "namedZones",
-              "caption": "Named Wake Up An Animal zones with report status",
-              "headers": [
-                "Zone",
-                "Number",
-                "Breath threshold",
-                "Status",
-                "What is reported"
-              ]
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "Verify each community or single-report row in game; the Status column records how many dated public reports named the zone, and the empty Number and threshold cells stay empty because no public source fills them."
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "Eternal Frost is the winter zone reports place beyond Cosmic Galaxy, said to hold 12 animals added on {winterDropDate}. That date comes from community reports, not from a patch note: the official pass record shows the Winter Pass created on {winterCreated}, and a pass creation time is not a patch date. Echo Rift is named in one report only, with its placement unestablished, so it stays a single-report row."
+              "kind": "heroDistribution",
+              "caption": "Hero roster distribution",
+              "spacing": "mt-4"
             }
           ]
         },
         {
           "t": "section",
-          "id": "progression",
-          "title": "Progression advice",
+          "id": "roster",
+          "title": "The 90-documented hero roster",
           "parts": [
             {
               "t": "p",
-              "muted": true,
-              "text": "This block is advice from the way the systems interact, not a rule printed by the game.",
-              "spacing": "mt-2"
+              "text": "Use the filters to narrow by name, tier, rarity, role or element. The table shows the documented roster rows in their source order within each tier group."
             },
             {
-              "t": "features",
-              "spacing": "mt-3",
-              "items": [
-                "**Keep training Breath when the same field keeps waking.** If every throw reaches the same animals and nothing new appears, range is the bottleneck; more Luck cannot reach an animal outside the blast.",
-                "**Upgrade the instrument when new rows are all commons.** If the blast already reaches a fresh field but the woken animals stay in the same low rarity band, the bottleneck is rarity, and that is what Luck changes.",
-                "**Alternate the two instead of over-investing in one.** Breath opens the next zone and Luck improves what the current zone gives you; a run that only buys one of them stalls on the other."
-              ]
+              "t": "data",
+              "kind": "heroRoster",
+              "caption": "Anime Pixel Legends hero roster",
+              "headers": [
+                "Hero",
+                "Tier",
+                "Rarity",
+                "Role",
+                "Element",
+                "Skill",
+                "Status"
+              ],
+              "spacing": "mt-4"
             },
             {
               "t": "p",
-              "spacing": "mt-3",
-              "text": "The paid version of the same advice is on [game passes](/game-passes): x2 BREATH is the direct distance purchase at R${x2BreathPrice}, while the LUCK passes change rarity. The [animals page](/animals) covers what a new zone reveals once the blast reaches it."
+              "text": "Single report — verify in game before relying on a row for summons, upgrades or team planning.",
+              "muted": true,
+              "spacing": "mt-3"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "awakening",
+          "title": "Awakening",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The official listing uses one short instruction: “Awaken them”. The store record for SKIP SUMMON ANIMATION also confirms summon cutscenes exist, which fits the same summon-and-upgrade loop. Beyond that, the official store text does not publish a full awakening table."
+            },
+            {
+              "t": "p",
+              "text": "Dated community reports say awakening turns a hero into a stronger form using materials that drop from specific raids. One example names a Twin Devils raid medal. That detail is a single report — verify the required material for the hero you care about in game before farming a raid for it.",
+              "spacing": "mt-3"
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "media": "promoAwaken",
+          "caption": "AWAKEN YOUR HEROES — promotional art from the official listing."
+        },
+        {
+          "t": "section",
+          "id": "next-steps",
+          "title": "Next steps",
+          "parts": [
+            {
+              "t": "links",
+              "spacing": "mt-4",
+              "items": [
+                {
+                  "label": "Modes",
+                  "href": "/modes",
+                  "body": "See the raid, World Boss and rush modes where drops and awaken materials are reported."
+                },
+                {
+                  "label": "Game passes",
+                  "href": "/game-passes",
+                  "body": "Compare INSTANT CREST ROLL and the summon-related passes before spending Robux."
+                },
+                {
+                  "label": "Codes",
+                  "href": "/codes",
+                  "body": "Pick up the free Gems, Ore and Crest Rolls that feed summons and crests."
+                }
+              ]
             }
           ]
         },
@@ -989,118 +1004,310 @@
           "t": "after",
           "links": [
             {
-              "label": "Animals",
-              "href": "/animals"
+              "label": "Modes",
+              "href": "/modes"
             },
             {
-              "label": "x2 BREATH game pass",
+              "label": "Game passes",
+              "href": "/game-passes"
+            },
+            {
+              "label": "Codes",
+              "href": "/codes"
+            }
+          ]
+        }
+      ]
+    },
+    "/modes": {
+      "meta": {
+        "title": "Anime Pixel Legends Modes: Raids, World Boss, Rushes and Duels",
+        "description": "Every battle mode in Anime Pixel Legends: story fights, raids to ABYSS difficulty, the global World Boss, Boss Rush, Elemental Rush, the secret boss, Infinite Mode and duels.",
+        "h1": "Anime Pixel Legends Game Modes"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "kicker": "Named by the UPD3 listing",
+          "lead": "The official {gameName} listing names nine battle systems. This page keeps them in one table so you can see what the listing actually promises, which detail comes from the store text, and which payoff is still not documented as of 7 December 2026. The table says so plainly."
+        },
+        {
+          "t": "section",
+          "id": "mode-table",
+          "title": "The nine named modes",
+          "parts": [
+            {
+              "t": "table",
+              "caption": "Anime Pixel Legends game modes",
+              "headers": [
+                "Mode",
+                "What the official listing says",
+                "What is still not published",
+                "Status"
+              ],
+              "spacing": "mt-4",
+              "rows": [
+                [
+                  "Story battles",
+                  "Fight through the story with auto or manual battles and fire your ultimates yourself.",
+                  "Stage count, chapter rewards and exact energy costs are not published in the store records used here.",
+                  "Official (listing)"
+                ],
+                [
+                  "Raids",
+                  "Team up for raid bosses, up to ABYSS difficulty. Raids keep their own speed even when 2x SPEED is active.",
+                  "Boss rotation, drop tables and awakening-material mapping are not published in official store text.",
+                  "Official (listing)"
+                ],
+                [
+                  "World Boss",
+                  "A global World Boss that every server fights together.",
+                  "Spawn schedule, HP, reward brackets and entry limits are not published.",
+                  "Official (listing)"
+                ],
+                [
+                  "Boss Rush",
+                  "Named by the listing as a boss mode.",
+                  "Run format, wave count and rewards are not published.",
+                  "Official (listing)"
+                ],
+                [
+                  "Elemental Rush",
+                  "Named by the listing as a boss mode.",
+                  "Element rules, modifiers and rewards are not published.",
+                  "Official (listing)"
+                ],
+                [
+                  "Secret Boss",
+                  "A secret boss named by the listing; the 2x DROPS pass text also names it as an equipment-drop source.",
+                  "Location, unlock condition and full drop table are not published.",
+                  "Official (listing + store text)"
+                ],
+                [
+                  "Infinite Mode",
+                  "Named by the listing as an endless mode.",
+                  "Wave rewards, scaling and reset rules are not published.",
+                  "Official (listing)"
+                ],
+                [
+                  "Live duels",
+                  "Challenge other players to live duels.",
+                  "Matchmaking, ranking, seasons and rewards are not published.",
+                  "Official (listing)"
+                ],
+                [
+                  "Guild boss",
+                  "Guild members take a guild boss together (guild feature named by the listing).",
+                  "Boss name, health, mechanics, rewards and reset cadence are not published. See the Guilds page.",
+                  "Official (listing)"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Status reflects the source of the row. All nine mode names come from the official listing or official store text. Any reward, reset, or mechanic detail that the official record does not publish stays marked as not published.",
+              "muted": true,
+              "spacing": "mt-3"
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "media": "promoSecrets",
+          "caption": "UNLOCK SECRETS — promotional art from the official listing."
+        },
+        {
+          "t": "section",
+          "id": "notes",
+          "title": "Reading the table",
+          "parts": [
+            {
+              "t": "features",
+              "spacing": "mt-4",
+              "items": [
+                "**Raids keep their own speed.** The 2x SPEED pass works in fights but the store text excludes raids. Plan raid clears around the raid's own pace.",
+                "**The secret boss matters for drops.** The 2x DROPS pass names story, raids and the secret boss as equipment-drop sources, which makes the secret boss more than a side mention.",
+                "**The guild boss is a guild mode.** The listing names it next to guild weekly quests and the guild shop. The guild page keeps the unknown guild numbers together. See [Guilds](/guilds).",
+                "**Duels are live.** The listing describes duels as live challenges against other players. Matchmaking, ranks and rewards are not published in the store records used here."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "next-steps",
+          "title": "Next steps",
+          "parts": [
+            {
+              "t": "links",
+              "spacing": "mt-4",
+              "items": [
+                {
+                  "label": "Guilds",
+                  "href": "/guilds",
+                  "body": "Read the guild boss, weekly quests and guild shop details the listing names."
+                },
+                {
+                  "label": "Heroes",
+                  "href": "/heroes",
+                  "body": "Check the roster before deciding which units to bring into raids and boss modes."
+                },
+                {
+                  "label": "Game passes",
+                  "href": "/game-passes",
+                  "body": "See which passes affect drops and speed, and where the limits apply."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "after",
+          "links": [
+            {
+              "label": "Guilds",
+              "href": "/guilds"
+            },
+            {
+              "label": "Heroes",
+              "href": "/heroes"
+            },
+            {
+              "label": "Game passes",
               "href": "/game-passes"
             }
           ]
         }
       ]
     },
-    "/instruments": {
+    "/pets": {
       "meta": {
-        "title": "Wake Up An Animal Instruments: Luck and the Music Shop",
-        "description": "The 20 instruments of Wake Up An Animal, what luck actually changes, why instruments do not extend range, and the upgrade order players report.",
-        "h1": "Wake Up An Animal Instruments"
+        "title": "Anime Pixel Legends Pets: Beast Eggs, Shinies and Bag Limits",
+        "description": "How pets work in Anime Pixel Legends: hatching Beast Eggs, hunting shinies, the 100-slot bag the store copy documents, and what players still have to verify in-game.",
+        "h1": "Anime Pixel Legends Pets"
       },
       "blocks": [
         {
           "t": "title",
-          "kicker": "Instrument notes checked {factsDate}",
-          "lead": "The official promise is {instrumentCount} instruments that boost Luck. That is the whole of the official list: the game does not publish the names, prices or the size of each Luck step. This page separates the official sentence, the honest gap, and the upgrade order that public reports describe.",
-          "spacing": "mt-2"
+          "kicker": "Listing and store text checked {checkedDate}",
+          "lead": "The official {gameName} listing names pets in one clear line: hatch pets and Beast Eggs, and hunt for shinies. The store record adds the only hard numbers this guide can prove — the pet bag limit and the HATCH ALL pass effect. Everything else on this page separates those documented facts from the gaps that still need in-game verification."
         },
         {
           "t": "section",
-          "id": "official",
-          "title": "What the instruments do",
+          "id": "official-frame",
+          "title": "What the official sources document",
           "parts": [
             {
-              "t": "p",
-              "text": "The listing says unlock 20 instruments to boost your Luck, and it lists instruments and Breath as separate systems: instruments raise Luck, breathing raises range. In practice, Luck changes the rarity of the animals a wake-up produces, while the wake blast's distance remains a function of Breath. An instrument cannot reach a farther field for you. Community reports describe the same split; verify both effects in game.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "That separation is the reason both stats exist. If instruments extended range, Breath would be redundant after the first shop visit; because they do different jobs, a player can be rich in Luck and still unable to reach the next zone, or have long range and keep waking commons."
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "gap",
-          "title": "The honest gap",
-          "parts": [
-            {
-              "t": "p",
-              "text": "No public source names all {instrumentCount} instruments, and the game itself publishes no instrument list. What reports do describe is the shape of the early shop: the first purchases are wind instruments, bought in an in-game music shop with Cash. A winter drop reportedly added three more instruments alongside three fans and the winter animals. That winter detail is a single community report, labelled as such, and it is not confirmed by an official patch note.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "The gap matters because it rules out a price table. Any list that claims to rank all 20 instruments by name is working from something this guide could not verify. What can be verified is the effect direction and the order in which players say they buy."
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "order",
-          "title": "Upgrade order",
-          "parts": [
-            {
-              "t": "p",
-              "muted": true,
-              "text": "Advice from community practice, not a schedule printed by the game.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "steps",
-              "spacing": "mt-3",
+              "t": "features",
+              "spacing": "mt-4",
               "items": [
-                "**Bank the free Cash first.** Redeem {activeCode} before spending anything; the code Cash is the fastest route to a first instrument and costs no Robux.",
-                "**Buy the first instrument as soon as the shop allows.** The first Luck step matters more than saving for a later one, because it changes every wake-up after it.",
-                "**Alternate Breath and instrument upgrades.** When the blast stops reaching new silhouettes, train Breath; when it reaches them and they are still common, buy Luck.",
-                "**Take the best affordable instrument before a long break.** Offline Cash keeps the pen earning, and a stronger Luck tier applies to the sessions after you return."
+                "**Pets and Beast Eggs are part of the loop.** The listing tells players to hatch pets and Beast Eggs, and to hunt for shinies. That makes pets an official system, not a side rumour.",
+                "**Pet storage starts at 100 slots.** The MORE PET STORAGE pass says “+100 pet bag slots: hold up to 200 pets instead of 100.” That store text documents the base cap (100) and the upgraded cap (200).",
+                "**HATCH ALL is documented but not for sale.** The store record describes HATCH ALL as “Hatch every egg that is ready with one tap.” The same record shows the pass is not for sale as of {passesDate}.",
+                "**Pets and gear use different bags.** MORE PET STORAGE changes pet slots only. BIGGER BAG changes gear slots only (250 base, 500 with the pass)."
+              ]
+            },
+            {
+              "t": "checked",
+              "text": "Checked against the listing and store record on {checkedDate} and {passesDate}."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "gaps",
+          "title": "What is still not published",
+          "parts": [
+            {
+              "t": "p",
+              "text": "No dated public source used for this guide documents the pet system in full detail. The rows below stay explicit so a missing number does not turn into a guessed number."
+            },
+            {
+              "t": "table",
+              "caption": "Pet system gaps",
+              "headers": [
+                "Question",
+                "Status",
+                "What to do"
+              ],
+              "spacing": "mt-4",
+              "rows": [
+                [
+                  "Egg types and where each egg comes from",
+                  "Not published",
+                  "Check the in-game hatch menu."
+                ],
+                [
+                  "Hatch timers and hatch costs",
+                  "Not published",
+                  "Verify in game before planning a grind."
+                ],
+                [
+                  "Shiny rate or shiny method",
+                  "Not published",
+                  "The listing confirms shinies exist; the rate does not have a dated public source."
+                ],
+                [
+                  "Pet bag base cap / upgraded cap",
+                  "Official (store text)",
+                  "100 base, 200 with MORE PET STORAGE (store record)."
+                ],
+                [
+                  "HATCH ALL availability",
+                  "Official (store record)",
+                  "Listed in the store record but not for sale as of the passes check date."
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "If a number is not published, this guide leaves it blank on purpose. Verify pet rates, egg timers and shiny odds in game.",
+              "muted": true,
+              "spacing": "mt-3"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "advice",
+          "title": "Practical advice",
+          "parts": [
+            {
+              "t": "features",
+              "spacing": "mt-4",
+              "items": [
+                "**Redeem codes before buying convenience.** Codes can pay Gems, Ore and Crest Rolls. Use the free rewards first, then decide whether a pass solves a real bottleneck. See [Codes](/codes).",
+                "**Treat the pet bag as a real limit.** The store text documents a 100-slot pet cap. If you hatch often, expect the cap to matter before you see a shiny rate you can trust.",
+                "**Read the pass text, not the name.** MORE PET STORAGE affects pets. BIGGER BAG affects gear. HATCH ALL is not a for-sale shortcut in the current store record. See [Game Passes](/game-passes)."
               ]
             }
           ]
         },
         {
           "t": "section",
-          "id": "passes",
-          "title": "How paid luck stacks",
+          "id": "next-steps",
+          "title": "Next steps",
           "parts": [
             {
-              "t": "p",
-              "text": "The store's luck passes multiply the same stat the instruments raise, and their effect text is quoted here from the official records. VIP adds a separate one-throw boost each day on top of a permanent +20% money effect.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "data",
-              "kind": "passes",
-              "include": [
-                "x2 LUCK",
-                "x4 LUCK",
-                "x8 LUCK",
-                "VIP"
-              ],
-              "caption": "Luck-related game passes with their official effect text",
-              "headers": [
-                "Pass",
-                "Price (R$)",
-                "What it does",
-                "Sale status"
+              "t": "links",
+              "spacing": "mt-4",
+              "items": [
+                {
+                  "label": "Game passes",
+                  "href": "/game-passes",
+                  "body": "Check MORE PET STORAGE, BIGGER BAG and the HATCH ALL store record."
+                },
+                {
+                  "label": "Codes",
+                  "href": "/codes",
+                  "body": "Use free rewards before paying for convenience."
+                },
+                {
+                  "label": "Wiki overview",
+                  "href": "/wiki",
+                  "body": "See where pets sit in the full game loop."
+                }
               ]
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "The x2, x4 and x8 LUCK products stack on the Luck you already have from instruments, so a paid multiplier and a shop instrument are not alternatives; they multiply the same rarity roll. The VIP throw is a single x1000 throw each day, far larger than any permanent multiplier for that one throw. The [game passes](/game-passes) page runs the full bundle arithmetic."
             }
           ]
         },
@@ -1114,6 +1321,163 @@
             {
               "label": "Codes",
               "href": "/codes"
+            },
+            {
+              "label": "Wiki overview",
+              "href": "/wiki"
+            }
+          ]
+        }
+      ]
+    },
+    "/guilds": {
+      "meta": {
+        "title": "Anime Pixel Legends Guilds: Boss, Weekly Quests and Guild Shop",
+        "description": "The guild systems Anime Pixel Legends names on its listing — a guild boss, weekly quests and a guild shop — what is documented about each, and what is still unknown.",
+        "h1": "Anime Pixel Legends Guilds"
+      },
+      "blocks": [
+        {
+          "t": "title",
+          "kicker": "Listing checked {checkedDate}",
+          "lead": "The official {gameName} listing names three guild features in one sentence: guilds with a guild boss, weekly quests and a guild shop. That tells players the system exists. It does not publish the numbers behind it. This page keeps the documented facts and the missing facts in the same place so you can see exactly what is known."
+        },
+        {
+          "t": "section",
+          "id": "official-trio",
+          "title": "The three guild features the listing names",
+          "parts": [
+            {
+              "t": "features",
+              "spacing": "mt-4",
+              "items": [
+                "**Guild boss.** The listing says guild members take a guild boss together. It names the feature, but it does not publish the boss name, health, mechanics or reward table.",
+                "**Weekly quests.** The listing names weekly quests as a guild feature. It does not publish the quest list, reset time, or reward amounts.",
+                "**Guild shop.** The listing names a guild shop. It does not publish the currency name, item list, or prices."
+              ]
+            },
+            {
+              "t": "checked",
+              "text": "Source: the official Roblox listing description read {checkedDate}."
+            },
+            {
+              "t": "p",
+              "text": "All three come from one sentence of the UPD3 listing — guilds with a guild boss, weekly quests and a guild shop — read on 7 December 2026. That sentence is the whole official record: the listing names the features, and the store rows and player reports say nothing more about their numbers. Everything beyond the names on this page is therefore either marked not published or carries a community status.",
+              "spacing": "mt-3"
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "media": "promoGuild",
+          "caption": "BUILD YOUR GUILD — promotional art from the official listing."
+        },
+        {
+          "t": "section",
+          "id": "known-unknown",
+          "title": "Known and still unknown",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The table below is intentionally blunt. A blank number would look like missing work; an invented number would be worse. Every unknown cell stays marked as not published."
+            },
+            {
+              "t": "table",
+              "caption": "Guild facts and gaps",
+              "headers": [
+                "Guild feature",
+                "What the listing confirms",
+                "What is still not published",
+                "Status"
+              ],
+              "spacing": "mt-4",
+              "rows": [
+                [
+                  "Guild boss",
+                  "Guild members take a guild boss together.",
+                  "Boss name, health, mechanics, reward table and reset cadence.",
+                  "Official (listing)"
+                ],
+                [
+                  "Weekly quests",
+                  "Guilds have weekly quests.",
+                  "Quest list, completion targets, reset day/time and rewards.",
+                  "Official (listing)"
+                ],
+                [
+                  "Guild shop",
+                  "Guilds have a guild shop.",
+                  "Currency name, stock, prices and refresh rules.",
+                  "Official (listing)"
+                ],
+                [
+                  "Guild size / creation",
+                  "No guild size or creation detail is published in the listing or store records used here.",
+                  "Member cap, creation cost, ranks and permissions.",
+                  "Not published"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Checked {checkedDate}. If you need a number that is marked not published, verify it in game before planning around it.",
+              "muted": true,
+              "spacing": "mt-3"
+            },
+            {
+              "t": "p",
+              "text": "What you can plan around today: joining or creating a guild is the entry condition for the guild boss — the listing describes members taking it together, and no source describes a solo version. The guild shop is the named place guild rewards get spent, though its stock and prices are not published. Weekly quests are the named cadence hook: the listing promises them on a weekly cycle, which is the only timing fact on this page that is official rather than reported.",
+              "spacing": "mt-3"
+            },
+            {
+              "t": "p",
+              "text": "A practical order for a new player: finish the story onboarding, redeem the dated rows on the codes page, and join any active guild rather than waiting — the weekly quests and shop exist from the first day the guild menu opens, even while their exact payouts stay undocumented. Verify numbers yourself once and note them; the check dates on this page move only when the record is actually read again.",
+              "spacing": "mt-3"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "next-steps",
+          "title": "Next steps",
+          "parts": [
+            {
+              "t": "links",
+              "spacing": "mt-4",
+              "items": [
+                {
+                  "label": "Modes",
+                  "href": "/modes",
+                  "body": "See how the guild boss sits beside the World Boss, raids and other repeatable modes."
+                },
+                {
+                  "label": "Game passes",
+                  "href": "/game-passes",
+                  "body": "Check the store passes that affect drops, speed and storage around guild play."
+                },
+                {
+                  "label": "Wiki overview",
+                  "href": "/wiki",
+                  "body": "Return to the full system map for the game."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "after",
+          "links": [
+            {
+              "label": "Modes",
+              "href": "/modes"
+            },
+            {
+              "label": "Game passes",
+              "href": "/game-passes"
+            },
+            {
+              "label": "Wiki overview",
+              "href": "/wiki"
             }
           ]
         }
@@ -1121,71 +1485,84 @@
     },
     "/about": {
       "meta": {
-        "title": "About This Guide — Wake Up An Animal",
-        "description": "What this independent Wake Up An Animal guide covers, how its figures are dated, and where game or account problems actually belong.",
+        "title": "About This Guide — Anime Pixel Legends Guide",
+        "description": "What this independent Anime Pixel Legends guide covers, how its figures are dated, and where game or account problems actually belong.",
         "h1": "About This Guide"
       },
       "blocks": [
         {
           "t": "title",
-          "lead": "Wake Up An Animal Guide is an independent fan guide to one Roblox game by {creator}. It is written for players, not by the developer, and it holds no account system, no comments and no author persona.",
-          "spacing": "mt-2"
+          "kicker": "Independent fan guide",
+          "lead": "{siteName} is an independent fan guide for {gameName}, a Roblox game by {creator}. It collects the numbers and systems players look up most often — codes, game passes, hero roster, modes, pets and guilds — and puts them next to the date each block was checked."
         },
         {
           "t": "section",
-          "id": "covers",
-          "title": "What the guide covers",
+          "id": "scope",
+          "title": "What this guide covers",
           "parts": [
             {
-              "t": "p",
-              "text": "This guide covers the [codes](/codes) with their rewards and status, all eight [game passes](/game-passes) with live store prices, the five official [badges](/badges) with their award counts, the [how to play](/how-to-play) loop, the [animals](/animals) and rarity families, the [zones](/zones) and the [instruments](/instruments) that raise Luck. It stops there: there is no script page, no tier list and no update log beyond the dated notes folded into those pages.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "The scope is deliberately narrow. One game, place {placeId}, and only the systems a player actually asks about: how to start, what a code gives, what a pass changes, how far the zones go and what the badges measure. If a number is not in a frozen official record or a dated player report, it does not appear."
+              "t": "features",
+              "spacing": "mt-4",
+              "items": [
+                "**Codes.** A dated table of reported active, disputed and confirmed-expired code rows, with the redemption path and failure cases.",
+                "**Game passes.** All eight store passes with live Robux prices, the developer's own effect text, and plain notes on what each pass does not do.",
+                "**Heroes and modes.** A 90-documented hero roster and a table of the battle systems named by the official listing.",
+                "**Pets and guilds.** The parts the official listing and store text document, plus the gaps that are still not published."
+              ]
             }
           ]
         },
         {
           "t": "section",
-          "id": "dates",
+          "id": "how-dated",
           "title": "How figures are dated",
           "parts": [
             {
               "t": "p",
-              "text": "Every volatile block shows the date it was checked. Badge counts, pass prices and live counters come from the official listing and other official Roblox records; animal and zone names that the listing does not publish come from public player reports and are labelled community or single report on the row. A date is a reading, not a promise of a schedule: the page changes when the records are read again, and the stamp moves with it.",
-              "spacing": "mt-2"
+              "text": "Each volatile block shows the date it was checked. Store records and live counters come from official Roblox records. Code rows come from dated public reports and are labelled by status: official, community, single report or disputed. When a number is not published by a source used here, the page says “not published”. Dates are the guide's own record of when each block was read, so a reader can tell whether a figure is current for the update they are playing in."
             },
             {
               "t": "p",
-              "spacing": "mt-3",
-              "text": "Counts are worked out from the payloads at build time, so a headline number always matches the rows under it: {badgeCount} badge rows, {passCount} pass rows, {codeCount} code rows and {zoneCount} official zones. Where two reports disagree, the page keeps both readings or marks the row single report instead of choosing one quietly."
+              "text": "This guide does not promise a refresh cadence. The date on a block is the date that matters.",
+              "spacing": "mt-3"
             }
           ]
         },
         {
           "t": "section",
-          "id": "ownership",
-          "title": "Ownership and corrections",
+          "id": "official-destinations",
+          "title": "Official destinations",
           "parts": [
             {
               "t": "p",
-              "text": "The game, its art, its badge icons and its store records belong to {creator} and Roblox. This guide is a player reference and claims no ownership of them. If a row looks wrong, the check date on its block is the first thing to read; corrections are made when that block is next compared with the official records. A row that cannot be settled keeps its community or single-report label rather than being promoted to fact.",
-              "spacing": "mt-2"
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "problems",
-          "title": "Where game problems belong",
-          "parts": [
+              "text": "For the game itself, use the official Roblox page and the developer group. The listing points players to the developer's Discord for codes, updates and bug reports; that invite lives in the game's Social Links on Roblox, so this guide points there instead of copying an invite URL that can change."
+            },
             {
-              "t": "p",
-              "text": "Game bugs and feature suggestions belong with the developer: use the [{creator} group]({groupUrl}) or the [official game page]({playUrl}). Account, billing and purchase problems belong with [Roblox support](https://en.help.roblox.com/hc/en-us). This guide cannot reset a password, restore a purchase or read an account, and it has no inbox for those requests.",
-              "spacing": "mt-2"
+              "t": "features",
+              "spacing": "mt-4",
+              "items": [
+                "Official game page: {playUrl}",
+                "Developer group: {groupUrl}",
+                "Roblox support: https://en.help.roblox.com/hc/en-us"
+              ]
+            },
+            {
+              "t": "checked",
+              "text": "Game and group links point to the official Roblox destinations.",
+              "links": [
+                {
+                  "label": "Official game page",
+                  "href": "{playUrl}"
+                },
+                {
+                  "label": "FairsGames group",
+                  "href": "{groupUrl}"
+                },
+                {
+                  "label": "Roblox support",
+                  "href": "https://en.help.roblox.com/hc/en-us"
+                }
+              ]
             }
           ]
         }
@@ -1193,83 +1570,82 @@
     },
     "/privacy": {
       "meta": {
-        "title": "Privacy Policy — Wake Up An Animal Guide",
-        "description": "How this Wake Up An Animal fan guide handles visitor data, scripts installed and links to Roblox, effective 5 December 2026.",
+        "title": "Privacy Policy — Anime Pixel Legends Guide",
+        "description": "How this Anime Pixel Legends fan guide handles visitor data, scripts installed and links to Roblox, effective 7 December 2026.",
         "h1": "Privacy Policy"
       },
       "blocks": [
         {
           "t": "title",
-          "lead": "Effective date 5 December 2026. This is a static guide: pages are pre-rendered HTML with no login, no sign-up and no contact form, and the site does not ask you to type anything.",
-          "spacing": "mt-2"
+          "kicker": "Effective 7 December 2026",
+          "lead": "This page describes how {siteName} handles visitor data in the form the site ships today. It is a plain-language summary for a small static guide, not a contract for services the site does not run."
         },
         {
           "t": "section",
-          "id": "stored",
-          "title": "What is stored",
+          "id": "data-handling",
+          "title": "Data handling",
           "parts": [
             {
               "t": "p",
-              "text": "The guide stores nothing about you. There is no account system, no newsletter and no input that submits, so visiting a page does not create a profile or link your browser to a Roblox account. The site sets no cookies of its own and keeps no server-side record of which pages a reader opened.",
-              "spacing": "mt-2"
+              "text": "This guide does not ask you to create an account, does not offer comments, and does not collect payment details. The pages you read are static site files served to your browser."
             },
             {
               "t": "p",
-              "spacing": "mt-3",
-              "text": "Your browser keeps its normal cache of the pages, styles, images and fonts it loaded; clearing that cache in the browser settings removes it. That cache lives on your device, not on this site."
+              "text": "Like most web hosting, the infrastructure that serves the site may process technical request data such as IP address, user agent and the requested URL in server logs. That processing is handled by the hosting and delivery provider, not by a custom account system on this site.",
+              "spacing": "mt-3"
             }
           ]
         },
         {
           "t": "section",
           "id": "scripts",
-          "title": "Scripts on the page",
+          "title": "Scripts and cookies",
           "parts": [
             {
               "t": "p",
-              "text": "The site carries the Google AdSense ownership loader and its ownership meta tag. It is an ownership declaration only: no ad units are placed on any page and Auto ads are off, so no ad slot is served by this deployment. If advertising is enabled, Google and its partners may use cookies to deliver and measure ads, and this notice will change with a new effective date.",
-              "spacing": "mt-2"
+              "text": "The site carries the Google AdSense ownership loader and its ownership meta tag. It is an ownership declaration only: no ad units are placed on any page and Auto ads are off, so no ad slot is served by this deployment. If advertising is enabled, Google and its partners may use cookies to deliver and measure ads, and this notice will change with a new effective date."
             },
             {
               "t": "p",
-              "spacing": "mt-3",
-              "text": "The build runs no analytics: no first-party analytics script is enabled on this deployment at launch. If a page-view counter is added later, this section will name it and the effective date will move. The guide loads no social embeds, no comment widget and no video player."
+              "text": "The code copy button works locally in your browser when you choose to use it. It copies the code string you asked to copy and does not send that action to a first-party analytics endpoint.",
+              "spacing": "mt-3"
             }
           ]
         },
         {
           "t": "section",
-          "id": "hosting",
-          "title": "Hosting",
+          "id": "third-parties",
+          "title": "Third-party links",
           "parts": [
             {
               "t": "p",
-              "text": "The site is served as a static Next.js export from Cloudflare Pages. Each visit requests HTML, styles, images and fonts from that host, and Cloudflare processes those requests — IP address, browser user agent and standard request logs — under its own terms as part of delivering the page. This guide does not receive a visitor-level log from that delivery.",
-              "spacing": "mt-2"
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "outbound",
-          "title": "Links to Roblox",
-          "parts": [
-            {
-              "t": "p",
-              "text": "Outbound links go to roblox.com (the official game page, the FixEyeGames group and Roblox support). Each link opens in a new tab and leaves this site; Roblox applies its own privacy practices to what happens there. This guide does not embed Roblox content or receive data back from those pages.",
-              "spacing": "mt-2"
+              "text": "Outbound links to Roblox, the official game page, the developer group and Roblox support take you to third part services with their own policies. Review those policies on the destination site if you need details about how they handle your data."
             }
           ]
         },
         {
           "t": "section",
           "id": "changes",
-          "title": "Changes to this notice",
+          "title": "Changes",
           "parts": [
             {
               "t": "p",
-              "text": "This notice changes only when the site changes, and each change moves the effective date at the top of the page. The previous text is replaced rather than archived. For anything about data held by Roblox itself, use Roblox's own privacy controls; this guide holds no account data to correct or delete. The [contact page](/contact) lists the official destinations.",
-              "spacing": "mt-2"
+              "text": "If the site adds analytics, ads, accounts or another data-collecting feature, this page should be updated before that feature goes live. The effective date at the top of this page shows the version currently described here."
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "hosting",
+          "title": "Hosting and deployment",
+          "parts": [
+            {
+              "t": "p",
+              "text": "This site is hosted on Cloudflare Pages as a static export; no server-side code, no database and no custom request processing occur beyond the platform's default logging."
+            },
+            {
+              "t": "p",
+              "text": "The ads.txt record (pub-1751212163990879) declares ownership of the publisher account; it serves no ads by itself."
             }
           ]
         }
@@ -1277,88 +1653,80 @@
     },
     "/contact": {
       "meta": {
-        "title": "Contact and In-Game Help — Wake Up An Animal Guide",
-        "description": "Where to send feedback about this guide and where Roblox or Wake Up An Animal account and purchase problems must go instead.",
+        "title": "Contact and In-Game Help — Anime Pixel Legends Guide",
+        "description": "Where feedback about this guide goes, and where Roblox or Anime Pixel Legends account and purchase problems must go instead.",
         "h1": "Contact and In-Game Help"
       },
       "blocks": [
         {
           "t": "title",
-          "lead": "This guide has no contact form and no mailbox. Game, account and purchase problems belong with the developer or with Roblox support, and this page says exactly where each kind of request goes.",
-          "spacing": "mt-2"
+          "kicker": "Guide feedback and official support",
+          "lead": "{siteName} is a small fan guide. It can fix guide text, dates and table mistakes, but it cannot access your Roblox account, restore items, move purchases or change anything inside {gameName}."
         },
         {
           "t": "section",
-          "id": "feedback",
-          "title": "Feedback about the guide",
+          "id": "guide-feedback",
+          "title": "Feedback about this guide",
           "parts": [
             {
               "t": "p",
-              "text": "There is no mailbox yet and no correction form, so the guide cannot receive a message from this page. Corrections happen when a block is next compared with the official records, and the check date printed on that block is the record of when it last moved. Public discussion of the game happens in the Roblox community around the [{creator} group]({groupUrl}), not on this site.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "If a page ever opens a mailbox or a listing channel, this section will say so with a date. Until then, the pages and their dates are the whole service, and there is no address to write to."
+              "text": "There is no mailbox for this guide yet. If you spot a wrong code status, a broken page or a stale figure, the best route is the same public community where the game is discussed: the official Roblox game page and the developer group linked from it. Please include the page URL and the row you think is wrong so the correction can be checked against a dated source."
             }
           ]
         },
         {
           "t": "section",
           "id": "game-help",
-          "title": "Game bugs and suggestions",
+          "title": "Game bugs and account problems",
           "parts": [
             {
-              "t": "p",
-              "text": "Bugs, balance feedback and feature ideas belong to the developer. Use the [{creator} group]({groupUrl}) or the [official game page]({playUrl}); those are the channels the developer runs. Include what you were doing, which zone or animal was involved, and the place ID `{placeId}` if a form asks which game you mean.",
-              "spacing": "mt-2"
+              "t": "features",
+              "spacing": "mt-4",
+              "items": [
+                "**Game bugs and suggestions.** Use the official {gameName} Roblox page and the {creator} group. The listing points players to the developer's Discord for codes, updates and bug reports; the invite is in the game's Social Links on Roblox.",
+                "**Account, billing or moderation issues.** Use Roblox support. We cannot see your account and cannot act on purchases, bans, missing items or login problems.",
+                "**Do not share secrets.** Never send passwords, one-time codes, recovery codes or full payment details to anyone offering to “fix” an account for you."
+              ]
             },
             {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "This guide is not a support desk and cannot forward a report to the developer. It can only describe what the dated records show."
+              "t": "checked",
+              "text": "Official destinations:",
+              "links": [
+                {
+                  "label": "Official game page",
+                  "href": "{playUrl}"
+                },
+                {
+                  "label": "FairsGames group",
+                  "href": "{groupUrl}"
+                },
+                {
+                  "label": "Roblox support",
+                  "href": "https://en.help.roblox.com/hc/en-us"
+                }
+              ]
             }
           ]
         },
         {
           "t": "section",
-          "id": "account",
-          "title": "Account and billing problems",
+          "id": "what-to-include",
+          "title": "What helps a correction",
           "parts": [
             {
               "t": "p",
-              "text": "Password resets, compromised accounts, Robux balances and purchase disputes go to [Roblox support](https://en.help.roblox.com/hc/en-us). This guide cannot read an account, reverse a charge or open a ticket, and it holds no billing information.",
-              "spacing": "mt-2"
-            },
-            {
-              "t": "p",
-              "spacing": "mt-3",
-              "text": "For a purchase made inside Wake Up An Animal, the receipt lives with Roblox, not with this site. Check the transaction in your Roblox account first, then contact Roblox support with the receipt details."
+              "text": "A useful correction names the page, the exact row or sentence, what you saw in game, and the date you saw it. Screenshots help, but the key detail is the date — codes and store records change over time."
             }
           ]
         },
         {
           "t": "section",
-          "id": "wrong-info",
-          "title": "Wrong information on a page",
+          "id": "code-updates",
+          "title": "Code table updates",
           "parts": [
             {
               "t": "p",
-              "text": "Check the date printed on the block first: it tells you when that row was last compared with the official records. The game updates often, so a live reading can be newer than the page. A row labelled community or single report is already flagged as unsettled; treat it as an open question until a dated report settles it.",
-              "spacing": "mt-2"
-            }
-          ]
-        },
-        {
-          "t": "section",
-          "id": "safety",
-          "title": "Safety",
-          "parts": [
-            {
-              "t": "p",
-              "text": "Never send a Roblox password, an account code or a payment detail to anyone who claims to speak for this guide. The guide cannot ask for them and has no way to reach you. Report impersonation of the guide or the developer through Roblox's in-app report tool.",
-              "spacing": "mt-2"
+              "text": "For the latest code status, re-check the dated table on /codes. Codes are checked against public reports on the check date shown; a code that was active on one date may be disputed or expired after the UPD3 milestone."
             }
           ]
         }

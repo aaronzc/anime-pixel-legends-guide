@@ -187,7 +187,7 @@ def table_density(html: str) -> tuple[bool, int]:
     # The threshold is MEASURED, not guessed. On the 2026-11-18 throwaseed export
     # the table-driven pages sat at 0.27-0.33 share (/codes 22 rows, /game-passes
     # 12 rows, /how-to-throw 14 rows) while narrative pages that merely contain a
-    # table sat at 0.03-0.16 (/ 8 rows, /zones 4 rows, /pull-ups 6 rows). 0.25
+    # table sat at 0.03-0.16 (/ 8 rows, /modes 4 rows, /pull-ups 6 rows). 0.25
     # separates the two groups; a row count of 3 keeps a 1-row fact box narrative.
     return share >= 0.25 and rows >= 3, rows
 

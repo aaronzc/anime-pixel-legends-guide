@@ -1,207 +1,256 @@
 #!/usr/bin/env python3
-"""Draw this site's own mark and compose its assets. No game art is used.
+"""Generate the original Anime Pixel Legends Guide mark and icons.
 
-The mark is an amber sunrise arc over a dark indigo field, with a
-sound-note glyph centred above it — geometric, stylised, nothing from
-the Roblox game art.
-
-Outputs:
-    public/mark.png           512x512 source for the favicon builder
-    public/mark.svg           vector version for the header
-    public/favicon.svg        same bytes as mark.svg (icon cache identity)
-    public/icon-96.png        raster icon
-    public/icon-192.png       raster icon
-    public/apple-touch-icon.png
-    public/media/og-card.png  1200x630 social / result card
-
-Run from the repo root:
-    python3 scripts/make-mark-assets.py
+Design (spec §4): geometric gold pixel-star crest with a cyan bolt notch on a
+dark indigo field. No game art, no anime figure. Derived outputs must be
+regenerated from this mark (never copied from a sibling site).
 """
+from __future__ import annotations
+
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBLIC = ROOT / "public"
-MEDIA = PUBLIC / "media"
+PUB = ROOT / "public"
+MEDIA = PUB / "media"
 
-# Colours: dark indigo field, amber sunrise arc, glowing glyph.
-BASE = (18, 12, 38)      # near-black indigo field
-RIM = (82, 72, 132)      # muted rim glow
-GLOW = (252, 186, 56)    # amber sunrise glow
-SCLERA = (255, 250, 236) # pale off-white for note
-IRIS = (252, 186, 56)    # warm amber/iris
-PUPIL = (18, 12, 38)     # matches field
-MUTED = (100, 92, 132)  # muted text/grid
-FOAM = (255, 255, 255)  # accent
-
-FONT_CANDIDATES = [
-    ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-    ("/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-     "/System/Library/Fonts/Supplemental/Arial.ttf"),
-    ("/Library/Fonts/Arial Bold.ttf", "/Library/Fonts/Arial.ttf"),
-]
+INDIGO = (26, 27, 58, 255)
+INDIGO_DEEP = (16, 18, 42, 255)
+INDIGO_MID = (36, 40, 82, 255)
+GOLD = (244, 197, 66, 255)
+GOLD_LIGHT = (255, 228, 130, 255)
+GOLD_DARK = (196, 138, 24, 255)
+CYAN = (74, 224, 215, 255)
+CYAN_DARK = (28, 150, 160, 255)
+WHITE = (245, 245, 250, 255)
 
 
-def _fonts():
-    for bold, reg in FONT_CANDIDATES:
-        if Path(bold).exists() and Path(reg).exists():
-            return bold, reg
-    raise SystemExit("no usable TTF fonts found for OG card text")
-
-
-FONT_BOLD, FONT_REG = _fonts()
-CHECKED = "5 December 2026"
-
-
-def _arc_path(cx: float, cy: float, r: float, start_angle: float, end_angle: float, steps: int = 64):
-    """Generate a series of points for an arc from start_angle to end_angle."""
-    points = []
-    for i in range(steps + 1):
-        a = math.radians(start_angle + (end_angle - start_angle) * i / steps)
-        x = cx + r * math.cos(a)
-        y = cy + r * math.sin(a)
-        points.append((x, y))
-    return points
+def star_points(cx, cy, outer, inner, points=5, rotation=-math.pi / 2):
+    pts = []
+    step = math.pi / points
+    for i in range(points * 2):
+        r = outer if i % 2 == 0 else inner
+        a = rotation + i * step
+        pts.append((cx + math.cos(a) * r, cy + math.sin(a) * r))
+    return pts
 
 
 def draw_mark(size: int) -> Image.Image:
-    """Amber sunrise arc over dark indigo field, with a sound-note glyph."""
-    s = size * 4
-    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    img = Image.new("RGBA", (size, size), INDIGO_DEEP)
     d = ImageDraw.Draw(img)
+    # background field
+    pad = size * 0.06
+    d.rounded_rectangle([pad, pad, size - pad, size - pad], radius=size * 0.16, fill=INDIGO)
+    # subtle inner frame
+    inset = size * 0.12
+    d.rounded_rectangle([inset, inset, size - inset, size - inset], radius=size * 0.1, outline=INDIGO_MID, width=max(1, size // 48))
+    # pixel grid hint (crest pixels) behind star
+    cell = size / 16
+    for gy in range(3, 13):
+        for gx in range(3, 13):
+            if (gx + gy) % 2 == 0:
+                x0 = gx * cell
+                y0 = gy * cell
+                d.rectangle([x0, y0, x0 + cell - 1, y0 + cell - 1], fill=(40, 44, 90, 255))
 
-    # --- dark indigo field (rounded rectangle) ---
-    d.rounded_rectangle([0, 0, s - 1, s - 1], radius=int(s * 0.22), fill=BASE)
+    cx = cy = size / 2
+    outer = size * 0.30
+    inner = size * 0.145
+    pts = star_points(cx, cy - size * 0.01, outer, inner, 5)
 
-    # --- amber sunrise arc: a warm gradient arc in the upper-left ---
-    cx, cy = s * 0.5, s * 0.5
-    arc_r = s * 0.38
-    # draw the arc as a filled sector: many triangles from centre
-    # we'll use a polygon approximation with many spokes
-    arc_start = 135   # pointing up-left
-    arc_end   = 315   # going clockwise down-right, covering 180 degrees
-    # build a fan of triangles from centre to the arc
-    steps = 64
-    for i in range(steps + 1):
-        a1 = math.radians(arc_start + (arc_end - arc_start) * i / steps)
-        a2 = math.radians(arc_start + (arc_end - arc_start) * (i + 1) / steps)
-        # interpolate colour along the arc: amber at start, warm gold at middle, soft orange at end
-        t = i / steps
-        # warm colour ramp: (252,186,56) -> (255,165,0) -> (255,215,0)
-        if t < 0.5:
-            r = int(252 + 3 * (2 * t))
-            g = int(186 - 186 * (2 * t))
-            b = int(56 - 56 * (2 * t))
-        else:
-            t2 = (t - 0.5) * 2
-            r = int(255 - t2 * 50)
-            g = int(165 + t2 * 50)
-            b = int(0 + t2 * 255)
-        color = (r, g, b)
-        # two triangles per step
-        x1 = cx + arc_r * math.cos(a1)
-        y1 = cy + arc_r * math.sin(a1)
-        x2 = cx + arc_r * math.cos(a2)
-        y2 = cy + arc_r * math.sin(a2)
-        d.polygon([cx, cy, x1, y1, x2, y2], fill=color)
+    # star shadow
+    shadow = [(x + size * 0.012, y + size * 0.018) for x, y in pts]
+    d.polygon(shadow, fill=(10, 10, 24, 180))
 
-    # --- sound-note glyph: a simple stylised note ---
-    # Note head: an ellipse at the centre
-    note_head_r = s * 0.13
-    d.ellipse([cx - note_head_r, cy - note_head_r * 1.5, cx + note_head_r, cy + note_head_r * 0.5], fill=IRIS)
+    # star body (gold)
+    d.polygon(pts, fill=GOLD)
+    # inner highlight star
+    inner_pts = star_points(cx, cy - size * 0.01, outer * 0.72, inner * 0.78, 5)
+    d.polygon(inner_pts, fill=GOLD_LIGHT)
+    # core
+    core_pts = star_points(cx, cy - size * 0.01, outer * 0.38, inner * 0.55, 5)
+    d.polygon(core_pts, fill=GOLD)
 
-    # Note stem: a rectangle below the head
-    stem_w = s * 0.025
-    stem_h = s * 0.35
-    d.rectangle([cx - stem_w / 2, cy + note_head_r * 0.5, cx + stem_w / 2, cy + note_head_r * 0.5 + stem_h], fill=IRIS)
+    # pixel-step edge accent on lower-right of star (gives pixel feel)
+    step = size * 0.028
+    bx = cx + size * 0.10
+    by = cy + size * 0.05
+    for i in range(4):
+        x0 = bx + i * step
+        y0 = by + i * step
+        d.rectangle([x0, y0, x0 + step * 0.9, y0 + step * 0.9], fill=GOLD_DARK)
 
-    # Note beam (cross-stroke)
-    beam_w = s * 0.06
-    beam_x1 = cx - beam_w / 2
-    beam_x2 = cx + beam_w / 2
-    beam_y = cy - note_head_r * 1.5 + note_head_r * 0.3
-    d.rectangle([beam_x1, beam_y, beam_x2, beam_y + s * 0.015], fill=IRIS)
+    # cyan bolt notch cutting the star (top-right notch)
+    bolt = [
+        (cx + size * 0.10, cy - size * 0.28),
+        (cx + size * 0.20, cy - size * 0.12),
+        (cx + size * 0.13, cy - size * 0.10),
+        (cx + size * 0.22, cy + size * 0.06),
+        (cx + size * 0.10, cy - size * 0.02),
+        (cx + size * 0.15, cy - size * 0.06),
+    ]
+    # bolt outline/shadow
+    bolt_shadow = [(x + size * 0.008, y + size * 0.008) for x, y in bolt]
+    d.polygon(bolt_shadow, fill=(8, 40, 50, 200))
+    d.polygon(bolt, fill=CYAN)
+    # bolt highlight
+    bolt_hi = [
+        (cx + size * 0.115, cy - size * 0.24),
+        (cx + size * 0.175, cy - size * 0.13),
+        (cx + size * 0.135, cy - size * 0.11),
+        (cx + size * 0.17, cy - size * 0.04),
+        (cx + size * 0.125, cy - size * 0.07),
+        (cx + size * 0.145, cy - size * 0.09),
+    ]
+    d.polygon(bolt_hi, fill=(180, 255, 250, 255))
 
-    # --- subtle rim outline ---
-    d.rounded_rectangle(
-        [int(s * 0.03), int(s * 0.03), s - 1 - int(s * 0.03), s - 1 - int(s * 0.03)],
-        radius=int(s * 0.19),
-        outline=RIM,
-        width=max(2, int(s * 0.015)),
-    )
+    # small pixel sparkles
+    for (sx, sy, sc) in [
+        (cx - size * 0.30, cy - size * 0.26, GOLD_LIGHT),
+        (cx + size * 0.30, cy + size * 0.24, CYAN),
+        (cx - size * 0.28, cy + size * 0.28, GOLD),
+    ]:
+        s = size * 0.018
+        d.rectangle([sx - s, sy - s, sx + s, sy + s], fill=sc)
 
-    return img.resize((size, size), Image.Resampling.LANCZOS)
+    return img
 
 
-MARK_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wake Up An Animal Guide">
+def make_favicon_svg(size: int = 64) -> str:
+    # Geometric SVG version of the same mark (crisp at any size).
+    cx = cy = size / 2
+    outer = size * 0.30
+    inner = size * 0.145
+    def pts_str(pts):
+        return " ".join(f"{x:.2f},{y:.2f}" for x, y in pts)
+    star = star_points(cx, cy - size * 0.01, outer, inner, 5)
+    star_hi = star_points(cx, cy - size * 0.01, outer * 0.72, inner * 0.78, 5)
+    star_core = star_points(cx, cy - size * 0.01, outer * 0.38, inner * 0.55, 5)
+    bolt = [
+        (cx + size * 0.10, cy - size * 0.28),
+        (cx + size * 0.20, cy - size * 0.12),
+        (cx + size * 0.13, cy - size * 0.10),
+        (cx + size * 0.22, cy + size * 0.06),
+        (cx + size * 0.10, cy - size * 0.02),
+        (cx + size * 0.15, cy - size * 0.06),
+    ]
+    # pixel grid blocks
+    cell = size / 16
+    blocks = []
+    for gy in range(3, 13):
+        for gx in range(3, 13):
+            if (gx + gy) % 2 == 0:
+                x0 = gx * cell
+                y0 = gy * cell
+                blocks.append(f'<rect x="{x0:.2f}" y="{y0:.2f}" width="{cell-1:.2f}" height="{cell-1:.2f}" fill="#282C5A"/>')
+    grid = "\n  ".join(blocks)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" role="img" aria-label="Anime Pixel Legends Guide">
   <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0" stop-color="#f2c94c"/>
-      <stop offset="1" stop-color="#120c26"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#242852"/>
+      <stop offset="100%" stop-color="#10122A"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#120c26"/>
-  <path d="M32 5 A27 27 0 0 1 2 32 L2 32 Q 2 32 2 32" fill="none" stroke="#524884" stroke-width="1.2"/>
-  <circle cx="32" cy="32" r="24" fill="#120c26"/>
-  <ellipse cx="32" cy="32" rx="13" ry="18" fill="#f2c94c"/>
-  <ellipse cx="32" cy="44" rx="2" ry="6" fill="#f2c94c"/>
-  <line x1="32" y1="44" x2="32" y2="52" stroke="#f2c94c" stroke-width="2.5"/>
-  <line x1="28" y1="46" x2="36" y2="46" stroke="#f2c94c" stroke-width="2.5"/>
+  <rect x="3.84" y="3.84" width="56.32" height="56.32" rx="10.24" fill="url(#bg)"/>
+  <rect x="7.68" y="7.68" width="48.64" height="48.64" rx="6.4" fill="none" stroke="#2A2E5A" stroke-width="1.2"/>
+  {grid}
+  <polygon points="{pts_str([(x+0.77,y+1.15) for x,y in star])}" fill="#0A0A18" opacity="0.7"/>
+  <polygon points="{pts_str(star)}" fill="#F4C542"/>
+  <polygon points="{pts_str(star_hi)}" fill="#FFE482"/>
+  <polygon points="{pts_str(star_core)}" fill="#F4C542"/>
+  <polygon points="{pts_str([(x+0.5,y+0.5) for x,y in bolt])}" fill="#082830" opacity="0.8"/>
+  <polygon points="{pts_str(bolt)}" fill="#4AE0D7"/>
+  <rect x="{cx- size*0.30 - size*0.018:.2f}" y="{cy-size*0.26-size*0.018:.2f}" width="{size*0.036:.2f}" height="{size*0.036:.2f}" fill="#FFE482"/>
+  <rect x="{cx+ size*0.30 - size*0.018:.2f}" y="{cy+size*0.24-size*0.018:.2f}" width="{size*0.036:.2f}" height="{size*0.036:.2f}" fill="#4AE0D7"/>
+  <rect x="{cx- size*0.28 - size*0.018:.2f}" y="{cy+size*0.28-size*0.018:.2f}" width="{size*0.036:.2f}" height="{size*0.036:.2f}" fill="#F4C542"/>
 </svg>
-"""
+'''
 
 
-def build_og() -> None:
-    W, H = 1200, 630
-    canvas = Image.new("RGB", (W, H), BASE)
-    d = ImageDraw.Draw(canvas)
+def load_font(size: int):
+    for name in ["Arial.ttf", "Helvetica.ttc", "DejaVuSans.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf", "/System/Library/Fonts/Helvetica.ttc"]:
+        try:
+            return ImageFont.truetype(name, size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
 
-    # gradient background: dark indigo at top, slightly lighter at bottom
-    for y in range(H):
-        t = y / H
-        d.line(
-            [(0, y), (W, y)],
-            fill=(
-                int(BASE[0] + (30 - BASE[0]) * t),
-                int(BASE[1] + (25 - BASE[1]) * t),
-                int(BASE[2] + (70 - BASE[2]) * t),
-            ),
-        )
 
-    # draw the mark in the upper-left area
-    mark = draw_mark(232)
-    canvas.paste(mark, (78, 92), mark)
+def make_og() -> Image.Image:
+    w, h = 1200, 630
+    img = Image.new("RGBA", (w, h), INDIGO_DEEP)
+    d = ImageDraw.Draw(img)
+    # background gradient-ish bands
+    for i in range(h):
+        t = i / h
+        r = int(16 + (26 - 16) * (1 - t))
+        g = int(18 + (30 - 18) * (1 - t))
+        b = int(42 + (72 - 42) * (1 - t))
+        d.line([(0, i), (w, i)], fill=(r, g, b, 255))
+    # subtle pixel blocks
+    cell = 30
+    for gy in range(0, h // cell + 1):
+        for gx in range(0, w // cell + 1):
+            if (gx * 7 + gy * 13) % 11 == 0:
+                x0, y0 = gx * cell, gy * cell
+                d.rectangle([x0, y0, x0 + cell - 2, y0 + cell - 2], fill=(46, 52, 100, 90))
+    # accent glow
+    for radius, alpha in [(260, 28), (180, 40), (120, 55)]:
+        d.ellipse([760 - radius, 315 - radius, 760 + radius, 315 + radius], fill=(74, 224, 215, alpha))
 
-    # OG card text
-    bold = ImageFont.truetype(FONT_BOLD, 54)
-    bold_small = ImageFont.truetype(FONT_BOLD, 34)
-    reg = ImageFont.truetype(FONT_REG, 28)
+    # place mark on right
+    mark = draw_mark(420)
+    img.alpha_composite(mark, (700, 105))
 
-    d.text((78, 360), "Wake Up An Animal Guide", font=bold, fill=FOAM)
-    d.text((78, 430), "Codes • Passes • Badges • Animals", font=reg, fill=MUTED)
-    d.text((78, 500), f"checked {CHECKED}", font=reg, fill=MUTED)
-    d.text((W - 78, 96), "GUIDE", font=bold_small, fill=IRIS, anchor="ra")
-    d.line([(78, 560), (W - 78, 560)], fill=RIM, width=2)
+    # text
+    font_title = load_font(74)
+    font_sub = load_font(34)
+    font_small = load_font(24)
+    d = ImageDraw.Draw(img)
+    # gold accent line
+    d.rectangle([80, 180, 140, 186], fill=GOLD)
+    d.rectangle([148, 180, 208, 186], fill=CYAN)
+
+    d.text((80, 210), "Anime Pixel", font=font_title, fill=WHITE)
+    d.text((80, 295), "Legends Guide", font=font_title, fill=GOLD)
+    d.text((80, 400), "Codes · Game Passes · Heroes · Modes", font=font_sub, fill=(180, 210, 225, 255))
+    d.text((80, 470), "Independent fan guide for the Roblox game by FairsGames", font=font_small, fill=(130, 160, 185, 255))
+
+    # top-left small crest
+    small = draw_mark(72)
+    img.alpha_composite(small, (80, 90))
+    d = ImageDraw.Draw(img)
+    d.text((164, 108), "ANIME PIXEL LEGENDS GUIDE", font=font_small, fill=(140, 170, 200, 255))
+
+    return img.convert("RGB")
+
+
+def main():
+    PUB.mkdir(parents=True, exist_ok=True)
     MEDIA.mkdir(parents=True, exist_ok=True)
-    canvas.save(MEDIA / "og-card.png", optimize=True)
 
+    mark = draw_mark(512)
+    mark.save(PUB / "mark.png")
 
-def main() -> None:
-    PUBLIC.mkdir(parents=True, exist_ok=True)
-    master = draw_mark(512)
-    master.save(PUBLIC / "mark.png", optimize=True)
-    (PUBLIC / "mark.svg").write_text(MARK_SVG, encoding="utf-8")
-    (PUBLIC / "favicon.svg").write_text(MARK_SVG, encoding="utf-8")
-    draw_mark(96).save(PUBLIC / "icon-96.png", optimize=True)
-    draw_mark(192).save(PUBLIC / "icon-192.png", optimize=True)
-    draw_mark(180).save(PUBLIC / "apple-touch-icon.png", optimize=True)
-    # generate a 192 variant of mark as well (the spec says mark-192 but we keep the set consistent)
-    draw_mark(192).save(PUBLIC / "mark-192.png", optimize=True)
-    build_og()
-    print("wrote mark.png, mark.svg, favicon.svg, icons, media/og-card.png")
+    svg = make_favicon_svg(64)
+    (PUB / "favicon.svg").write_text(svg, encoding="utf-8")
+    (PUB / "mark.svg").write_text(svg, encoding="utf-8")
+
+    # icons
+    mark.resize((96, 96), Image.LANCZOS).save(PUB / "icon-96.png")
+    mark.resize((192, 192), Image.LANCZOS).save(PUB / "icon-192.png")
+    mark.resize((180, 180), Image.LANCZOS).save(PUB / "apple-touch-icon.png")
+
+    # favicon.ico multi-size
+    ico_sizes = [(16, 16), (32, 32), (48, 48)]
+    mark.save(PUB / "favicon.ico", format="ICO", sizes=ico_sizes)
+
+    og = make_og()
+    og.save(MEDIA / "og-card.png", format="PNG")
+
+    print("generated mark/icon/og assets")
 
 
 if __name__ == "__main__":

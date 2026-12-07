@@ -159,12 +159,14 @@ function writeHtml(path, doc) {
 
 const heroSrc = "/media/listing-hero.png";
 const listingAsset = CONTRACT.assets.find((a) => a.path === heroSrc);
+const HERO_ROUTE = listingAsset.route;
 const heroAltEn = listingAsset.alt;
-const chipAsset = CONTRACT.assets.find((a) => a.kind === "entity_chip" && a.route !== "/");
+const chipAsset = CONTRACT.assets.find((a) => a.kind === "entity_chip")
+  ?? CONTRACT.assets.find((a) => a.kind === "game_icon");
 const chipSrc = chipAsset.path;
 const CHIP_ROUTE = chipAsset.route;
-const LISTING_DUP_ROUTE = "/how-to-play";
-const TL_LISTING_DUP_ROUTE = "/tl/how-to-play";
+const LISTING_DUP_ROUTE = "/modes";
+const TL_LISTING_DUP_ROUTE = "/tl/modes";
 
 function mainImgs(doc) {
   const main = findEls(doc, (el) => el.nodeName === "main")[0];
@@ -276,7 +278,7 @@ const enCases = [
     id: "home-hero-removed",
     description: "homepage hero image removed from main",
     mutate(dir) {
-      const p = routeFile(dir, "/");
+      const p = routeFile(dir, HERO_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
       const img = imgBySrc(doc, heroSrc);
       if (!img) throw new Error("hero img missing");
@@ -285,7 +287,7 @@ const enCases = [
       writeHtml(p, doc);
     },
     proof(dir) {
-      const doc = parseDoc(readFileSync(routeFile(dir, "/"), "utf8"));
+      const doc = parseDoc(readFileSync(routeFile(dir, HERO_ROUTE), "utf8"));
       return !imgBySrc(doc, heroSrc);
     },
     expectError: /missing declared image|preload\/head only/i,
@@ -294,7 +296,7 @@ const enCases = [
     id: "home-hero-preload-only",
     description: "homepage hero moved to head preload only",
     mutate(dir) {
-      const p = routeFile(dir, "/");
+      const p = routeFile(dir, HERO_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
       const img = imgBySrc(doc, heroSrc);
       if (!img) throw new Error("hero img missing");
@@ -308,7 +310,7 @@ const enCases = [
       writeFileSync(p, withPreload);
     },
     proof(dir) {
-      const html = readFileSync(routeFile(dir, "/"), "utf8");
+      const html = readFileSync(routeFile(dir, HERO_ROUTE), "utf8");
       const doc = parseDoc(html);
       return !imgBySrc(doc, heroSrc) && /rel=["']preload["']/i.test(html);
     },
@@ -318,7 +320,7 @@ const enCases = [
     id: "home-hero-hidden",
     description: "homepage hero hidden via ancestor",
     mutate(dir) {
-      const p = routeFile(dir, "/");
+      const p = routeFile(dir, HERO_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
       const img = imgBySrc(doc, heroSrc);
       if (!img) throw new Error("hero img missing");
@@ -339,7 +341,7 @@ const enCases = [
       writeHtml(p, doc);
     },
     proof(dir) {
-      const doc = parseDoc(readFileSync(routeFile(dir, "/"), "utf8"));
+      const doc = parseDoc(readFileSync(routeFile(dir, HERO_ROUTE), "utf8"));
       const img = imgBySrc(doc, heroSrc);
       return Boolean(img && img.parentNode && attrs(img.parentNode).has("hidden"));
     },
@@ -349,7 +351,7 @@ const enCases = [
     id: "child-src-broken",
     description: "homepage listing hero src broken",
     mutate(dir) {
-      const p = routeFile(dir, "/");
+      const p = routeFile(dir, HERO_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
       const img = imgBySrc(doc, heroSrc);
       if (!img) throw new Error("homepage listing hero missing");
@@ -357,14 +359,14 @@ const enCases = [
       writeHtml(p, doc);
     },
     proof(dir) {
-      const doc = parseDoc(readFileSync(routeFile(dir, "/"), "utf8"));
+      const doc = parseDoc(readFileSync(routeFile(dir, HERO_ROUTE), "utf8"));
       return Boolean(imgBySrc(doc, "/media/listing-MISSING.webp")) && !imgBySrc(doc, heroSrc);
     },
     expectError: /missing declared image|listing-hero\.png/i,
   },
   {
     id: "chip-src-broken",
-    description: "game-icon chip src broken on /how-to-play",
+    description: "game-icon chip src broken on /",
     mutate(dir) {
       const p = routeFile(dir, CHIP_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
@@ -424,7 +426,7 @@ const enCases = [
   },
   {
     id: "listing-duplicated",
-    description: "homepage listing frame duplicated onto /how-to-play",
+    description: "homepage listing frame duplicated onto another route",
     mutate(dir) {
       const p = routeFile(dir, LISTING_DUP_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
@@ -457,7 +459,7 @@ const enCases = [
     id: "opacity-zero-main-hero",
     description: "hero img style opacity:0",
     mutate(dir) {
-      const p = routeFile(dir, "/");
+      const p = routeFile(dir, HERO_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
       const img = imgBySrc(doc, heroSrc);
       if (!img) throw new Error("hero missing");
@@ -465,7 +467,7 @@ const enCases = [
       writeHtml(p, doc);
     },
     proof(dir) {
-      const img = imgBySrc(parseDoc(readFileSync(routeFile(dir, "/"), "utf8")), heroSrc);
+      const img = imgBySrc(parseDoc(readFileSync(routeFile(dir, HERO_ROUTE), "utf8")), heroSrc);
       return getAttr(img, "style") === "opacity:0";
     },
     expectError: /missing declared image|preload\/head only|opacity/i,
@@ -528,11 +530,11 @@ const enCases = [
       const footEnd = html.indexOf("</footer>", footStart);
       if (footStart < 0 || footEnd < footStart) throw new Error("footer not found");
       const foot = html.slice(footStart, footEnd);
-      const m = foot.match(/<a\b[^>]*href="\/zones"[^>]*>\s*Zones\s*<\/a>/i);
-      if (!m) throw new Error("footer /zones guide anchor not found");
+      const m = foot.match(/<a\b[^>]*href="\/modes"[^>]*>\s*Modes\s*<\/a>/i);
+      if (!m) throw new Error("footer /modes guide anchor not found");
       const shadow =
         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">' +
-        '<a xlink:href="/zones" href="https://example.invalid/wrong" target="_blank" rel="noopener noreferrer">Zones</a>' +
+        '<a xlink:href="/modes" href="https://example.invalid/wrong" target="_blank" rel="noopener noreferrer">Modes</a>' +
         "</svg>";
       const newFoot = foot.replace(m[0], shadow);
       if (newFoot === foot) throw new Error("case was a no-op");
@@ -542,7 +544,7 @@ const enCases = [
     proof(dir) {
       const html = readFileSync(routeFile(dir, "/"), "utf8");
       return (
-        html.includes('xlink:href="/zones"') &&
+        html.includes('xlink:href="/modes"') &&
         html.includes("https://example.invalid/wrong")
       );
     },
@@ -642,7 +644,7 @@ const enCases = [
     id: "home-hero-external-srcset",
     description: "valid hero src plus external nonempty srcset",
     mutate(dir) {
-      const p = routeFile(dir, "/");
+      const p = routeFile(dir, HERO_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
       const img = imgBySrc(doc, heroSrc);
       if (!img) throw new Error("hero missing");
@@ -650,7 +652,7 @@ const enCases = [
       writeHtml(p, doc);
     },
     proof(dir) {
-      const img = imgBySrc(parseDoc(readFileSync(routeFile(dir, "/"), "utf8")), heroSrc);
+      const img = imgBySrc(parseDoc(readFileSync(routeFile(dir, HERO_ROUTE), "utf8")), heroSrc);
       return (getAttr(img, "srcset") || "").includes("evil.example");
     },
     expectError: /srcset/i,
@@ -659,7 +661,7 @@ const enCases = [
     id: "home-hero-picture-source",
     description: "valid hero src wrapped in picture with alternate source",
     mutate(dir) {
-      const p = routeFile(dir, "/");
+      const p = routeFile(dir, HERO_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
       const img = imgBySrc(doc, heroSrc);
       if (!img) throw new Error("hero missing");
@@ -688,7 +690,7 @@ const enCases = [
       writeHtml(p, doc);
     },
     proof(dir) {
-      const doc = parseDoc(readFileSync(routeFile(dir, "/"), "utf8"));
+      const doc = parseDoc(readFileSync(routeFile(dir, HERO_ROUTE), "utf8"));
       const img = imgBySrc(doc, heroSrc);
       let pic = img && img.parentNode;
       while (pic && pic.nodeName !== "picture" && pic.nodeName !== "main") {
@@ -701,7 +703,7 @@ const enCases = [
   },
   {
     id: "chip-duplicated",
-    description: "game-icon chip duplicated inside /how-to-play main",
+    description: "game-icon chip duplicated inside its main",
     mutate(dir) {
       const p = routeFile(dir, CHIP_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
@@ -737,35 +739,35 @@ const enCases = [
   },
   {
     id: "undeclared-route-missing-contact",
-    description: "drop /instruments from contract and strip Contact from its footer",
+    description: "drop /guilds from contract and strip Contact from its footer",
     mutate(dir) {
-      const p = routeFile(dir, "/instruments");
+      const p = routeFile(dir, "/guilds");
       const doc = parseDoc(readFileSync(p, "utf8"));
       const foot = footerEl(doc);
       const siteNav = findEls(
         foot,
         (el) => el.nodeName === "nav" && getAttr(el, "aria-label") === "Footer",
       )[0];
-      if (!siteNav) throw new Error("site nav missing on /instruments");
+      if (!siteNav) throw new Error("site nav missing on /guilds");
       const contact = findEls(
         siteNav,
         (el) => el.nodeName === "a" && getAttr(el, "href") === "/contact",
       )[0];
-      if (!contact) throw new Error("contact link missing on /instruments");
+      if (!contact) throw new Error("contact link missing on /guilds");
       contact.parentNode.childNodes = contact.parentNode.childNodes.filter(
         (c) => c !== contact,
       );
       writeHtml(p, doc);
       const shrunk = {
         ...CONTRACT,
-        routes: CONTRACT.routes.filter((r) => r !== "/instruments"),
-        media_routes: CONTRACT.media_routes.filter((r) => r !== "/instruments"),
-        assets: CONTRACT.assets.filter((a) => a.route !== "/instruments"),
+        routes: CONTRACT.routes.filter((r) => r !== "/guilds"),
+        media_routes: CONTRACT.media_routes.filter((r) => r !== "/guilds"),
+        assets: CONTRACT.assets.filter((a) => a.route !== "/guilds"),
       };
       writeFileSync(join(dir, "shrunk-contract.json"), JSON.stringify(shrunk, null, 2));
     },
     proof(dir) {
-      const doc = parseDoc(readFileSync(routeFile(dir, "/instruments"), "utf8"));
+      const doc = parseDoc(readFileSync(routeFile(dir, "/guilds"), "utf8"));
       const foot = footerEl(doc);
       const siteNav = findEls(
         foot,
@@ -776,11 +778,11 @@ const enCases = [
         (el) => el.nodeName === "a" && getAttr(el, "href") === "/contact",
       ).length;
       const shrunk = JSON.parse(readFileSync(join(dir, "shrunk-contract.json"), "utf8"));
-      return noContact && !shrunk.routes.includes("/instruments");
+      return noContact && !shrunk.routes.includes("/guilds");
     },
     contractPath: (dir) => join(dir, "shrunk-contract.json"),
     expectError:
-      /exported route not in contract inventory: \/instruments|\/instruments:[\s\S]*Contact|Contact[\s\S]*\/instruments/i,
+       /exported route not in contract inventory: \/guilds|\/guilds:[\s\S]*Contact|Contact[\s\S]*\/guilds/i,
   },
   // §12 late-gate regressions (parsed real-export cases)
   {
@@ -825,13 +827,13 @@ const enCases = [
     id: "hero-hidden-source",
     description: "homepage hero picture with hidden source alternate",
     mutate(dir) {
-      const p = routeFile(dir, "/");
+      const p = routeFile(dir, HERO_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
       wrapImgInPicture(doc, heroSrc, { hiddenSource: true });
       writeHtml(p, doc);
     },
     proof(dir) {
-      const doc = parseDoc(readFileSync(routeFile(dir, "/"), "utf8"));
+      const doc = parseDoc(readFileSync(routeFile(dir, HERO_ROUTE), "utf8"));
       const img = imgBySrc(doc, heroSrc);
       if (!img || !img.parentNode || img.parentNode.nodeName !== "picture") return false;
       const sources = findEls(img.parentNode, (el) => el.nodeName === "source");
@@ -996,7 +998,7 @@ const tlCases = TL
   },
   {
     id: "tl-listing-shared-by-two-tl-routes",
-    description: "the /tl home listing frame is also placed on /tl/how-to-play",
+    description: "the /tl listing frame is also placed on /tl/modes",
     mutate(dir) {
       const p = routeFile(dir, TL_LISTING_DUP_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
@@ -1009,7 +1011,7 @@ const tlCases = TL
     proof(dir) {
       return Boolean(imgBySrc(parseDoc(readFileSync(routeFile(dir, TL_LISTING_DUP_ROUTE), "utf8")), heroSrc));
     },
-    expectError: /listing frame \/media\/listing-hero\.png appears in multiple route bodies: \/tl, \/tl\/how-to-play \[tl\]/,
+    expectError: /listing frame \/media\/listing-hero\.png appears in multiple route bodies: .*\[tl\]/,
   },
   {
     id: "tl-route-missing",
@@ -1181,7 +1183,7 @@ try {
       const quoteDir = join(tmp, "quote-out");
       rmSync(quoteDir, { recursive: true, force: true });
       cpSync(OUT, quoteDir, { recursive: true });
-      const p = routeFile(quoteDir, "/");
+      const p = routeFile(quoteDir, HERO_ROUTE);
       const doc = parseDoc(readFileSync(p, "utf8"));
       const img = imgBySrc(doc, heroSrc);
       if (!img) throw new Error("quote-control: hero missing");
