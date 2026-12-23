@@ -70,7 +70,7 @@ export function SiteFooter({
         <div className="site-footer__groups">
           <nav aria-label={footer.guidesAria} className="site-footer__group">
             <h2 className="site-footer__heading">{footer.guidesHeading}</h2>
-            <ul className="site-footer__list">
+            <ul className="site-footer__list site-footer__list--guides">
               {GUIDES.map((path) => (
                 <li key={path}>
                   <FooterLocalLink
@@ -114,10 +114,10 @@ export function SiteFooter({
           </nav>
         </div>
 
-        <p className="site-footer__copy">{copyright}</p>
-        <p className="site-footer__sources text-sm text-ink-muted">
-          {dict.common.footerSources}
-        </p>
+        <div className="site-footer__meta">
+          <p className="site-footer__sources">{dict.common.footerSources}</p>
+          <p className="site-footer__copy">{copyright}</p>
+        </div>
       </div>
     </footer>
   );

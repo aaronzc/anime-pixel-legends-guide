@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { AfterNext } from "@/components/AfterNext";
+import { CodeChecklist } from "@/components/CodeChecklist";
 import { CopyButton } from "@/components/CopyButton";
 import { ExternalLink } from "@/components/ExternalLink";
 import { FaqBlock } from "@/components/FaqBlock";
@@ -501,6 +502,33 @@ function DataPart({
       );
     }
 
+    case "codeChecklist": {
+      const rows = getCodes()
+        .filter((row) => row.status === "active")
+        .map((row) => ({
+          code: row.string,
+          gems: row.reward.gems,
+          ore: row.reward.ore,
+          crestRolls: row.reward.crest_rolls,
+        }));
+      return (
+        <CodeChecklist
+          rows={rows}
+          labels={{
+            legend: labels.codeChecklistLegend,
+            summary: labels.codeChecklistSummary,
+            remaining: labels.codeChecklistRemaining,
+            reset: labels.codeChecklistReset,
+            saved: labels.codeChecklistSaved,
+            redeemed: labels.codeChecklistRedeemed,
+            gems: labels.codeChecklistGems,
+            ore: labels.codeChecklistOre,
+            crestRolls: labels.codeChecklistCrestRolls,
+          }}
+        />
+      );
+    }
+
     default:
       return null;
   }
@@ -569,11 +597,19 @@ function renderPart(part: Part, ctx: Ctx): ReactNode {
 
     case "table":
       return (
-        <Table caption={part.caption} headers={part.headers} spacing={part.spacing ?? "mt-4"}>
+        <Table
+          caption={part.caption ? fillVars(part.caption, ctx.vars) : undefined}
+          headers={part.headers.map((header) => fillVars(header, ctx.vars))}
+          spacing={part.spacing ?? "mt-4"}
+        >
           {part.rows.map((row, i) => (
             <tr key={i}>
               {row.map((cell, j) =>
-                j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>,
+                j === 0 ? (
+                  <th key={j} scope="row">{fillVars(cell, ctx.vars)}</th>
+                ) : (
+                  <td key={j}>{fillVars(cell, ctx.vars)}</td>
+                ),
               )}
             </tr>
           ))}

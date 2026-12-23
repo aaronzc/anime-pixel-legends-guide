@@ -13,8 +13,7 @@ import { spawnSync } from "node:child_process";
 const ROOT = resolve(process.cwd());
 const MANIFEST = join(ROOT, "src/generated/sitemap-lastmod.json");
 const SITEMAP = join(ROOT, "out/sitemap.xml");
-const BUILD_DAY = "2026-12-07";
-const TODAY = process.env.SITEMAP_TODAY || BUILD_DAY;
+const TODAY = process.env.SITEMAP_TODAY || "2026-12-23";
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 let failures = 0;
@@ -95,7 +94,6 @@ function checkTree(manifestPath, sitemapPath, root = ROOT) {
     if (!ISO.test(String(date))) errors.push(`${path}: manifest date ${date} is not YYYY-MM-DD`);
     else if (date > TODAY) errors.push(`${path}: manifest date ${date} is in the future`);
     else if (date !== declared[path]) errors.push(`${path}: manifest ${date} != declared ${declared[path]}`);
-    if (declared[path] !== BUILD_DAY) errors.push(`${path}: declared ${declared[path]} != build-day stamp ${BUILD_DAY}`);
     if (table[path] !== declared[path]) errors.push(`${path}: route table ${table[path]} != declared ${declared[path]}`);
     if (built[path] !== routes[path]) {
       errors.push(`${path}: sitemap ${built[path]} != manifest ${routes[path]}`);
@@ -187,7 +185,7 @@ withCopy(
     writeFileSync(
       p,
       xml.replace(
-        `<lastmod>${BUILD_DAY}T00:00:00.000Z</lastmod>`,
+        /<lastmod>\d{4}-\d{2}-\d{2}T[^<]+<\/lastmod>/,
         "<lastmod>2026-11-19T00:00:00.000Z</lastmod>",
         1,
       ),

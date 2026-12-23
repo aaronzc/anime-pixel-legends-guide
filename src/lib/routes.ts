@@ -21,14 +21,14 @@ export type SiteRoute = {
  * (/heroes, /modes, /pets, /guilds). docs/site-build-spec.md §4.
  */
 export const ROUTES: readonly SiteRoute[] = [
-  { path: "/", label: "Home", nav: "primary", priority: 1.0, lastmod: "2026-12-07" },
-  { path: "/codes", label: "Codes", nav: "primary", priority: 0.98, lastmod: "2026-12-07" },
-  { path: "/wiki", label: "Wiki", nav: "primary", priority: 0.97, lastmod: "2026-12-07" },
-  { path: "/game-passes", label: "Game Passes", nav: "primary", priority: 0.96, lastmod: "2026-12-07" },
+  { path: "/", label: "Home", nav: "primary", priority: 1.0, lastmod: "2026-12-23" },
+  { path: "/codes", label: "Codes", nav: "primary", priority: 0.98, lastmod: "2026-12-23" },
+  { path: "/wiki", label: "Wiki", nav: "primary", priority: 0.97, lastmod: "2026-12-23" },
+  { path: "/game-passes", label: "Game Passes", nav: "primary", priority: 0.96, lastmod: "2026-12-23" },
   { path: "/heroes", label: "Heroes", nav: "primary", priority: 0.92, lastmod: "2026-12-07" },
-  { path: "/modes", label: "Modes", nav: "primary", priority: 0.9, lastmod: "2026-12-07" },
-  { path: "/pets", label: "Pets", nav: "primary", priority: 0.88, lastmod: "2026-12-07" },
-  { path: "/guilds", label: "Guilds", nav: "primary", priority: 0.86, lastmod: "2026-12-07" },
+  { path: "/modes", label: "Modes", nav: "primary", priority: 0.9, lastmod: "2026-12-23" },
+  { path: "/pets", label: "Pets", nav: "primary", priority: 0.88, lastmod: "2026-12-23" },
+  { path: "/guilds", label: "Guilds", nav: "primary", priority: 0.86, lastmod: "2026-12-23" },
   { path: "/about", label: "About", nav: "footer", priority: 0.3, lastmod: "2026-12-07" },
   { path: "/privacy", label: "Privacy", nav: "footer", priority: 0.3, lastmod: "2026-12-07" },
   { path: "/contact", label: "Contact", nav: "footer", priority: 0.3, lastmod: "2026-12-07" },

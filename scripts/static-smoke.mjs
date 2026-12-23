@@ -225,7 +225,7 @@ for (const [route, floor] of Object.entries(WORD_FLOORS)) {
 {
   const disallowedHost = /discord\.gg|discord\.com\/invite|(^|\/\/|\.)x\.com(\/|$)|twitter\.com|facebook\.com|tiktok\.com|instagram\.com/i;
   // Allowlist: roblox.com, en.help.roblox.com, pagead2.googlesyndication.com (loader), w3.org (svg ns).
-  const allowedHost = /^(?:[a-z0-9-]+\.)*(?:roblox\.com|pagead2\.googlesyndication\.com|w3\.org)$/i;
+  const allowedHost = /^(?:[a-z0-9-]+\.)*(?:roblox\.com|pagead2\.googlesyndication\.com|w3\.org|youtube\.com)$/i;
   for (const route of ALL_ROUTES) {
     const html = readFileSync(routeHtmlPath(route), "utf8");
     const links = [...html.matchAll(/<a\b([^>]*)>/gi)];

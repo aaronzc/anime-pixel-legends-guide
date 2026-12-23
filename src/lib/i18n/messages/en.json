@@ -11,7 +11,7 @@
     "faqHeading": "FAQ",
     "footerBlurb": "Independent fan guide for the Roblox game by FairsGames.",
     "footerCopyright": "© {year} {siteName}",
-    "footerSources": "Figures come from the official Roblox listing, store records and public player reports, checked on the dates shown.",
+    "footerSources": "Data checked 7 December 2026.",
     "footer": {
       "guidesAria": "Footer guides",
       "guidesHeading": "Guides",
@@ -124,7 +124,16 @@
         "reported": "Reported",
         "confirmed": "Confirmed"
       },
-      "recordUpdated": "Record updated"
+      "recordUpdated": "Record updated",
+      "codeChecklistLegend": "Mark the active codes you have redeemed",
+      "codeChecklistSummary": "{done} of {total} active codes marked redeemed",
+      "codeChecklistRemaining": "Rewards still to claim",
+      "codeChecklistReset": "Reset checklist",
+      "codeChecklistSaved": "Checklist state stays in this browser only; nothing is uploaded or sent to the game.",
+      "codeChecklistRedeemed": "Redeemed",
+      "codeChecklistGems": "Gems",
+      "codeChecklistOre": "Ore",
+      "codeChecklistCrestRolls": "Crest Rolls"
     }
   },
   "pages": {
@@ -187,6 +196,55 @@
                   "href": "{playUrl}"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "signals",
+          "title": "What the dated numbers say",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The four counters above are raw totals. Dividing them against the same 7 December 2026 record shows how the audience behaves, and the arithmetic stays reproducible from the payload rather than an estimate."
+            },
+            {
+              "t": "table",
+              "caption": "Derived audience signals from the dated record",
+              "headers": [
+                "Signal",
+                "Reading",
+                "How it is calculated"
+              ],
+              "spacing": "mt-4",
+              "rows": [
+                [
+                  "Visits per player now",
+                  "{visitsPerPlayer}",
+                  "Total visits divided by the players recorded at the same check."
+                ],
+                [
+                  "Favourites per 1,000 visits",
+                  "{favouritesPer1k}",
+                  "Favourites per 1,000 visits, using the same dated totals."
+                ],
+                [
+                  "Positive vote share",
+                  "{approvalShare}",
+                  "Upvotes divided by all votes recorded at the check."
+                ],
+                [
+                  "Days live at the check date",
+                  "{daysLive}",
+                  "Calendar days from the place creation record to the check date."
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "These ratios are a snapshot, not a growth rate: a viral week changes the split quickly. Read them as a scale check next to the raw totals, and use the dated figures rather than treating any single ratio as current.",
+              "muted": true,
+              "spacing": "mt-3"
             }
           ]
         },
@@ -262,6 +320,31 @@
                   "href": "/guilds"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "Are there working Anime Pixel Legends codes right now?",
+              "answer": "On 7 December 2026 the guide tracked {codeCount} rows: {activeCodeCount} reported active, {disputedCodeCount} disputed and {expiredCodeCount} confirmed expired. The [codes page](/codes) keeps the dated table, the disputed block and the redemption steps together."
+            },
+            {
+              "question": "Do I need a game pass to play?",
+              "answer": "No. The {passForSaleCount} for-sale passes change speed, storage, drops or convenience; free play reaches the modes the listing names. Compare the developer effect text on the [game passes page](/game-passes) before spending Robux."
+            },
+            {
+              "question": "How many heroes are in the game?",
+              "answer": "The official listing promises 90+ heroes from Rare up to Secret and Divine. The [roster page](/heroes) documents {heroCount} heroes from a dated public list and marks every row as a single report."
+            },
+            {
+              "question": "Which update does this guide describe?",
+              "answer": "The dated copy was checked against the [UPD3] listing on 7 December 2026. Later game updates can change codes, prices and systems, so compare the check date on each block with the update you are playing."
+            },
+            {
+              "question": "Where do account or purchase problems go?",
+              "answer": "Account, billing and moderation issues belong to Roblox support, and game bugs belong to the developer group linked from the official game page. This guide has no account access."
             }
           ]
         },
@@ -389,6 +472,21 @@
                   "value": "{activeCrestRolls}"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "checklist",
+          "title": "Track the active codes you have redeemed",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Check off each active code after it pays to see what is left. The checklist runs in this browser only, stores no account name and sends nothing to the game."
+            },
+            {
+              "t": "data",
+              "kind": "codeChecklist"
             }
           ]
         },
@@ -643,6 +741,59 @@
         },
         {
           "t": "section",
+          "id": "quick-route",
+          "title": "Pick the page that answers your question",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The overview explains how the game fits together. Once you know what you need, the table sends you to the page that owns that answer."
+            },
+            {
+              "t": "table",
+              "caption": "Anime Pixel Legends page finder by player need",
+              "headers": [
+                "What you need",
+                "Open this page",
+                "Why it answers it"
+              ],
+              "spacing": "mt-4",
+              "rows": [
+                [
+                  "A code to redeem now",
+                  "Codes",
+                  "Dated active and disputed rows, payouts and the five redemption steps."
+                ],
+                [
+                  "What a pass actually does",
+                  "Game Passes",
+                  "All eight store rows with developer effect text, prices and limits."
+                ],
+                [
+                  "Which hero to build around",
+                  "Heroes",
+                  "The documented roster, distribution counts and awakening note."
+                ],
+                [
+                  "Which mode to play next",
+                  "Modes",
+                  "Nine named modes, pass overlap and player-reported farming notes."
+                ],
+                [
+                  "How pets and shinies work",
+                  "Pets",
+                  "The store-documented bag limits and the gaps that stay unpublished."
+                ],
+                [
+                  "What guilds offer",
+                  "Guilds",
+                  "The guild boss, weekly quests, guild shop and a launch checklist."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "where-next",
           "title": "Where to go next",
           "parts": [
@@ -789,6 +940,78 @@
               "text": "Which pass is “best” depends on what is slowing you down. The table shows the effect; the choice is yours.",
               "muted": true,
               "spacing": "mt-3"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "choose",
+          "title": "Which pass matches your bottleneck",
+          "parts": [
+            {
+              "t": "p",
+              "text": "This table turns the store text into a bottleneck check. It repeats only effects the developer wrote in the pass description; prices are the dated store record."
+            },
+            {
+              "t": "table",
+              "caption": "Game pass decision matrix from the store record",
+              "headers": [
+                "If this is your bottleneck",
+                "Pass",
+                "Price",
+                "What the store text says"
+              ],
+              "spacing": "mt-4",
+              "rows": [
+                [
+                  "Rolling crests slowly",
+                  "INSTANT CREST ROLL",
+                  "R${crestRollPrice}",
+                  "Rolls crests hundreds at a time and keeps the best one."
+                ],
+                [
+                  "Summon animations",
+                  "SKIP SUMMON ANIMATION",
+                  "R${skipSummonPrice}",
+                  "Skips summon animations; a Mythic still plays its cutscene."
+                ],
+                [
+                  "Pet bag full",
+                  "MORE PET STORAGE",
+                  "R${petStoragePrice}",
+                  "+100 pet bag slots, up to 200 instead of 100."
+                ],
+                [
+                  "Gear bag full",
+                  "BIGGER BAG",
+                  "R${biggerBagPrice}",
+                  "+250 gear slots, 500 in all."
+                ],
+                [
+                  "Slow story battles",
+                  "2x SPEED",
+                  "R${speedPrice}",
+                  "2x and 3x battle speed everywhere except raids."
+                ],
+                [
+                  "Gem income",
+                  "VIP",
+                  "R${vipPrice}",
+                  "+25% gems from playing, a 500-gem gift each day and a gold tag."
+                ],
+                [
+                  "Equipment drops",
+                  "2x DROPS",
+                  "R${dropsPrice}",
+                  "Double the chance of every equipment drop in story, raids and the secret boss."
+                ],
+                [
+                  "Hatching many eggs",
+                  "HATCH ALL",
+                  "Not for sale",
+                  "Hatch every ready egg with one tap; listed but not for sale in the dated record."
+                ]
+              ]
             }
           ]
         },
@@ -1118,6 +1341,90 @@
         },
         {
           "t": "section",
+          "id": "pass-fit",
+          "title": "Which pass changes which mode",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The store descriptions name only two passes that touch battle modes: 2x SPEED and 2x DROPS. The table below maps their exact wording across the nine modes, with unmentioned combinations left as not stated."
+            },
+            {
+              "t": "table",
+              "caption": "Pass effects by game mode from the store record",
+              "headers": [
+                "Mode",
+                "2x SPEED",
+                "2x DROPS",
+                "Store-text boundary"
+              ],
+              "spacing": "mt-4",
+              "rows": [
+                [
+                  "Story battles",
+                  "Faster fights",
+                  "Double equipment drops",
+                  "The only mode where both pass descriptions apply together."
+                ],
+                [
+                  "Raids",
+                  "Excluded",
+                  "Double equipment drops",
+                  "2x SPEED text excludes raids; 2x DROPS names raids."
+                ],
+                [
+                  "World Boss",
+                  "Faster fights",
+                  "Not stated",
+                  "Named by the listing, not named by either pass description."
+                ],
+                [
+                  "Boss Rush",
+                  "Faster fights",
+                  "Not stated",
+                  "Named by the listing, not named by either pass description."
+                ],
+                [
+                  "Elemental Rush",
+                  "Faster fights",
+                  "Not stated",
+                  "Named by the listing, not named by either pass description."
+                ],
+                [
+                  "Secret Boss",
+                  "Faster fights",
+                  "Double equipment drops",
+                  "2x DROPS names the secret boss as an equipment-drop source."
+                ],
+                [
+                  "Infinite Mode",
+                  "Faster fights",
+                  "Not stated",
+                  "Named by the listing, not named by either pass description."
+                ],
+                [
+                  "Live duels",
+                  "Faster fights",
+                  "Not stated",
+                  "Named by the listing, not named by either pass description."
+                ],
+                [
+                  "Guild boss",
+                  "Faster fights",
+                  "Not stated",
+                  "A guild mode named by the listing; the store text does not mention it."
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Faster fights means the speed pass text says fights play faster everywhere except raids. Double equipment drops means the drop pass text says the chance is doubled in story, raids and the secret boss. Any cell marked not stated is a gap in the store text, not a claim that the pass does nothing.",
+              "muted": true,
+              "spacing": "mt-3"
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "notes",
           "title": "Reading the table",
           "parts": [
@@ -1130,6 +1437,45 @@
                 "**The guild boss is a guild mode.** The listing names it next to guild weekly quests and the guild shop. The guild page keeps the unknown guild numbers together. See [Guilds](/guilds).",
                 "**Duels are live.** The listing describes duels as live challenges against other players. Matchmaking, ranks and rewards are not published in the store records used here."
               ]
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "community",
+          "title": "What players report about farming modes",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Community comments posted on 22 December 2026 add player observations that the official listing does not state. They are unverified reports, not rules, and drop behaviour can change after that date."
+            },
+            {
+              "t": "features",
+              "items": [
+                "**\"The best afk gems method Is arsenal horror in abyss\"** — a player comment under an AFK gem-farm video, 22 December 2026. The claim is about gem income, not the official mode list.",
+                "**\"Not each run gives shards, it's like a 20% each time\"** — a player in the same comment thread describing shard drops from a raid run. Treat the percentage as that player's estimate, not a published rate.",
+                "**\"infinite u can get better drops eggs and keys and sell then, if u have u luck u can get golden dragon cannon, i got one\"** — a player describing Infinite Mode rewards in a gem-farm thread. Eggs and keys are not itemised in the official listing."
+              ]
+            },
+            {
+              "t": "checked",
+              "text": "Community comments read 22 December 2026, player observation only:",
+              "links": [
+                {
+                  "label": "AFK gem farm video thread",
+                  "href": "https://www.youtube.com/watch?v=pJbLFWB7hd8"
+                },
+                {
+                  "label": "Gem farm method video thread",
+                  "href": "https://www.youtube.com/watch?v=HCbqwF5MJgM"
+                }
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Use these reports to decide what to test in game, not as a promise about drop rates. The dated mode table above remains the official record.",
+              "muted": true,
+              "spacing": "mt-3"
             }
           ]
         },
@@ -1158,6 +1504,27 @@
                   "body": "See which passes affect drops and speed, and where the limits apply."
                 }
               ]
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "Does 2x SPEED work in raids?",
+              "answer": "No. The store text unlocks 2x and 3x battle speed in fights but excludes raids, which keep their own speed."
+            },
+            {
+              "question": "What is the top raid difficulty?",
+              "answer": "The official listing names raid bosses up to ABYSS difficulty. It does not publish a boss rotation, drop table or the order to unlock each step."
+            },
+            {
+              "question": "When does the World Boss spawn?",
+              "answer": "The listing says every server fights the World Boss together but does not publish a spawn schedule, health bar, reward bracket or entry limit."
+            },
+            {
+              "question": "Can I fight the guild boss alone?",
+              "answer": "The listing describes guild members taking the guild boss together and no source describes a solo version. Guild size, boss name and rewards are not published."
             }
           ]
         },
@@ -1269,6 +1636,96 @@
         },
         {
           "t": "section",
+          "id": "bag-math",
+          "title": "Bag math from the store record",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Two store passes raise storage, and their descriptions give the base and upgraded caps. Putting them side by side shows what each Robux buys without guessing any hidden formula."
+            },
+            {
+              "t": "table",
+              "caption": "Pet and gear bag capacity from the store descriptions",
+              "headers": [
+                "Bag",
+                "Base slots",
+                "Store pass",
+                "Price",
+                "Added slots",
+                "Scope"
+              ],
+              "spacing": "mt-4",
+              "rows": [
+                [
+                  "Pet bag",
+                  "{petBagBase}",
+                  "MORE PET STORAGE",
+                  "R${petStoragePrice}",
+                  "+{petBagAdded} to {petBagUpgraded}",
+                  "Pet slots only."
+                ],
+                [
+                  "Gear bag",
+                  "{gearBagBase}",
+                  "BIGGER BAG",
+                  "R${biggerBagPrice}",
+                  "+{gearBagAdded} to {gearBagUpgraded}",
+                  "Gear slots only."
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Both passes are listed at the same price in the dated store record. BIGGER BAG adds {bagSlotRatio} times as many slots as MORE PET STORAGE, but the bags never overlap: gear slots do not hold pets and pet slots do not hold gear. The comparison uses the two pass descriptions read on {passesDate}.",
+              "spacing": "mt-3"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "pet-decisions",
+          "title": "Pet decisions from the store text and listing",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Match the problem you actually have to the documented effect. Anything the listing and store text leave blank stays blank here."
+            },
+            {
+              "t": "table",
+              "caption": "Pet decisions and boundaries",
+              "headers": [
+                "Situation",
+                "What helps",
+                "What stays unchanged"
+              ],
+              "spacing": "mt-4",
+              "rows": [
+                [
+                  "Pet bag is filling up",
+                  "MORE PET STORAGE adds {petBagAdded} slots for R${petStoragePrice}.",
+                  "Gear slots, egg timers, hatch costs and shiny odds."
+                ],
+                [
+                  "Gear bag is filling up",
+                  "BIGGER BAG adds {gearBagAdded} gear slots for R${biggerBagPrice}.",
+                  "Pet slots and hatching."
+                ],
+                [
+                  "Eggs are ready at the same time",
+                  "HATCH ALL is described as hatching every ready egg with one tap, but it is not for sale in the dated store record.",
+                  "There is no listed shortcut purchase at this check date."
+                ],
+                [
+                  "You want a specific shiny",
+                  "The listing confirms shinies exist; no dated source publishes a shiny rate or method.",
+                  "No published odds to compare against."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "advice",
           "title": "Practical advice",
           "parts": [
@@ -1308,6 +1765,27 @@
                   "body": "See where pets sit in the full game loop."
                 }
               ]
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "How many pets can I hold?",
+              "answer": "The MORE PET STORAGE store text documents a base cap of 100 pet slots and 200 with the pass. Pet slots are separate from gear slots."
+            },
+            {
+              "question": "Does BIGGER BAG hold pets?",
+              "answer": "No. BIGGER BAG changes gear bag slots only, from 250 base to 500 with the pass. MORE PET STORAGE is the pet-slot pass."
+            },
+            {
+              "question": "Can I buy HATCH ALL?",
+              "answer": "HATCH ALL is listed in the store record with the effect of hatching every ready egg with one tap, but it is not for sale in the record checked on 7 December 2026."
+            },
+            {
+              "question": "What is the shiny rate?",
+              "answer": "The listing confirms shinies exist, but no dated public source used here publishes a shiny rate, hatch timer or hatch cost. Verify those in game."
             }
           ]
         },
@@ -1438,6 +1916,86 @@
         },
         {
           "t": "section",
+          "id": "guild-plan",
+          "title": "A guild checklist for a new account",
+          "parts": [
+            {
+              "t": "p",
+              "text": "The listing names the features but leaves the numbers open. Use this checklist in game so you can record what the menu actually shows, then compare it with the published gaps."
+            },
+            {
+              "t": "table",
+              "caption": "Guild launch checklist and what remains unpublished",
+              "headers": [
+                "Step",
+                "What to check in game",
+                "What this guide can state"
+              ],
+              "spacing": "mt-4",
+              "rows": [
+                [
+                  "Find the guild entry",
+                  "Look for the guild feature and any join requirement.",
+                  "No join cost, level requirement or member cap is published in the dated listing or store records."
+                ],
+                [
+                  "Join or create a guild",
+                  "Confirm whether joining or creating a guild costs currency.",
+                  "Guilds are named; creation cost and ranks are not published."
+                ],
+                [
+                  "Open the guild boss",
+                  "Note the boss name, health bar and reset timer yourself.",
+                  "Guild members take a guild boss together; the numbers are not published."
+                ],
+                [
+                  "Check weekly quests",
+                  "Read the quest targets and the reset day and time.",
+                  "Weekly quests exist; targets and reset details are not published."
+                ],
+                [
+                  "Check the guild shop",
+                  "Note the currency, stock and prices before spending.",
+                  "A guild shop exists; stock, currency and prices are not published."
+                ],
+                [
+                  "Check pass overlap",
+                  "Test whether 2x DROPS or 2x SPEED applies to the guild boss.",
+                  "2x DROPS names story, raids and the secret boss; 2x SPEED excludes raids. Guild boss is not named in either description."
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Record the values you see with the date you saw them. A later update can change a guild payout without changing the listing sentence that names the feature.",
+              "muted": true,
+              "spacing": "mt-3"
+            }
+          ]
+        },
+        {
+          "t": "section",
+          "id": "guild-loop",
+          "title": "How guild play fits the rest of the loop",
+          "parts": [
+            {
+              "t": "p",
+              "text": "Guild features are side systems around the same roster, not a separate character. The listing places them beside raids, pets and trading, so the useful question is what each guild feature feeds back into."
+            },
+            {
+              "t": "features",
+              "spacing": "mt-4",
+              "items": [
+                "**Guild boss feeds combat progress.** It is a group fight beside the World Boss, Boss Rush and raid list; treat it as another team check once your story team is stable. See [Modes](/modes).",
+                "**Weekly quests feed a repeat visit.** The listing calls them weekly, which is the only timing fact published. It does not say which day the reset lands or what the rewards are.",
+                "**Guild shop is where guild rewards are spent.** The shop is named, but the currency and stock are not published, so do not plan a purchase list from the listing alone.",
+                "**Guild play shares the same pass limits.** 2x SPEED excludes raids and 2x DROPS names story, raids and the secret boss. Neither store description mentions the guild boss, so test it before assuming the pass applies. See [Game Passes](/game-passes)."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "section",
           "id": "next-steps",
           "title": "Next steps",
           "parts": [
@@ -1461,6 +2019,27 @@
                   "body": "Return to the full system map for the game."
                 }
               ]
+            }
+          ]
+        },
+        {
+          "t": "faq",
+          "items": [
+            {
+              "question": "How do I join a guild in Anime Pixel Legends?",
+              "answer": "The listing names guilds but does not publish a join path, member cap or creation cost. Look for the guild feature in game and confirm any requirement there before spending currency."
+            },
+            {
+              "question": "Is there a guild boss?",
+              "answer": "Yes. The listing says guild members take a guild boss together. The boss name, health, mechanics, reward table and reset cadence are not published."
+            },
+            {
+              "question": "Do guild weekly quests reset on a fixed day?",
+              "answer": "The listing names weekly quests, so the cycle is weekly. The exact reset day, time, targets and rewards are not published; check the quest list in game."
+            },
+            {
+              "question": "Does 2x DROPS work on the guild boss?",
+              "answer": "The store text names story, raids and the secret boss as equipment-drop sources. It does not mention the guild boss, so treat that as untested until you check in game."
             }
           ]
         },

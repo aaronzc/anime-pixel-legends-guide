@@ -38,6 +38,7 @@ type PassPayload = {
   name: string;
   price_robux: number | null;
   is_for_sale: boolean;
+  dev_description?: string;
 };
 
 type CodesShape = {
@@ -87,6 +88,33 @@ export function buildVars(dict: Dictionary): Record<string, string | number> {
     passes.find((p) => p.name === name)?.price_robux ?? 0;
 
   const notForSale = passes.find((p) => !p.is_for_sale);
+
+  const votesUp = gamePayload.votes.upVotes;
+  const votesDown = gamePayload.votes.downVotes;
+  const totalVotes = votesUp + votesDown;
+  const checkedMs = new Date(gamePayload.checked_at).getTime();
+  const createdMs = new Date(game.created).getTime();
+  const daysLive =
+    Number.isFinite(checkedMs) && Number.isFinite(createdMs)
+      ? Math.max(1, Math.round((checkedMs - createdMs) / 86_400_000))
+      : 0;
+
+  const petPass = passes.find((p) => p.name === "MORE PET STORAGE");
+  const gearPass = passes.find((p) => p.name === "BIGGER BAG");
+  const petMatch = petPass?.dev_description?.match(
+    /hold up to (\d+) pets instead of (\d+)/i,
+  );
+  const gearMatch = gearPass?.dev_description?.match(
+    /\+(\d+) gear bag slots \((\d+) in all\)/i,
+  );
+  const petBagUpgraded = petMatch ? Number(petMatch[1]) : 0;
+  const petBagBase = petMatch ? Number(petMatch[2]) : 0;
+  const petBagAdded = petBagUpgraded - petBagBase;
+  const gearBagUpgraded = gearMatch ? Number(gearMatch[2]) : 0;
+  const gearBagAdded = gearMatch ? Number(gearMatch[1]) : 0;
+  const gearBagBase = gearBagUpgraded - gearBagAdded;
+  const bagSlotRatio =
+    petBagAdded > 0 ? (gearBagAdded / petBagAdded).toFixed(1) : "—";
 
   return {
     siteName: dict.common.siteName,
@@ -144,5 +172,21 @@ export function buildVars(dict: Dictionary): Record<string, string | number> {
     dropsPrice: priceOf("2x DROPS"),
     notForSalePass: notForSale?.name ?? "",
     heroCount: (facts.heroes as unknown[]).length,
+    visitsPerPlayer:
+      game.playing > 0 ? (game.visits / game.playing).toFixed(1) : "—",
+    favouritesPer1k:
+      game.visits > 0
+        ? ((game.favorited_count / game.visits) * 1000).toFixed(2)
+        : "—",
+    approvalShare:
+      totalVotes > 0 ? `${((votesUp / totalVotes) * 100).toFixed(1)}%` : "—",
+    daysLive,
+    petBagBase: formatCount(petBagBase),
+    petBagUpgraded: formatCount(petBagUpgraded),
+    petBagAdded: formatCount(petBagAdded),
+    gearBagBase: formatCount(gearBagBase),
+    gearBagUpgraded: formatCount(gearBagUpgraded),
+    gearBagAdded: formatCount(gearBagAdded),
+    bagSlotRatio,
   };
 }

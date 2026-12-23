@@ -38,7 +38,8 @@ export type DataKind =
   | "heroRoster"
   | "modes"
   | "petGaps"
-  | "guildFacts";
+  | "guildFacts"
+  | "codeChecklist";
 
 export type Spacing = "mt-2" | "mt-3" | "mt-4";
 
@@ -114,6 +115,15 @@ const LABEL_KEYS = [
   "notPublished",
   "noteLabel",
   "mediaCredit",
+  "codeChecklistLegend",
+  "codeChecklistSummary",
+  "codeChecklistRemaining",
+  "codeChecklistReset",
+  "codeChecklistSaved",
+  "codeChecklistRedeemed",
+  "codeChecklistGems",
+  "codeChecklistOre",
+  "codeChecklistCrestRolls",
 ] as const;
 
 export type Dictionary = {
